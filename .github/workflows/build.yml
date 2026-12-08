@@ -63,7 +63,7 @@ jobs:
           encrypt_directory=false
 
           [preset.0.options]
-          application/app_store_team_id=""
+          application/app_store_team_id="AAAAAAAAAA"
           application/bundle_identifier="com.minmax.${{ env.EXPORT_NAME }}"
           application/signature=""
           application/short_version="0.0.5"
@@ -86,7 +86,9 @@ jobs:
       - name: Export iOS (Xcode project)
         run: |
           mkdir -p build/ios
-          "$GODOT" --headless --export-release "iOS" "build/ios/${{ env.EXPORT_NAME }}.xcodeproj" 2>&1 | tail -20 || true
+          "$GODOT" --headless --editor --quit >/dev/null 2>&1 || true
+          "$GODOT" --headless --export-release "iOS" "build/ios/${{ env.EXPORT_NAME }}.xcodeproj" 2>&1 | tail -30
+          ls build/ios
 
       - name: Build unsigned IPA via xcodebuild
         run: |
@@ -125,7 +127,7 @@ jobs:
             zip -qr "${{ env.EXPORT_NAME }}_unsigned.ipa" Payload
             echo "✅ IPA جاهز: ${{ env.EXPORT_NAME }}_unsigned.ipa"
           else
-            echo "⚠ لم يُبن الـ IPA — تحقق من سجل البناء"
+            echo "لم يُبن الـ IPA"; exit 1
           fi
 
       - name: Upload IPA artifact
@@ -400,8 +402,10 @@ jobs:
           keystore/release_password="$KS_PASS"
           EOF
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmdline-tools;latest" "ndk;23.2.8568313" >/dev/null
 
       - name: Set Android SDK path for Godot
         run: |
@@ -416,6 +420,7 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build/android
+          "$GODOT" --headless --editor --quit >/dev/null 2>&1 || true
           "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -30
 
       - name: Verify APK signed

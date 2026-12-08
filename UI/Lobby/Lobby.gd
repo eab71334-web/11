@@ -48,6 +48,13 @@ var players_holding_rope_with_both_hands = []
 func _ready():
 	InputManager.reset()
 
+	if OS.has_feature("mobile"):
+		var pinput: PlayerInput = InputManager.get_player_input(0)
+		pinput.set_input_type(InputManager.InputType.TOUCH)
+		var touch_layer = preload("res://UI/TouchControls/TouchControls.gd").new()
+		add_child(touch_layer)
+		touch_layer.bind_player_input(pinput)
+
 	%StartGame.pressed.connect(before_start_game)
 	%ViewControls.pressed.connect(view_controls)
 	%LobbySettings.pressed.connect(open_lobby_settings)
@@ -126,10 +133,11 @@ func _unhandled_input(event):
 	if input_disabled:
 		return
 
-	if not event is InputEventKey and not event is InputEventJoypadButton:
+	var touch_join: bool = event is InputEventScreenTouch and event.pressed
+	if not event is InputEventKey and not event is InputEventJoypadButton and not touch_join:
 		return
 
-	if Input.is_action_just_pressed("JUMP") and not LobbyManager.requesting_slot:
+	if (touch_join or Input.is_action_just_pressed("JUMP")) and not LobbyManager.requesting_slot:
 		var device = event.device if event is InputEventJoypadButton else -1
 		var steam_id = Steam.getSteamID()
 		var is_joined = ArenaContext.match_data.player_slots.any(

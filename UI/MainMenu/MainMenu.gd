@@ -125,6 +125,9 @@ func _ready():
 	for item in menu_items:
 		item.mouse_entered.connect(func(): _on_mouse_entered(item))
 
+	if OS.has_feature("mobile"):
+		%OnlineLink.hide()
+
 	animate_intro()
 	animate_main_menu()
 
