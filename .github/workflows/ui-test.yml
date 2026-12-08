@@ -15,7 +15,9 @@ jobs:
   ui-test:
     name: Play-through with screenshots
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -51,7 +53,7 @@ jobs:
           set +e
           xvfb-run -a -s "-screen 0 2400x1080x24" \
             env LIBGL_ALWAYS_SOFTWARE=1 \
-            timeout 480 "$GODOT" --path . \
+            timeout 300 "$GODOT" --path . \
               --rendering-driver opengl3 \
               --resolution 2400x1080 --position 0,0 \
               --audio-driver Dummy \
@@ -63,6 +65,22 @@ jobs:
           grep -E "SCRIPT ERROR|Parse Error|Invalid " test.log | sort | uniq -c | head -30 || true
           ls -la ci_screens || true
           grep -q "AUTOTEST DONE failures=0" test.log
+
+      - name: Publish screenshots to the ci-screenshots branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub
+          cp ci_screens/*.png /tmp/pub/ 2>/dev/null || true
+          grep -E "AUTOTEST|SCRIPT ERROR|Parse Error" test.log > /tmp/pub/autotest.log 2>/dev/null || true
+          tail -n 150 test.log > /tmp/pub/game_log_tail.txt 2>/dev/null || true
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-screenshots
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/pub/* . 2>/dev/null || true
+          git add -A
+          git commit -m "UI test screenshots for ${GITHUB_SHA}" || true
+          git push -f origin ci-screenshots
 
       - name: Upload screenshots
         if: always()

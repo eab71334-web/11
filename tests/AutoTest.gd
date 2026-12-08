@@ -6,7 +6,7 @@ extends Node
 ##   godot --path . -- --autotest --force-mobile
 ## so it never affects real builds.
 
-const TIMEOUT_SECONDS := 420.0
+const TIMEOUT_SECONDS := 240.0
 
 var out_dir := ""
 var failures := 0
@@ -150,7 +150,7 @@ func _run() -> void:
 	await wait_s(2.5)
 	await shot("04_lobby_joined")
 	check("touch joins player 1", ArenaContext.match_data.player_slots.size() == 1)
-	var p0 := InputManager.get_player_input(0)
+	var p0: PlayerInput = InputManager.get_player_input(0)
 	check("player 1 uses touch input", p0.is_touch())
 
 	# 5. Start the game (solo prompt -> confirm)
