@@ -69,7 +69,7 @@ jobs:
           application/short_version="0.0.5"
           application/version="1"
           application/icon_interpolation=4
-          application/min_ios_version="12.0"
+          application/min_ios_version="15.0"
           application/export_method=0
           custom_template/debug=""
           custom_template/release=""
@@ -86,9 +86,9 @@ jobs:
       - name: Export iOS (Xcode project)
         run: |
           mkdir -p build/ios
-          "$GODOT" --headless --editor --quit >/dev/null 2>&1 || true
-          "$GODOT" --headless --export-release "iOS" "build/ios/${{ env.EXPORT_NAME }}.xcodeproj" 2>&1 | tail -30
-          ls build/ios
+          "$GODOT" --headless --import 2>&1 | tail -15 || true
+          "$GODOT" --headless --export-release "iOS" "build/ios/${{ env.EXPORT_NAME }}.xcodeproj" 2>&1 | tail -40
+          find build/ios -maxdepth 2 | head -30
 
       - name: Build unsigned IPA via xcodebuild
         run: |
@@ -225,8 +225,8 @@ jobs:
           custom_template/release=""
           gradle_build/use_gradle_build=false
           gradle_build/export_format=0
-          gradle_build/min_sdk=24
-          gradle_build/target_sdk=34
+          gradle_build/min_sdk=""
+          gradle_build/target_sdk=""
           package/unique_name="com.minmax.${{ env.EXPORT_NAME }}"
           package/name="Oblin Party"
           package/signed=true
@@ -415,13 +415,14 @@ jobs:
 
           [resource]
           export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
       - name: Export Android APK
         run: |
           mkdir -p build/android
-          "$GODOT" --headless --editor --quit >/dev/null 2>&1 || true
-          "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -30
+          "$GODOT" --headless --import 2>&1 | tail -15 || true
+          "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -40
 
       - name: Verify APK signed
         run: |
