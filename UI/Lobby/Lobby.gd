@@ -48,7 +48,7 @@ var players_holding_rope_with_both_hands = []
 func _ready():
 	InputManager.reset()
 
-	if OS.has_feature("mobile"):
+	if Build.is_mobile:
 		var pinput: PlayerInput = InputManager.get_player_input(0)
 		pinput.set_input_type(InputManager.InputType.TOUCH)
 		var touch_layer = preload("res://UI/TouchControls/TouchControls.gd").new()

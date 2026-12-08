@@ -161,6 +161,15 @@ func start_lobby():
 	created_lobby.emit()
 
 
+## Real offline game: no Steam, no network. Uses the same lobby as hosting a game,
+## but nobody else can connect. More players join with controllers on this device.
+func start_offline_lobby():
+	ArenaContext.hosting = true
+	ArenaContext.online = false
+	RPC.set_host_id(Steam.getSteamID())
+	created_lobby.emit()
+
+
 func join_lobby(lobby_id: int):
 	self.leave_lobby()
 	SteamLobby.join_lobby(lobby_id)
@@ -225,7 +234,11 @@ func add_player(
 	if is_local_player:
 		requesting_slot = false
 		if slot.device == -1:
-			input.set_input_type(InputManager.InputType.KEYBOARD_MOUSE)
+			# On phones device -1 is the touchscreen, not a keyboard + mouse.
+			if Build.is_mobile:
+				input.set_input_type(InputManager.InputType.TOUCH)
+			else:
+				input.set_input_type(InputManager.InputType.KEYBOARD_MOUSE)
 		else:
 			input.set_device_index(slot.device)
 

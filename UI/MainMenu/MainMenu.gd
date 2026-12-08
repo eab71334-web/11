@@ -125,9 +125,6 @@ func _ready():
 	for item in menu_items:
 		item.mouse_entered.connect(func(): _on_mouse_entered(item))
 
-	if OS.has_feature("mobile"):
-		%OnlineLink.hide()
-
 	animate_intro()
 	animate_main_menu()
 
@@ -202,7 +199,8 @@ func _on_play_pressed():
 
 
 func _on_host_game_pressed():
-	LobbyManager.start_lobby()
+	# Offline game: the Steam lobby is not used, so this works without internet.
+	LobbyManager.start_offline_lobby()
 	Router.navigate_to_lobby()
 
 
@@ -228,10 +226,6 @@ func _on_credits_pressed():
 
 
 func _on_online_pressed():
-	Modal.show_message(
-		{text = "Online features are only available in the Steam version of the game."}
-	)
-	return
 	%MainMenuContainer.hide()
 	%OnlineContainer.show()
 	%OnlineContainer.modulate.a = 0

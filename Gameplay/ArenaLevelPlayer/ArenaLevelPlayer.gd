@@ -49,7 +49,7 @@ func _ready():
 	MusicManager.play_songs(songs, {prevent_cross_playlist_repeats = true})
 
 	# تفعيل التحكم اللمسي على الجوال تلقائياً
-	if OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios"):
+	if Build.is_mobile:
 		_setup_touch_controls()
 
 	shuffle_levels()

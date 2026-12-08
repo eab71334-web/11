@@ -45,7 +45,7 @@ signal action_released_signal
 
 func _ready():
 	# يظهر فقط على الجوال
-	if not (OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")):
+	if not Build.is_mobile:
 		# في المحرر نُظهره دائماً لأغراض الاختبار فقط إذا كان في debug
 		if not OS.is_debug_build():
 			queue_free()

@@ -1,0 +1,75 @@
+name: UI test (screenshots)
+
+# Runs the real game on a virtual screen, plays it like a touch user
+# (menu -> Offline -> lobby -> join -> start -> jump/move) and uploads a screenshot per step.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.2.2"
+
+jobs:
+  ui-test:
+    name: Play-through with screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install Xvfb and software OpenGL
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y xvfb libgl1 libglx-mesa0 libgl1-mesa-dri \
+            libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 libfontconfig1
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip" -o godot.zip
+          unzip -q godot.zip
+          chmod +x "Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64"
+          echo "GODOT=$(pwd)/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64" >> $GITHUB_ENV
+
+      - name: Register the test autoload (CI only, not shipped)
+        run: |
+          sed -i '/^MusicManager=/a AutoTest="*res://tests/AutoTest.gd"' project.godot
+          grep -n "AutoTest" project.godot
+
+      - name: Import project
+        run: |
+          "$GODOT" --headless --path . --import 2>&1 | tail -15 || true
+
+      - name: Play through the game
+        run: |
+          set +e
+          xvfb-run -a -s "-screen 0 2400x1080x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 \
+            timeout 480 "$GODOT" --path . \
+              --rendering-driver opengl3 \
+              --resolution 2400x1080 --position 0,0 \
+              --audio-driver Dummy \
+              -- --autotest --force-mobile 2>&1 | tee test.log
+          echo "exit code: ${PIPESTATUS[0]}"
+          echo "---- AUTOTEST summary ----"
+          grep -E "AUTOTEST" test.log || true
+          echo "---- script errors ----"
+          grep -E "SCRIPT ERROR|Parse Error|Invalid " test.log | sort | uniq -c | head -30 || true
+          ls -la ci_screens || true
+          grep -q "AUTOTEST DONE failures=0" test.log
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-screenshots
+          path: |
+            ci_screens/*.png
+            test.log
+          if-no-files-found: warn

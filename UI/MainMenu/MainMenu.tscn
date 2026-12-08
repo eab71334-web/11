@@ -98,7 +98,7 @@ disable_on_press = true
 [node name="OnlineLink" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Online"
+text = "Offline"
 
 [node name="SettingsLink" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
 unique_name_in_owner = true
@@ -162,16 +162,15 @@ custom_minimum_size = Vector2(650, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 48
-text = "Public lobbies are not available 
-in the demo. Ask a friend to invite
-you to their private game, or join
-trough the Steam friends list."
+text = "Offline mode. No internet needed.
+Play on this device, and connect
+controllers to add more players."
 
 [node name="HostGame" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("5_0m2hj")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
-text = "Host game"
+text = "Start game"
 focus_sound = NodePath("../JoinGame/FocusSound")
 press_sound = NodePath("../JoinGame/PressSound")
 disable_on_press = true
