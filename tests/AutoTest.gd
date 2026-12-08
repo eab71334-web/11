@@ -181,8 +181,8 @@ func _run() -> void:
 
 		# 7. Jump button
 		var start_pos := Vector2.ZERO
-		if characters.size() > 0 and characters[0] is Node2D:
-			start_pos = (characters[0] as Node2D).global_position
+		if characters.size() > 0:
+			start_pos = characters[0].body.global_position
 		var jump_pos := tc.btn_jump.get_global_rect().get_center()
 		touch(jump_pos, true, 1)
 		await wait_s(0.5)
@@ -201,18 +201,19 @@ func _run() -> void:
 		touch(c + Vector2(70, 0), false, 2)
 
 		var end_pos := start_pos
-		if characters.size() > 0 and characters[0] is Node2D:
-			end_pos = (characters[0] as Node2D).global_position
+		if characters.size() > 0:
+			end_pos = characters[0].body.global_position
 		log_line("character moved from %s to %s" % [start_pos, end_pos])
 		check("character reacts to touch (moved)", start_pos.distance_to(end_pos) > 3.0)
 
-	# 9. In-game menu button
-	var menu_link: Control = arena.get_node_or_null("%InGameMenuLink")
-	check("in-game menu button exists", menu_link != null)
-	if menu_link != null:
-		await tap_control(menu_link)
-		await wait_s(1.5)
-		await shot("09_ingame_menu")
-		log_line("modal content after tapping menu: %s" % str(Modal.current_content))
+	# 9. Visible menu button (no Esc key on a phone)
+	if touch_layers.size() > 0:
+		var tc2: TouchControls = touch_layers[0]
+		check("touch UI has a visible menu button", tc2.btn_menu != null)
+		if tc2.btn_menu != null:
+			await tap_control(tc2.btn_menu)
+			await wait_s(1.5)
+			await shot("09_ingame_menu")
+			check("tapping the menu button opens the in-game menu", Modal.is_open())
 
 	_finish()

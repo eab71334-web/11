@@ -348,6 +348,7 @@ func _setup_touch_controls():
 	var touch_layer = TouchControlsScript.new()
 	add_child(touch_layer)
 	touch_layer.bind_player_input(pinput)
+	touch_layer.add_menu_button(_on_in_game_menu_pressed)
 
 
 func add_debug_players():

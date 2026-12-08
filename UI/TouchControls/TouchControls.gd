@@ -20,6 +20,7 @@ var btn_jump            : TouchButton
 var btn_lh_grab         : TouchButton
 var btn_rh_grab         : TouchButton
 var btn_action          : TouchButton
+var btn_menu            : TouchButton = null
 
 # تتبّع اللمسات
 var left_touch_index    := -1
@@ -51,7 +52,7 @@ func _ready():
 			queue_free()
 			return
 
-	layer = 100          # فوق كل شيء
+	layer = 1            # تحت النوافذ (Modal = 2) حتى لا تغطي القوائم
 	_build_ui()
 	set_process_input(true)
 
@@ -176,6 +177,8 @@ func _handle_touch(event: InputEventScreenTouch):
 		btn_lh_grab._check_touch(event)
 		btn_rh_grab._check_touch(event)
 		btn_action._check_touch(event)
+		if btn_menu:
+			btn_menu._check_touch(event)
 	else:
 		# رفع الإصبع
 		if event.index == left_touch_index:
@@ -190,6 +193,8 @@ func _handle_touch(event: InputEventScreenTouch):
 		btn_lh_grab._check_release(event)
 		btn_rh_grab._check_release(event)
 		btn_action._check_release(event)
+		if btn_menu:
+			btn_menu._check_release(event)
 
 
 func _handle_drag(event: InputEventScreenDrag):
@@ -199,6 +204,14 @@ func _handle_drag(event: InputEventScreenDrag):
 	elif event.index == right_touch_index:
 		var v := _update_joystick(right_joystick_base, right_joystick_knob, event.position)
 		rh_vector_changed.emit(v)
+
+
+# زر إيقاف/قائمة ظاهر (على الجوال لا يوجد زر Esc)
+func add_menu_button(callback: Callable):
+	var vs := get_viewport().get_visible_rect().size
+	var sz := 170.0
+	btn_menu = _make_button("II", Color(0.15, 0.15, 0.15), Vector2(vs.x - sz - 110.0, 70.0), sz)
+	btn_menu.button_pressed_signal.connect(callback)
 
 
 # ==================  ربط اللاعب  ==================
@@ -271,7 +284,7 @@ class TouchButton extends Control:
 			button_released_signal.emit()
 
 
-func _make_button(lbl: String, clr: Color, pos: Vector2) -> TouchButton:
-	var btn := TouchButton.new(lbl, clr, pos, BUTTON_SIZE)
+func _make_button(lbl: String, clr: Color, pos: Vector2, sz := BUTTON_SIZE) -> TouchButton:
+	var btn := TouchButton.new(lbl, clr, pos, sz)
 	add_child(btn)
 	return btn
