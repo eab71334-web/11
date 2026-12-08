@@ -145,11 +145,10 @@ func _run() -> void:
 	check("lobby opened", lobby != null and lobby.has_method("before_start_game"))
 	check("game is offline (not online, hosting)", (not ArenaContext.online) and ArenaContext.hosting)
 
-	# 4. Touch anywhere to join as player 1
-	await tap_at(Vector2(view.x * 0.5, view.y * 0.25))
-	await wait_s(2.5)
+	# 4. On phones player 1 joins by itself
+	await wait_s(3.0)
 	await shot("04_lobby_joined")
-	check("touch joins player 1", ArenaContext.match_data.player_slots.size() == 1)
+	check("player 1 joins automatically", ArenaContext.match_data.player_slots.size() == 1)
 	var p0: PlayerInput = InputManager.get_player_input(0)
 	check("player 1 uses touch input", p0.is_touch())
 

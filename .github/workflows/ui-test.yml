@@ -69,18 +69,17 @@ jobs:
       - name: Publish screenshots to the ci-screenshots branch
         if: always()
         run: |
-          mkdir -p /tmp/pub
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
           cp ci_screens/*.png /tmp/pub/ 2>/dev/null || true
           grep -E "AUTOTEST|SCRIPT ERROR|Parse Error" test.log > /tmp/pub/autotest.log 2>/dev/null || true
           tail -n 150 test.log > /tmp/pub/game_log_tail.txt 2>/dev/null || true
+          cd /tmp/pub
+          git init -q -b ci-screenshots
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"
-          git checkout --orphan ci-screenshots
-          git rm -rf . >/dev/null 2>&1 || true
-          cp /tmp/pub/* . 2>/dev/null || true
           git add -A
-          git commit -m "UI test screenshots for ${GITHUB_SHA}" || true
-          git push -f origin ci-screenshots
+          git commit -q -m "UI test screenshots for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots
 
       - name: Upload screenshots
         if: always()

@@ -95,6 +95,24 @@ func _ready():
 	LobbyManager.player_left_slot.connect(remove_player)
 	LobbyManager.initialize_players()
 
+	if Build.is_mobile and ArenaContext.hosting:
+		_auto_join_touch_player()
+
+
+# On phones the touchscreen player joins by itself (a tap-to-join gesture can't reach this
+# node because the lobby UI consumes touches). Controllers can still join with the A button.
+func _auto_join_touch_player():
+	await Timeout.seconds(0.8)  # let the player cards finish animating in
+	if not is_inside_tree() or LobbyManager.requesting_slot:
+		return
+
+	var steam_id = Steam.getSteamID()
+	var already_joined = ArenaContext.match_data.player_slots.any(
+		func(slot): return slot.device == -1 and slot.player_steam_id == steam_id
+	)
+	if not already_joined:
+		LobbyManager.request_slot(-1, steam_id, Steam.getPersonaName())
+
 
 func animate_player_cards():
 	await Timeout.seconds(0.2)
@@ -161,7 +179,11 @@ func create_player(slot: Dictionary):
 	var player_card = ui_player_card_nodes[slot.player_index]
 	if is_local_player:
 		if slot.device == -1:
-			switch_to_keyboard_control_prompts()
+			if Build.is_mobile:
+				# The touchscreen takes the "keyboard" slot: don't show keyboard hints.
+				keyboard_mouse_joined = true
+			else:
+				switch_to_keyboard_control_prompts()
 
 	player_card.get_node("JoinPanel").modulate.a = 0
 

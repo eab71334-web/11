@@ -6,8 +6,8 @@ extends CanvasLayer
 class_name TouchControls
 
 # ثوابت الحجم والموضع
-const JOYSTICK_RADIUS   := 90.0
-const BUTTON_SIZE       := 110.0
+const JOYSTICK_RADIUS   := 260.0
+const BUTTON_SIZE       := 230.0
 const JOYSTICK_DEAD     := 0.15
 
 # مراجع العقد (تُنشأ في الكود)
@@ -57,28 +57,25 @@ func _ready():
 
 
 func _build_ui():
-	var viewport_size := get_viewport().get_visible_rect().size
+	var vs := get_viewport().get_visible_rect().size
+	var edge := 110.0
+	var stick_y := vs.y - JOYSTICK_RADIUS - 190.0
+	var btn_x := edge + JOYSTICK_RADIUS * 2.0 + 70.0 + BUTTON_SIZE / 2.0
 
-	# ---- جويستيك يسار (حركة اليد اليسرى) ----
-	left_joystick_base = _make_joystick_base(
-		Vector2(JOYSTICK_RADIUS + 30, viewport_size.y - JOYSTICK_RADIUS - 30)
-	)
+	# ---- جويستيك يسار (اليد اليسرى) وجويستيك يمين (اليد اليمنى) ----
+	left_joystick_base = _make_joystick_base(Vector2(edge + JOYSTICK_RADIUS, stick_y))
 	left_joystick_knob = _make_joystick_knob(left_joystick_base)
-
-	# ---- جويستيك يمين (حركة اليد اليمنى) ----
-	right_joystick_base = _make_joystick_base(
-		Vector2(viewport_size.x * 0.38, viewport_size.y - JOYSTICK_RADIUS - 30)
-	)
+	right_joystick_base = _make_joystick_base(Vector2(vs.x - edge - JOYSTICK_RADIUS, stick_y))
 	right_joystick_knob = _make_joystick_knob(right_joystick_base)
 
-	# ---- أزرار الجانب الأيمن ----
-	var bx := viewport_size.x - BUTTON_SIZE - 20
-	var by := viewport_size.y - BUTTON_SIZE * 3 - 60
-
-	btn_jump    = _make_button("⬆", Color(0.3, 0.6, 1.0),  Vector2(bx, by))
-	btn_lh_grab = _make_button("L", Color(1.0, 0.6, 0.2),  Vector2(bx - BUTTON_SIZE - 10, by + BUTTON_SIZE + 10))
-	btn_rh_grab = _make_button("R", Color(0.9, 0.3, 0.3),  Vector2(bx, by + BUTTON_SIZE + 10))
-	btn_action  = _make_button("●", Color(0.4, 0.9, 0.4),  Vector2(bx - BUTTON_SIZE - 10, by))
+	# ---- يسار: L فوق/بجانب الجويستيك، والقفز فوقه ----
+	var half := BUTTON_SIZE / 2.0
+	btn_lh_grab = _make_button("L", Color(1.0, 0.6, 0.2), Vector2(btn_x - half, stick_y + 50.0 - half))
+	btn_jump = _make_button("⬆", Color(0.3, 0.6, 1.0), Vector2(btn_x - half, stick_y - 210.0 - half))
+	# ---- يمين: R بجانب الجويستيك، والإجراء فوقه ----
+	var rbtn_x := vs.x - btn_x
+	btn_rh_grab = _make_button("R", Color(0.9, 0.3, 0.3), Vector2(rbtn_x - half, stick_y + 50.0 - half))
+	btn_action = _make_button("●", Color(0.4, 0.9, 0.4), Vector2(rbtn_x - half, stick_y - 210.0 - half))
 
 	# ربط إشارات الأزرار
 	btn_jump.button_pressed_signal.connect(func(): jump_pressed.emit())
@@ -93,22 +90,30 @@ func _build_ui():
 
 # ==================  جويستيك  ==================
 
+static func _circle(diameter: float, fill: Color, border: Color) -> Panel:
+	var p := Panel.new()
+	p.size = Vector2(diameter, diameter)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fill
+	sb.border_color = border
+	sb.set_border_width_all(6)
+	sb.set_corner_radius_all(int(diameter / 2.0))
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
 func _make_joystick_base(center: Vector2) -> Control:
-	var base := ColorRect.new()
-	base.size = Vector2(JOYSTICK_RADIUS * 2, JOYSTICK_RADIUS * 2)
+	var base := _circle(JOYSTICK_RADIUS * 2.0, Color(1, 1, 1, 0.20), Color(1, 1, 1, 0.55))
 	base.position = center - Vector2(JOYSTICK_RADIUS, JOYSTICK_RADIUS)
-	base.color = Color(1, 1, 1, 0.12)
-	# دائرة بالـ shader بدل الـ rect — نستخدم ColorRect مع modulate
 	add_child(base)
 	return base
 
 
 func _make_joystick_knob(base: Control) -> Control:
-	var knob := ColorRect.new()
-	var knob_size = JOYSTICK_RADIUS * 0.7
-	knob.size = Vector2(knob_size, knob_size)
+	var knob_size := JOYSTICK_RADIUS * 0.7
+	var knob := _circle(knob_size, Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.9))
 	knob.position = base.size / 2 - Vector2(knob_size / 2, knob_size / 2)
-	knob.color = Color(1, 1, 1, 0.5)
 	base.add_child(knob)
 	return knob
 
@@ -230,17 +235,27 @@ class TouchButton extends Control:
 		size     = Vector2(sz, sz)
 		position = pos
 
-		var bg := ColorRect.new()
-		bg.size  = size
-		bg.color = Color(clr.r, clr.g, clr.b, 0.75)
+		var bg := Panel.new()
+		bg.size = size
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(clr.r, clr.g, clr.b, 0.55)
+		sb.border_color = Color(1, 1, 1, 0.85)
+		sb.set_border_width_all(6)
+		sb.set_corner_radius_all(int(sz / 2.0))
+		bg.add_theme_stylebox_override("panel", sb)
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg)
 
 		label_node = Label.new()
 		label_node.text = lbl
-		label_node.add_theme_font_size_override("font_size", int(sz * 0.38))
-		label_node.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+		label_node.size = size
+		label_node.add_theme_font_size_override("font_size", int(sz * 0.42))
+		label_node.add_theme_color_override("font_color", Color.WHITE)
+		label_node.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		label_node.add_theme_constant_override("outline_size", 10)
 		label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label_node.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+		label_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(label_node)
 
 	func _check_touch(event: InputEventScreenTouch):
