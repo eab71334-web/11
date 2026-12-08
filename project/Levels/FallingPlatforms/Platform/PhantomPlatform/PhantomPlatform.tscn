@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://btmbdhtqiofhy"]
+
+[ext_resource type="PackedScene" uid="uid://cj17cgpwyu3nq" path="res://Levels/FallingPlatforms/Platform/PlatformBase.tscn" id="1_jxy6r"]
+[ext_resource type="Script" path="res://Levels/FallingPlatforms/Platform/PhantomPlatform/PhantomPlatform.gd" id="1_si66b"]
+[ext_resource type="PackedScene" uid="uid://dcnkyate44l6o" path="res://Levels/FallingPlatforms/Platform/DefaultPlatform.tscn" id="3_2afpw"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="4_bbnco"]
+
+[node name="PhantomPlatform" type="Node2D" node_paths=PackedStringArray("health_component")]
+position = Vector2(0, 1)
+script = ExtResource("1_si66b")
+health_component = NodePath("HealthComponent")
+
+[node name="PlatformBase" parent="." instance=ExtResource("1_jxy6r")]
+manual_setup = true
+
+[node name="ExtendedRigidBody2D" parent="PlatformBase" instance=ExtResource("3_2afpw")]
+mass = 15.0
+max_contacts_reported = 1
+contact_monitor = true
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_bbnco")
+max_health = 8.0

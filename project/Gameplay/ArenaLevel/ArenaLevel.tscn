@@ -1,0 +1,76 @@
+[gd_scene load_steps=29 format=3 uid="uid://c1nwy7gbgma5l"]
+
+[ext_resource type="Script" path="res://Gameplay/ArenaLevel/ArenaLevel.gd" id="1_50ak8"]
+[ext_resource type="PackedScene" uid="uid://c6y6bc8dxg17y" path="res://Effects/BackgroundShadowCanvas/BackgroundShadowCanvas.tscn" id="2_5jhef"]
+[ext_resource type="PackedScene" uid="uid://b7wl4xapwtfdg" path="res://Effects/Backgrounds/SquareAccordion/SquareAccordion.tscn" id="2_6n1dt"]
+[ext_resource type="Script" path="res://Gameplay/StateSyncManager.gd" id="2_jj78w"]
+[ext_resource type="PackedScene" uid="uid://b64m5tsnmet2f" path="res://Effects/ParticleCanvas/ParticleCanvas.tscn" id="5_245oo"]
+[ext_resource type="PackedScene" uid="uid://bddxg8bosdfdw" path="res://Effects/Lights/GlobalLight.tscn" id="7_38qbr"]
+[ext_resource type="PackedScene" uid="uid://clc2je2auhlxu" path="res://Effects/Explosion/ExplosionEffect.tscn" id="7_lhby8"]
+[ext_resource type="Script" path="res://Gameplay/ExplosionManager.gd" id="8_7ihf5"]
+[ext_resource type="Script" path="res://Gameplay/ArenaLevel/ColorPalette.gd" id="9_eigaw"]
+[ext_resource type="Resource" uid="uid://dsnqjg2ocdbhm" path="res://Utilities/ColorPalettes/purple.tres" id="10_bbu8r"]
+[ext_resource type="PackedScene" uid="uid://ca0j3me1dhcti" path="res://Effects/Fanfare/Fanfare.tscn" id="10_dpupu"]
+[ext_resource type="Resource" uid="uid://ccbapo5m4mck3" path="res://Utilities/ColorPalettes/blue_green.tres" id="11_mc2ut"]
+[ext_resource type="Script" path="res://Gameplay/ArenaLevel/Background.gd" id="12_ghu4j"]
+[ext_resource type="Resource" uid="uid://bjmkc0wicsp2b" path="res://Utilities/ColorPalettes/yellow.tres" id="12_s8j06"]
+[ext_resource type="Resource" uid="uid://clw00qnktyhvl" path="res://Utilities/ColorPalettes/dusk.tres" id="12_ywglx"]
+[ext_resource type="PackedScene" uid="uid://crloln48lf3dx" path="res://Effects/Backgrounds/Blobs/Blobs.tscn" id="13_1vh2h"]
+[ext_resource type="Resource" uid="uid://uxllvot432ws" path="res://Utilities/ColorPalettes/green.tres" id="13_p207w"]
+[ext_resource type="Resource" uid="uid://x03qs6sewcq1" path="res://Utilities/ColorPalettes/red.tres" id="13_ytd2m"]
+[ext_resource type="Resource" uid="uid://bk3acmxfp1nou" path="res://Utilities/ColorPalettes/blue.tres" id="14_5qmxa"]
+[ext_resource type="Script" path="res://Effects/Backgrounds/BackgroundResource.gd" id="14_xulca"]
+[ext_resource type="Resource" uid="uid://b8e0o08mnnej2" path="res://Utilities/ColorPalettes/noon.tres" id="17_2kst0"]
+[ext_resource type="Resource" uid="uid://dbv08isulcm1q" path="res://Utilities/ColorPalettes/sunset.tres" id="18_15ug4"]
+[ext_resource type="PackedScene" uid="uid://b2fc861nmoqid" path="res://Effects/Backgrounds/SinMountains/SinMountains.tscn" id="19_nx42s"]
+[ext_resource type="PackedScene" uid="uid://cuedse5wm0n8a" path="res://Effects/Backgrounds/SolidColor/SolidColor.tscn" id="20_cobhv"]
+[ext_resource type="PackedScene" uid="uid://b16a2qeyevuoc" path="res://UI/OnlineStatus/OnlineStatus.tscn" id="21_2jly4"]
+
+[sub_resource type="Resource" id="Resource_8p102"]
+script = ExtResource("14_xulca")
+background_scene = ExtResource("13_1vh2h")
+force = false
+disable = false
+
+[sub_resource type="Resource" id="Resource_qwfvw"]
+script = ExtResource("14_xulca")
+background_scene = ExtResource("2_6n1dt")
+force = false
+disable = false
+
+[sub_resource type="Resource" id="Resource_rtufe"]
+script = ExtResource("14_xulca")
+background_scene = ExtResource("19_nx42s")
+force = false
+disable = false
+
+[node name="ArenaLevel" type="Node2D"]
+script = ExtResource("1_50ak8")
+
+[node name="StateSyncManager" type="Node" parent="."]
+script = ExtResource("2_jj78w")
+
+[node name="ParticleCanvas" parent="." instance=ExtResource("5_245oo")]
+
+[node name="BackgroundShadowCanvas" parent="." instance=ExtResource("2_5jhef")]
+
+[node name="GlobalLight" parent="." instance=ExtResource("7_38qbr")]
+visible = false
+position = Vector2(2.1684e-19, 2.1684e-19)
+
+[node name="ExplosionManager" type="Node2D" parent="."]
+script = ExtResource("8_7ihf5")
+ExplosionScene = ExtResource("7_lhby8")
+
+[node name="Fanfare" parent="." instance=ExtResource("10_dpupu")]
+
+[node name="ColorPalette" type="Node2D" parent="."]
+script = ExtResource("9_eigaw")
+palettes = Array[Resource("res://Utilities/ColorPalettes/PaletteResource.gd")]([ExtResource("10_bbu8r"), ExtResource("11_mc2ut"), ExtResource("12_ywglx"), ExtResource("13_ytd2m"), ExtResource("13_p207w"), ExtResource("14_5qmxa"), ExtResource("12_s8j06"), ExtResource("17_2kst0"), ExtResource("18_15ug4")])
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("12_ghu4j")
+simple_background = ExtResource("20_cobhv")
+packed_backgrounds = Array[ExtResource("14_xulca")]([SubResource("Resource_8p102"), SubResource("Resource_qwfvw"), SubResource("Resource_rtufe")])
+
+[node name="OnlineStatus" parent="." instance=ExtResource("21_2jly4")]

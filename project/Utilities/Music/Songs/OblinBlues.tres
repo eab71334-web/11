@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://dxvybg71y8la"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_e6woy"]
+[ext_resource type="AudioStream" uid="uid://8peloph01pxg" path="res://Utilities/Music/Songs/OblinBlues.ogg" id="2_fktgp"]
+
+[resource]
+script = ExtResource("1_e6woy")
+song_stream = ExtResource("2_fktgp")
+reference_key = ""
+name = "Oblin Blues"
+artist = "Axel Rosén"
+relative_db = -5.0

@@ -1,0 +1,438 @@
+[gd_scene load_steps=13 format=3 uid="uid://dyb7mfg0wo7uv"]
+
+[ext_resource type="PackedScene" uid="uid://c1nwy7gbgma5l" path="res://Gameplay/ArenaLevel/ArenaLevel.tscn" id="1_at838"]
+[ext_resource type="PackedScene" uid="uid://ca1dfswiu88rr" path="res://Entities/GameBounds/GameBounds.tscn" id="2_eeyue"]
+[ext_resource type="PackedScene" uid="uid://b0jdswrh78knq" path="res://Entities/Character/Character.tscn" id="3_flx60"]
+[ext_resource type="Script" path="res://Effects/CollisionShapeCanvas/CollisionShapeCanvas.gd" id="4_6cw36"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="5_qqr6b"]
+[ext_resource type="PackedScene" uid="uid://c00h60c747841" path="res://Gameplay/ArenaCamera/ArenaCamera.tscn" id="5_qsjhh"]
+[ext_resource type="PackedScene" uid="uid://duvxxqdem50kl" path="res://Entities/Crate/BigCrate.tscn" id="6_igcry"]
+[ext_resource type="PackedScene" uid="uid://bumr4h8p25ywm" path="res://Entities/BalloonSpawner/BalloonSpawner.tscn" id="9_6bguv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyag5"]
+size = Vector2(2146, 1421)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8mgy"]
+size = Vector2(299.998, 140)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_iy365"]
+a = Vector2(15, -1)
+b = Vector2(-12, 1)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fjpln"]
+a = Vector2(-82, 0)
+b = Vector2(-91, 0)
+
+[node name="CrateBalance" type="Node2D"]
+
+[node name="ArenaLevel" parent="." node_paths=PackedStringArray("collision_shape_canvas") instance=ExtResource("1_at838")]
+collision_shape_canvas = NodePath("CollisionShapeCanvas")
+
+[node name="GameBounds" parent="ArenaLevel" instance=ExtResource("2_eeyue")]
+visible = false
+
+[node name="GameBoundsCollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/GameBounds"]
+position = Vector2(13, -512.5)
+shape = SubResource("RectangleShape2D_iyag5")
+
+[node name="Character" parent="ArenaLevel" instance=ExtResource("3_flx60")]
+position = Vector2(-806, -604)
+
+[node name="Character4" parent="ArenaLevel" instance=ExtResource("3_flx60")]
+position = Vector2(806, -604)
+player_index = 1
+
+[node name="Character2" parent="ArenaLevel" instance=ExtResource("3_flx60")]
+position = Vector2(-436, -604)
+player_index = 2
+
+[node name="Character3" parent="ArenaLevel" instance=ExtResource("3_flx60")]
+position = Vector2(436, -604)
+player_index = 3
+
+[node name="CollisionShapeCanvas" type="Node2D" parent="ArenaLevel"]
+script = ExtResource("4_6cw36")
+
+[node name="Pillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-804, -72)
+metadata/_edit_group_ = true
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar"]
+position = Vector2(2.08165e-12, 504)
+collision_layer = 17760261
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar/Ground"]
+position = Vector2(2, 77)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a8mgy")
+
+[node name="CratePillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar"]
+position = Vector2(2.08165e-12, -33)
+metadata/_edit_group_ = true
+
+[node name="Crate4" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 403)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate5" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 303)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate6" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 203)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate7" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 103)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate8" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 2.99997)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate9" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -97)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate10" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -197)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate11" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -297)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate12" parent="ArenaLevel/CollisionShapeCanvas/Pillar/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -397)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Pillar3" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(804, -72)
+metadata/_edit_group_ = true
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar3"]
+position = Vector2(2.08165e-12, 504)
+collision_layer = 17760261
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/Ground"]
+position = Vector2(2, 77)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a8mgy")
+
+[node name="CratePillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar3"]
+position = Vector2(2.08165e-12, -33)
+metadata/_edit_group_ = true
+
+[node name="Crate4" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 403)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate5" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 303)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate6" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 203)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate7" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 103)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate8" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 2.99997)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate9" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -97)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate10" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -197)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate11" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -297)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate12" parent="ArenaLevel/CollisionShapeCanvas/Pillar3/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -397)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Pillar2" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-438, -72)
+metadata/_edit_group_ = true
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar2"]
+position = Vector2(2.08165e-12, 504)
+collision_layer = 17760261
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/Ground"]
+position = Vector2(2, 77)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a8mgy")
+
+[node name="CratePillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar2"]
+position = Vector2(2.08165e-12, -33)
+metadata/_edit_group_ = true
+
+[node name="Crate4" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 403)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate5" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 303)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate6" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 203)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate7" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 103)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate8" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 2.99997)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate9" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -97)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate10" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -197)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate11" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -297)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate12" parent="ArenaLevel/CollisionShapeCanvas/Pillar2/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -397)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Pillar4" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(438, -72)
+metadata/_edit_group_ = true
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar4"]
+position = Vector2(2.08165e-12, 504)
+collision_layer = 17760261
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/Ground"]
+position = Vector2(2, 77)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a8mgy")
+
+[node name="CratePillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar4"]
+position = Vector2(2.08165e-12, -33)
+metadata/_edit_group_ = true
+
+[node name="Crate4" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 403)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate5" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 303)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate6" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 203)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate7" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 103)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate8" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 2.99997)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate9" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -97)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate10" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -197)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate11" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -297)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Crate12" parent="ArenaLevel/CollisionShapeCanvas/Pillar4/CratePillar" instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -397)
+rotation = -0.00460963
+sleeping = true
+
+[node name="Pillar5" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-3, -72)
+metadata/_edit_group_ = true
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar5"]
+position = Vector2(2.08165e-12, 504)
+collision_layer = 17760261
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/Ground"]
+position = Vector2(2, 77)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_a8mgy")
+
+[node name="CratePillar" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Pillar5"]
+position = Vector2(2.08165e-12, -33)
+metadata/_edit_group_ = true
+
+[node name="Crate4" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 403)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate4/AudioStreamPlayer2D")
+
+[node name="Crate5" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 303)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate5/AudioStreamPlayer2D")
+
+[node name="Crate6" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 203)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate6/AudioStreamPlayer2D")
+
+[node name="Crate7" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 103)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate7/AudioStreamPlayer2D")
+
+[node name="Crate8" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, 2.99997)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate8/AudioStreamPlayer2D")
+
+[node name="Crate9" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -97)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate9/AudioStreamPlayer2D")
+
+[node name="Crate10" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -197)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate10/AudioStreamPlayer2D")
+
+[node name="Crate11" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -297)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate11/AudioStreamPlayer2D")
+
+[node name="Crate12" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -397)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate12/AudioStreamPlayer2D")
+
+[node name="Crate13" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -496)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate9/AudioStreamPlayer2D")
+
+[node name="Crate14" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -596)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate10/AudioStreamPlayer2D")
+
+[node name="Crate15" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -696)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate11/AudioStreamPlayer2D")
+
+[node name="Crate16" parent="ArenaLevel/CollisionShapeCanvas/Pillar5/CratePillar" node_paths=PackedStringArray("impact_sound") instance=ExtResource("6_igcry")]
+position = Vector2(2.08165e-12, -796)
+rotation = -0.00460963
+sleeping = true
+impact_sound = NodePath("../../../Pillar4/CratePillar/Crate12/AudioStreamPlayer2D")
+
+[node name="LeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-798, 404)
+collision_layer = 17235973
+collision_mask = 1793
+mass = 15.0
+linear_damp = 10.0
+angular_damp = 10.0
+script = ExtResource("5_qqr6b")
+
+[node name="ArenaCamera" parent="ArenaLevel" instance=ExtResource("5_qsjhh")]
+position = Vector2(16, -511)
+zoom = Vector2(2, 2)
+
+[node name="BalloonSpawner" parent="." instance=ExtResource("9_6bguv")]
+position = Vector2(0, 100)
+min_spawn_frequency = 5.0
+max_spawn_frequency = 10.0
+
+[node name="Area2D" type="Area2D" parent="BalloonSpawner"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BalloonSpawner/Area2D"]
+position = Vector2(-610, -8)
+shape = SubResource("SegmentShape2D_iy365")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BalloonSpawner/Area2D"]
+position = Vector2(623, 6)
+shape = SubResource("SegmentShape2D_iy365")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BalloonSpawner/Area2D"]
+position = Vector2(-143, 0)
+shape = SubResource("SegmentShape2D_fjpln")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BalloonSpawner/Area2D"]
+position = Vector2(296, 5)
+shape = SubResource("SegmentShape2D_fjpln")

@@ -1,0 +1,140 @@
+[gd_scene load_steps=11 format=3 uid="uid://cbxa1aj584a4s"]
+
+[ext_resource type="Script" path="res://UI/Modal/Modal.gd" id="1_8gw7m"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_bpu1h"]
+[ext_resource type="PackedScene" uid="uid://bbhi45e8ui5em" path="res://UI/SadLink.tscn" id="3_fy8np"]
+[ext_resource type="PackedScene" uid="uid://ccxdtkg4nh8v5" path="res://UI/ControlPrompt/ControlPrompt.tscn" id="4_i1rar"]
+[ext_resource type="AudioStream" uid="uid://cqpl4cegrxgul" path="res://UI/Sounds/menu_back.wav" id="5_lngt5"]
+[ext_resource type="AudioStream" uid="uid://btw75tt1w3fbn" path="res://UI/Sounds/button_happy.wav" id="6_gyub8"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_snykt"]
+action = &"BACK"
+
+[sub_resource type="Shortcut" id="Shortcut_og2iw"]
+events = [SubResource("InputEventAction_snykt")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_vssp3"]
+action = &"JUMP"
+
+[sub_resource type="Shortcut" id="Shortcut_kcm1r"]
+events = [SubResource("InputEventAction_vssp3")]
+
+[node name="Modal" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_8gw7m")
+
+[node name="Container" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bpu1h")
+
+[node name="Background" type="ColorRect" parent="Container"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00784314, 0.00392157, 0, 0.67451)
+
+[node name="MarginContainer" type="MarginContainer" parent="Container"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Container/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"HeaderMedium"
+text = "<Title>"
+
+[node name="Content" type="PanelContainer" parent="Container/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"ModalPanel"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 55
+
+[node name="CloseContainer" type="HBoxContainer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.980392)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Close" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/CloseContainer" instance=ExtResource("3_fy8np")]
+unique_name_in_owner = true
+process_priority = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+shortcut = SubResource("Shortcut_og2iw")
+text = "Close"
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/CloseContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+
+[node name="ControlPrompt" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/CloseContainer/MarginContainer" instance=ExtResource("4_i1rar")]
+layout_mode = 2
+action = "BACK"
+
+[node name="ConfirmContainer" type="HBoxContainer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.980392)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Confirm" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/ConfirmContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("3_fy8np")]
+unique_name_in_owner = true
+process_priority = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+shortcut = SubResource("Shortcut_kcm1r")
+text = "Confirm"
+focus_sound = NodePath("../../CloseContainer/Close/FocusSound")
+press_sound = NodePath("../HappyPressSound")
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/ConfirmContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 15
+
+[node name="ControlPrompt" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/ConfirmContainer/MarginContainer" instance=ExtResource("4_i1rar")]
+layout_mode = 2
+
+[node name="HappyPressSound" type="AudioStreamPlayer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/ConfirmContainer"]
+unique_name_in_owner = true
+stream = ExtResource("6_gyub8")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="SadPressSound" type="AudioStreamPlayer" parent="Container/MarginContainer/VBoxContainer/HBoxContainer/ConfirmContainer"]
+unique_name_in_owner = true
+stream = ExtResource("5_lngt5")
+volume_db = 2.0
+bus = &"SFX"

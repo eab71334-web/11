@@ -1,0 +1,266 @@
+[gd_scene load_steps=24 format=3 uid="uid://dr5wydhvyygot"]
+
+[ext_resource type="Script" path="res://Entities/Balloon/Balloon.gd" id="1_0svxl"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="1_7pm26"]
+[ext_resource type="Texture2D" uid="uid://dtnvabc2akig5" path="res://Entities/Balloon/Sprites/BalloonNeck.webp" id="3_4c37c"]
+[ext_resource type="Texture2D" uid="uid://ckq4y3eyc0vs4" path="res://Entities/Balloon/Sprites/BalloonBody.webp" id="4_cb245"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="4_wpixf"]
+[ext_resource type="Texture2D" uid="uid://s2o0ijeqaxfv" path="res://Entities/Balloon/Sprites/BalloonBodyNormal.webp" id="6_vqt2x"]
+[ext_resource type="PackedScene" uid="uid://cln56443hx3bg" path="res://Effects/Particles/LandingParticles.tscn" id="7_eskyr"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="7_v13ol"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u41ot"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6cqu7"]
+bounce = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgdt6"]
+shader = ExtResource("4_wpixf")
+shader_parameter/lightIntensity = 0.4
+shader_parameter/lightOpacity = 0.75
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ax6du"]
+diffuse_texture = ExtResource("4_cb245")
+normal_texture = ExtResource("6_vqt2x")
+
+[sub_resource type="Curve" id="Curve_33g0b"]
+max_value = 100.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.705882, 100), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ryypq"]
+curve = SubResource("Curve_33g0b")
+
+[sub_resource type="Curve" id="Curve_qm8pj"]
+_data = [Vector2(0.00336134, 0.362637), 0.0, -1.13293, 0, 0, Vector2(0.352941, 0.406593), 0.198135, 0.198135, 0, 0, Vector2(1, 0.00367868), -3.47783, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xc7sh"]
+curve = SubResource("Curve_qm8pj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_itu1q"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 50.472
+initial_velocity_min = 121.6
+initial_velocity_max = 121.6
+gravity = Vector3(0, -50, 0)
+damping_curve = SubResource("CurveTexture_ryypq")
+scale_min = 0.2
+scale_max = 0.4
+scale_curve = SubResource("CurveTexture_xc7sh")
+color = Color(0.960784, 0.972549, 0.972549, 1)
+turbulence_noise_strength = 12.62
+turbulence_noise_scale = 1.965
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kb55j"]
+radius = 34.35
+height = 75.1
+
+[sub_resource type="Animation" id="Animation_7saop"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/CollisionShape2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_blq2p"]
+resource_name = "deflate"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Neck/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.95, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.95, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.25, 0.25)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/CollisionShape2D:shape")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.95, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("CapsuleShape2D_kb55j"), SubResource("CapsuleShape2D_kb55j")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.95, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 20)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body/CollisionShape2D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.95, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.45, 0.7, 0.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"start_blink"
+}, {
+"args": [],
+"method": &"deflate"
+}, {
+"args": [],
+"method": &"make_ungrabbable"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cnhf1"]
+_data = {
+"RESET": SubResource("Animation_7saop"),
+"deflate": SubResource("Animation_blq2p")
+}
+
+[sub_resource type="Animation" id="Animation_mi01e"]
+resource_name = "BlinkAnimationPlayer"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.5, 1.5, 1.5, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_22ynl"]
+_data = {
+"blink": SubResource("Animation_mi01e")
+}
+
+[node name="Balloon" type="Node2D" node_paths=PackedStringArray("health_component")]
+script = ExtResource("1_0svxl")
+health_component = NodePath("HealthComponent")
+
+[node name="Neck" type="RigidBody2D" parent="."]
+position = Vector2(0, 44)
+collision_layer = 0
+collision_mask = 0
+mass = 3.0
+gravity_scale = 0.0
+script = ExtResource("1_7pm26")
+
+[node name="Sprite2D" type="Sprite2D" parent="Neck"]
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_4c37c")
+offset = Vector2(0, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Neck"]
+shape = SubResource("CircleShape2D_u41ot")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Neck"]
+position = Vector2(-5, -5)
+node_a = NodePath("..")
+node_b = NodePath("../../Body")
+softness = 0.01
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="Neck"]
+position = Vector2(5, -5)
+node_a = NodePath("..")
+node_b = NodePath("../../Body")
+softness = 0.01
+
+[node name="Body" type="RigidBody2D" parent="."]
+collision_layer = 17236047
+collision_mask = 1793
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_6cqu7")
+gravity_scale = 0.0
+linear_damp = 0.5
+angular_damp = 1.0
+script = ExtResource("1_7pm26")
+climbable = true
+metadata/body_color = Color(0.784314, 0.635294, 0.909804, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Body"]
+light_mask = 6
+material = SubResource("ShaderMaterial_dgdt6")
+position = Vector2(0, 38)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_ax6du")
+offset = Vector2(0, -74)
+
+[node name="FizzleParticles" parent="Body" instance=ExtResource("7_eskyr")]
+unique_name_in_owner = true
+position = Vector2(0, 44)
+scale = Vector2(1, 1)
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_itu1q")
+lifetime = 0.1
+one_shot = false
+explosiveness = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 7.45058e-06)
+shape = SubResource("CapsuleShape2D_kb55j")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("7_v13ol")
+max_health = 20.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cnhf1")
+}
+
+[node name="BlinkAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_22ynl")
+}

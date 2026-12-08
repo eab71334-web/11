@@ -1,0 +1,140 @@
+[gd_scene load_steps=19 format=3 uid="uid://ccxdtkg4nh8v5"]
+
+[ext_resource type="Script" path="res://UI/ControlPrompt/ControlPrompt.gd" id="1_ldm0u"]
+[ext_resource type="Texture2D" uid="uid://bmr8xp2g0f20l" path="res://UI/ControlPrompt/Sprites/A.webp" id="1_qg11a"]
+[ext_resource type="Texture2D" uid="uid://b7akwi3q4ewa5" path="res://UI/ControlPrompt/Sprites/B.webp" id="2_kxfhb"]
+[ext_resource type="Texture2D" uid="uid://c75y0a0ycld4q" path="res://UI/ControlPrompt/Sprites/X.webp" id="4_kwbfh"]
+[ext_resource type="Texture2D" uid="uid://qohd62i1yoij" path="res://UI/ControlPrompt/Sprites/Y.webp" id="5_d8dum"]
+[ext_resource type="Texture2D" uid="uid://dxuftdpnvbqt8" path="res://UI/ControlPrompt/Sprites/Start.webp" id="7_op72e"]
+[ext_resource type="Texture2D" uid="uid://cjldfus0w55bw" path="res://UI/ControlPrompt/Sprites/RightStick.webp" id="8_idite"]
+[ext_resource type="Texture2D" uid="uid://brnywikjqkw4q" path="res://UI/ControlPrompt/Sprites/LeftStick.webp" id="9_q37ke"]
+[ext_resource type="Texture2D" uid="uid://dogg4uokfq18u" path="res://UI/ControlPrompt/Sprites/LB.webp" id="10_rxf0q"]
+[ext_resource type="Texture2D" uid="uid://f3tspyoqo7w8" path="res://UI/ControlPrompt/Sprites/LT.webp" id="11_uo40h"]
+[ext_resource type="Texture2D" uid="uid://baykrmvgaql80" path="res://UI/ControlPrompt/Sprites/RB.webp" id="12_gsmcd"]
+[ext_resource type="Texture2D" uid="uid://c4ftpsn68qogs" path="res://UI/ControlPrompt/Sprites/RT.webp" id="13_0a3wx"]
+[ext_resource type="Texture2D" uid="uid://cqtf5c2i3kbjv" path="res://UI/ControlPrompt/Sprites/LeftClick.webp" id="15_r624e"]
+[ext_resource type="Texture2D" uid="uid://cs0k6i4d3yja4" path="res://UI/ControlPrompt/Sprites/Mouse.webp" id="16_4uuvw"]
+[ext_resource type="Texture2D" uid="uid://cf04ve8cw88ns" path="res://UI/ControlPrompt/Sprites/RightClick.webp" id="17_77hpo"]
+[ext_resource type="Texture2D" uid="uid://c4bk3jdn2wfis" path="res://UI/ControlPrompt/Sprites/Select.webp" id="21_7fa6c"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="24_o1eb2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o3iuc"]
+bg_color = Color(0.611765, 0.74902, 0.796078, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.109804, 0.152941, 0.184314, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="ControlPrompt" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 70.0
+offset_bottom = 70.0
+script = ExtResource("1_ldm0u")
+
+[node name="A" type="Sprite2D" parent="."]
+position = Vector2(35, 35)
+texture = ExtResource("1_qg11a")
+
+[node name="B" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("2_kxfhb")
+
+[node name="X" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("4_kwbfh")
+
+[node name="Y" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("5_d8dum")
+
+[node name="Start" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("7_op72e")
+
+[node name="RightStick" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("8_idite")
+
+[node name="LeftStick" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("9_q37ke")
+
+[node name="LB" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("10_rxf0q")
+
+[node name="LT" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 30)
+texture = ExtResource("11_uo40h")
+
+[node name="RB" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("12_gsmcd")
+
+[node name="RT" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 30)
+texture = ExtResource("13_0a3wx")
+
+[node name="Select" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(35, 35)
+texture = ExtResource("21_7fa6c")
+
+[node name="LeftClick" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(30, 35)
+texture = ExtResource("15_r624e")
+
+[node name="Mouse" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(30, 35)
+texture = ExtResource("16_4uuvw")
+
+[node name="RightClick" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(30, 35)
+texture = ExtResource("17_77hpo")
+
+[node name="KeyIcon" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_o3iuc")
+
+[node name="MarginContainer" type="MarginContainer" parent="KeyIcon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = -5
+
+[node name="KeyText" type="Label" parent="KeyIcon/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("24_o1eb2")
+theme_override_font_sizes/font_size = 36
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1

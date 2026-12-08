@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="ItemListResource" load_steps=12 format=3 uid="uid://bcyy1b8gnruf7"]
+
+[ext_resource type="Script" path="res://Entities/ItemList/ItemEntry.gd" id="1_hgojn"]
+[ext_resource type="Script" path="res://Entities/ItemList/ItemList.gd" id="1_lv582"]
+
+[sub_resource type="Resource" id="Resource_me72f"]
+script = ExtResource("1_hgojn")
+item_scene_name = "Oblinterator"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_6034o"]
+script = ExtResource("1_hgojn")
+item_scene_name = "GrenadeLauncher"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_bnwxq"]
+script = ExtResource("1_hgojn")
+item_scene_name = "RocketLauncher"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_akeq2"]
+script = ExtResource("1_hgojn")
+item_scene_name = "StickyRocket"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_yvnwm"]
+script = ExtResource("1_hgojn")
+item_scene_name = "Crate"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_n08sj"]
+script = ExtResource("1_hgojn")
+item_scene_name = "ExplodingCrate"
+included_in_demo = true
+properties = {}
+
+[sub_resource type="Resource" id="Resource_uuro4"]
+script = ExtResource("1_hgojn")
+item_scene_name = "Hammer"
+included_in_demo = false
+properties = {}
+
+[sub_resource type="Resource" id="Resource_n2tym"]
+script = ExtResource("1_hgojn")
+item_scene_name = "Crossbow"
+included_in_demo = false
+properties = {}
+
+[sub_resource type="Resource" id="Resource_ybyo4"]
+script = ExtResource("1_hgojn")
+item_scene_name = "Bow"
+included_in_demo = false
+properties = {}
+
+[resource]
+script = ExtResource("1_lv582")
+items = Array[ExtResource("1_hgojn")]([SubResource("Resource_me72f"), SubResource("Resource_6034o"), SubResource("Resource_bnwxq"), SubResource("Resource_akeq2"), SubResource("Resource_yvnwm"), SubResource("Resource_n08sj"), SubResource("Resource_uuro4"), SubResource("Resource_n2tym"), SubResource("Resource_ybyo4")])

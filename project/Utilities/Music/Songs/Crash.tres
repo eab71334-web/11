@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://f4uplw2tct7b"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_r5mrw"]
+[ext_resource type="AudioStream" uid="uid://d1mwcja6mdjfb" path="res://Sound/crash.mp3" id="2_ahae6"]
+
+[resource]
+script = ExtResource("1_r5mrw")
+song_stream = ExtResource("2_ahae6")
+reference_key = ""
+name = "Crash"
+artist = "Robin Björklund"

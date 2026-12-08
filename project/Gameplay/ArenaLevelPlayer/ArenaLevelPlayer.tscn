@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://gr2xxg84x2dr"]
+
+[ext_resource type="Script" path="res://Gameplay/ArenaLevelPlayer/ArenaLevelPlayer.gd" id="1_rluhl"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="2_hhf4x"]
+[ext_resource type="Resource" uid="uid://bhqs5prt6km0w" path="res://Resources/levels.tres" id="2_qqgy2"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_gk16v"]
+action = &"MENU"
+
+[sub_resource type="Shortcut" id="Shortcut_l4s8f"]
+events = [SubResource("InputEventAction_gk16v")]
+
+[node name="ArenaLevelPlayer" type="Node2D"]
+script = ExtResource("1_rluhl")
+level_list = ExtResource("2_qqgy2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="InGameMenuLink" parent="CanvasLayer" instance=ExtResource("2_hhf4x")]
+unique_name_in_owner = true
+shortcut = SubResource("Shortcut_l4s8f")

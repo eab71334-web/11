@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://8ca7pdds4ftx"]
+
+[ext_resource type="Script" path="res://UI/LinkButtonWithSound.gd" id="1_23mya"]
+
+[node name="LinkButtonWithSound" type="LinkButton"]
+size_flags_horizontal = 0
+focus_mode = 2
+text = "LinkButtonWithSound"
+underline = 2
+script = ExtResource("1_23mya")

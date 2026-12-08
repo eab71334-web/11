@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://vy8ggc82em5w"]
+
+[ext_resource type="Script" path="res://Entities/ItemSpawnPoint/ItemSpawnPoint.gd" id="1_2t658"]
+[ext_resource type="Texture2D" uid="uid://5uv76mburuc3" path="res://Entities/Oblinterator/Sprites/OblinteratorCrystalShape.png" id="2_to1qa"]
+
+[node name="ItemSpawnPoint" type="Node2D"]
+script = ExtResource("1_2t658")
+
+[node name="ItemSpawnPointSprite" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("2_to1qa")

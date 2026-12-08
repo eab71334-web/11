@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgtxikpxfhxw4"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_a6wl5"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="2_4e1df"]
+[ext_resource type="Script" path="res://UI/InGameMenu/InGameMenu.gd" id="2_7ww8f"]
+
+[node name="InGameMenu" type="MarginContainer"]
+process_mode = 3
+theme = ExtResource("1_a6wl5")
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+script = ExtResource("2_7ww8f")
+
+[node name="MenuItemContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ViewControlsLink" parent="MenuItemContainer" instance=ExtResource("2_4e1df")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "View Controls"
+
+[node name="SettingsLink" parent="MenuItemContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("2_4e1df")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Settings"
+focus_sound = NodePath("../ViewControlsLink/FocusSound")
+press_sound = NodePath("../ViewControlsLink/PressSound")
+
+[node name="MainMenuLink" parent="MenuItemContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("2_4e1df")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Exit to Main Menu"
+focus_sound = NodePath("../ViewControlsLink/FocusSound")
+press_sound = NodePath("../ViewControlsLink/PressSound")

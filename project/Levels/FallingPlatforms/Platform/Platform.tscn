@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6i00nayqe08s"]
+
+[ext_resource type="PackedScene" uid="uid://cj17cgpwyu3nq" path="res://Levels/FallingPlatforms/Platform/PlatformBase.tscn" id="1_eqm4i"]
+[ext_resource type="Script" path="res://Levels/FallingPlatforms/Platform/Platform.gd" id="1_naqt7"]
+[ext_resource type="PackedScene" uid="uid://dcnkyate44l6o" path="res://Levels/FallingPlatforms/Platform/DefaultPlatform.tscn" id="3_45pdf"]
+
+[node name="Platform" type="Node2D"]
+script = ExtResource("1_naqt7")
+
+[node name="PlatformBase" parent="." node_paths=PackedStringArray("rigid_body") instance=ExtResource("1_eqm4i")]
+rigid_body = NodePath("ExtendedRigidBody2D")
+manual_setup = true
+
+[node name="ExtendedRigidBody2D" parent="PlatformBase" instance=ExtResource("3_45pdf")]

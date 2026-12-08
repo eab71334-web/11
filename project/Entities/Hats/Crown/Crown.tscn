@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://n6il7n2eqou8"]
+
+[ext_resource type="Script" path="res://Entities/Hats/Crown/crown.gd" id="1_sxdrj"]
+[ext_resource type="Texture2D" uid="uid://dp2ucdhrxnyss" path="res://Entities/Hats/Crown/Crown@2x.png" id="2_g1d08"]
+[ext_resource type="AudioStream" uid="uid://d0fjnc73ds2o7" path="res://Entities/Hats/Crown/crown_impact.wav" id="3_m5vqk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwcvr"]
+size = Vector2(18, 34)
+
+[node name="Crown" type="RigidBody2D" node_paths=PackedStringArray("impact_sound")]
+position = Vector2(0, 7)
+collision_layer = 17235983
+collision_mask = 1793
+mass = 5.0
+can_sleep = false
+script = ExtResource("1_sxdrj")
+impact_sound = NodePath("AudioStreamPlayer2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.94714e-07, -9)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_iwcvr")
+
+[node name="Crown" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_g1d08")
+offset = Vector2(0, -30)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_m5vqk")
+bus = &"SFX"

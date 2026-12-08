@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://0v4mfv3yghw"]
+
+[node name="StaticBody2D" type="StaticBody2D"]
+collision_layer = 720901
+collision_mask = 1793

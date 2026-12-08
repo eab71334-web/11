@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvlag3do26fri"]
+
+[ext_resource type="Script" path="res://UI/TiledFaceBackground.gd" id="1_dnyx2"]
+[ext_resource type="Shader" path="res://UI/MainMenu/TiledFacesSliding.gdshader" id="1_nyl7x"]
+[ext_resource type="Texture2D" uid="uid://du3yjl0k00s3k" path="res://UI/ThanksForPlayingDemo/Sprites/face-tiled.png" id="1_vv1d5"]
+[ext_resource type="Texture2D" uid="uid://qcfq21bksus7" path="res://UI/MainMenu/Sprites/face-tiled-crown.png" id="2_7q1ct"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spqk4"]
+shader = ExtResource("1_nyl7x")
+shader_parameter/speed = 0.05
+
+[sub_resource type="Shader" id="Shader_ye350"]
+code = "shader_type canvas_item;
+
+const float speed = 0.05;
+const float tileSize = 1.0; // Adjust based on your tile size in UV space
+
+uniform float offset = 0.0;
+
+void fragment() {
+	vec2 new_uv = vec2(UV.x - TIME * speed, UV.y - TIME * speed);
+
+    // Calculate tile indices based on tileSize
+    float tileX = floor(new_uv.x / tileSize);
+    float tileY = floor(new_uv.y / tileSize);
+
+    // Use the fract part of uv to check if we're within a \"visible\" tile or not
+    bool isVisibleTile = mod(tileX + tileY + offset, 2.0) < 1.0;
+
+    if (isVisibleTile) {
+        COLOR = texture(TEXTURE, new_uv);
+    } else {
+        COLOR = vec4(0.0, 0.0, 0.0, 0.0); // Make the tile transparent
+    }
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvwvf"]
+shader = SubResource("Shader_ye350")
+shader_parameter/offset = 1.0
+
+[node name="Background" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dnyx2")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.980392, 0.921569, 1)
+
+[node name="TiledFaces" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_spqk4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vv1d5")
+stretch_mode = 1
+
+[node name="TiledFaces2" type="TextureRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_hvwvf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("2_7q1ct")
+expand_mode = 4
+stretch_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.980392, 0.921569, 0.905882)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://c3xxfkwscix34"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_hc50f"]
+[ext_resource type="AudioStream" uid="uid://d2b4qnl108dih" path="res://Utilities/Music/Songs/Muzak 12.mp3" id="2_cnjdj"]
+
+[resource]
+script = ExtResource("1_hc50f")
+song_stream = ExtResource("2_cnjdj")
+reference_key = "muzak"
+name = "Muzak"
+artist = "Robin Björklund"
+loop = true
+loop_begin = 5.0

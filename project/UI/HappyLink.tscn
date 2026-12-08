@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbax2o7vxe3ch"]
+
+[ext_resource type="Script" path="res://UI/LinkButtonWithSound.gd" id="1_pqdjl"]
+[ext_resource type="AudioStream" uid="uid://brmiyioekbgcl" path="res://UI/Sounds/menu_select_sound.wav" id="2_8m20f"]
+[ext_resource type="AudioStream" uid="uid://btw75tt1w3fbn" path="res://UI/Sounds/button_happy.wav" id="3_wk1lg"]
+
+[node name="HappyLink" type="LinkButton" node_paths=PackedStringArray("focus_sound", "press_sound")]
+underline = 2
+script = ExtResource("1_pqdjl")
+focus_sound = NodePath("FocusSound")
+press_sound = NodePath("PressSound")
+
+[node name="FocusSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_8m20f")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="PressSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_wk1lg")
+volume_db = 6.0
+bus = &"SFX"

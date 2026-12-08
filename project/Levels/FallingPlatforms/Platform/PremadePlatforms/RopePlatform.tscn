@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwns5jf56xm8u"]
+
+[ext_resource type="PackedScene" uid="uid://cj17cgpwyu3nq" path="res://Levels/FallingPlatforms/Platform/PlatformBase.tscn" id="1_ghfwo"]
+[ext_resource type="PackedScene" uid="uid://b6ceh83arthw6" path="res://Entities/Rope/Rope.tscn" id="2_bt34o"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="3_o2g2h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_73wkk"]
+radius = 17.8885
+
+[node name="RopePlatform" type="Node2D"]
+
+[node name="PlatformBase" parent="." node_paths=PackedStringArray("rigid_body") instance=ExtResource("1_ghfwo")]
+rigid_body = NodePath("../ExtendedRigidBody2D")
+speed = 500
+
+[node name="ExtendedRigidBody2D" type="RigidBody2D" parent="."]
+mass = 10.0
+script = ExtResource("3_o2g2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExtendedRigidBody2D"]
+shape = SubResource("CircleShape2D_73wkk")
+
+[node name="Rope" parent="." instance=ExtResource("2_bt34o")]
+start_node = NodePath("../ExtendedRigidBody2D")
+
+[node name="Marker2D" type="Marker2D" parent="Rope"]
+
+[node name="Marker2D2" type="Marker2D" parent="Rope"]
+position = Vector2(0, 200)

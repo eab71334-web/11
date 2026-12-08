@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://fwpmh8b00l8b"]
+
+[ext_resource type="Script" path="res://Entities/Target/Target.gd" id="1_gne5n"]
+[ext_resource type="Texture2D" uid="uid://cwjnwr8pycsee" path="res://Entities/Target/Target@2x.png" id="1_q3jnr"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="2_r3sa4"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="3_k43je"]
+[ext_resource type="PackedScene" uid="uid://dquaw2q18pgko" path="res://Effects/Particles/ConfettiParticles.tscn" id="5_8otf4"]
+[ext_resource type="AudioStream" uid="uid://b567kqu6mx2cu" path="res://Entities/Target/target_break.wav" id="6_0d6g0"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="7_d76oh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_05fq6"]
+radius = 34.1321
+
+[sub_resource type="Curve" id="Curve_2me5r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.89415, 0.985496), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4v8ja"]
+curve = SubResource("Curve_2me5r")
+
+[sub_resource type="Curve" id="Curve_3r42c"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.291634, 1), 0.0641541, 0.0538577, 0, 0, Vector2(0.323004, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_kqk85"]
+curve = SubResource("Curve_3r42c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j2ipk"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 75.0
+initial_velocity_min = 53.27
+initial_velocity_max = 373.32
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(2.08165e-12, 700, 2.08165e-12)
+attractor_interaction_enabled = false
+scale_min = 0.55
+scale_max = 0.65
+scale_curve = SubResource("CurveTexture_4v8ja")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 12.0
+turbulence_influence_min = 0.06
+turbulence_influence_max = 0.13
+turbulence_influence_over_life = SubResource("CurveTexture_kqk85")
+collision_mode = 1
+collision_friction = 0.14
+collision_bounce = 0.18
+collision_use_scale = true
+
+[node name="Target" type="Node2D"]
+z_index = 10
+script = ExtResource("1_gne5n")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+position = Vector2(2, 3)
+node_a = NodePath("../ExtendedRigidBody2D")
+node_b = NodePath("../StaticBody2D")
+bias = 0.5
+softness = 0.05
+
+[node name="ExtendedRigidBody2D" type="RigidBody2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 17760319
+collision_mask = 1793
+lock_rotation = true
+max_contacts_reported = 2
+contact_monitor = true
+script = ExtResource("2_r3sa4")
+climbable = true
+slingshottable = false
+health_component = NodePath("../HealthComponent")
+metadata/body_color = Color(0.592157, 0.215686, 0.341176, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExtendedRigidBody2D"]
+shape = SubResource("CircleShape2D_05fq6")
+
+[node name="ImpactSquash" type="Node2D" parent="ExtendedRigidBody2D" node_paths=PackedStringArray("parent_body")]
+script = ExtResource("3_k43je")
+parent_body = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="ExtendedRigidBody2D/ImpactSquash"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_q3jnr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 17760293
+collision_mask = 1793
+metadata/body_color = Color(0.592157, 0.215686, 0.341176, 1)
+
+[node name="ConfettiParticles" parent="." instance=ExtResource("5_8otf4")]
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_j2ipk")
+lifetime = 1.5
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_0d6g0")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("7_d76oh")
+max_health = 10.0

@@ -1,0 +1,152 @@
+extends Control
+
+
+func _ready():
+	generate_window_size_options()
+
+	%MasterSlider.call_deferred("grab_focus")
+	%MasterSlider.focus_entered.connect(scroll_to_top)
+	%ScreenshakeCheckbox.focus_entered.connect(scroll_to_bottom)
+
+	%MasterSlider.value_changed.connect(_on_master_slider_value_changed)
+	%SFXSlider.value_changed.connect(_on_sfx_slider_value_changed)
+	%MusicSlider.value_changed.connect(_on_music_slider_value_changed)
+	%ScreenshakeCheckbox.toggled.connect(_on_screenshake_toggled)
+	%ControllerRumbleCheckbox.toggled.connect(_on_rumble_toggled)
+	%VSyncCheckbox.toggled.connect(_on_vsync_toggled)
+	%WindowModeDropdown.item_selected.connect(_on_window_mode_selected)
+	%WindowSizeDropdown.item_selected.connect(_on_window_size_selected)
+
+	%ParticleDensitySlider.value_changed.connect(_on_particle_density_value_changed)
+	%LightsCheckbox.toggled.connect(_on_lights_toggled)
+	%ShadowsCheckbox.toggled.connect(_on_shadows_toggled)
+	%BackgroundEffectsCheckbox.toggled.connect(_on_background_effects_toggled)
+	%ActionPromptsCheckbox.toggled.connect(_on_action_prompts_toggled)
+
+	%MasterSlider.set_value(Settings.user_prefs.master_audio_level)
+	%SFXSlider.set_value(Settings.user_prefs.sfx_audio_level)
+	%MusicSlider.set_value(Settings.user_prefs.music_audio_level)
+	%ScreenshakeCheckbox.button_pressed = Settings.user_prefs.screenshake
+	%ControllerRumbleCheckbox.button_pressed = Settings.user_prefs.controller_vibration
+	%VSyncCheckbox.button_pressed = Settings.user_prefs.vsync
+	%WindowModeDropdown.select(Settings.user_prefs.window_mode)
+
+	%ParticleDensitySlider.set_value(Settings.user_prefs.particle_density)
+	%LightsCheckbox.button_pressed = Settings.user_prefs.enable_lights
+	%ShadowsCheckbox.button_pressed = Settings.user_prefs.enable_shadows
+	%BackgroundEffectsCheckbox.button_pressed = Settings.user_prefs.enable_background_effects
+	%ActionPromptsCheckbox.button_pressed = Settings.user_prefs.show_action_prompts
+
+	%ScrollContainer.clip_contents = true
+
+	_on_window_mode_selected(Settings.user_prefs.window_mode)
+
+	if ArenaContext.arena:
+		%GraphicsApplyInfo.show()
+
+
+func scroll_to_top():
+	%ScrollContainer.scroll_vertical = 0
+
+
+func scroll_to_bottom():
+	%ScrollContainer.scroll_vertical = %Content.size.y
+
+
+func generate_window_size_options():
+	var current_size = DisplayServer.window_get_size()
+	var options = []
+	options.append_array(WindowManager.WINDOW_SIZE_PRESETS)
+	if not options.filter(func(res): return res == current_size).size():
+		options.append(current_size)
+
+	options.sort_custom(func(a, b): return a.length_squared() < b.length_squared())
+
+	for i in range(%WindowSizeDropdown.item_count - 1, -1, -1):
+		%WindowSizeDropdown.remove_item(i)
+
+	var selected_index = options.find(current_size)
+	for option in options:
+		%WindowSizeDropdown.add_item(str(option.x) + "x" + str(option.y))
+		%WindowSizeDropdown.set_item_metadata(%WindowSizeDropdown.item_count - 1, option)
+
+	%WindowSizeDropdown.selected = selected_index
+
+
+func _on_sfx_slider_value_changed(value):
+	%SFX_Slider_Label.text = str(value) + "%"
+	Settings.user_prefs.sfx_audio_level = value
+	Settings.apply_audio_levels()
+
+
+func _on_music_slider_value_changed(value):
+	%Music_Slider_Label.text = str(value) + "%"
+	Settings.user_prefs.music_audio_level = value
+	Settings.apply_audio_levels()
+
+
+func _on_master_slider_value_changed(value):
+	%Master_Slider_Label.text = str(value) + "%"
+	Settings.user_prefs.master_audio_level = value
+	Settings.apply_audio_levels()
+
+
+func _on_screenshake_toggled(enabled: bool):
+	Settings.user_prefs.screenshake = enabled
+
+
+func _on_rumble_toggled(enabled: bool):
+	Settings.user_prefs.controller_vibration = enabled
+
+
+func _on_vsync_toggled(enabled: bool):
+	Settings.user_prefs.vsync = enabled
+	Settings.apply_vsync()
+
+
+func _on_particle_density_value_changed(value):
+	%ParticleDensitySliderLabel.text = str(value) + "%"
+	Settings.user_prefs.particle_density = value
+
+
+func _on_lights_toggled(toggled):
+	Settings.user_prefs.enable_lights = toggled
+
+
+func _on_shadows_toggled(toggled):
+	Settings.user_prefs.enable_shadows = toggled
+
+
+func _on_background_effects_toggled(toggled):
+	Settings.user_prefs.enable_background_effects = toggled
+
+
+func _on_action_prompts_toggled(toggled):
+	Settings.user_prefs.show_action_prompts = toggled
+
+
+func _on_window_mode_selected(index: int):
+	Settings.user_prefs.window_mode = index as UserPreferences.WindowMode
+
+	generate_window_size_options_on_next_resize()
+	Settings.apply_window_mode()
+
+	var is_fullscreen = index == UserPreferences.WindowMode.FULLSCREEN
+	%WindowSizeDropdown.disabled = is_fullscreen
+	%WindowSizeDropdown.focus_mode = Control.FOCUS_NONE if is_fullscreen else Control.FOCUS_ALL
+	%WindowSizeInfo.visible = is_fullscreen
+
+
+func generate_window_size_options_on_next_resize():
+	await get_viewport().size_changed
+	await Timeout.seconds(0.25)
+	generate_window_size_options()
+
+
+func _on_window_size_selected(index: int):
+	Settings.user_prefs.window_size = %WindowSizeDropdown.get_item_metadata(index)
+	Settings.apply_window_size()
+
+
+func _exit_tree():
+	Settings.save()

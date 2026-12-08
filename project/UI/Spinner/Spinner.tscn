@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4g3s7e1rug4c"]
+
+[ext_resource type="Script" path="res://UI/Spinner/Spinner.gd" id="1_8ew78"]
+
+[node name="Spinner" type="Control"]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 70.0
+offset_bottom = 70.0
+script = ExtResource("1_8ew78")
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(35, 35)
+points = PackedVector2Array(0, -2)
+width = 8.0
+default_color = Color(0.25098, 0.14902, 0.105882, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

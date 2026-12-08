@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1bs7durxyce6"]
+
+[ext_resource type="Texture2D" uid="uid://b4v7tj82am5t4" path="res://Entities/Character/MouseMovementGuide/Sprites/MouseMovementGuide.webp" id="1_664o7"]
+[ext_resource type="Script" path="res://Entities/Character/MouseMovementGuide/MouseMovementGuide.gd" id="1_lc2y1"]
+
+[node name="MouseMovementGuide" type="Node2D"]
+script = ExtResource("1_lc2y1")
+
+[node name="Arrow" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_664o7")

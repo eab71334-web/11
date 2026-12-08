@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxvvsqehwbsq4"]
+
+[ext_resource type="Script" path="res://Gameplay/GameModes/TimeTrialGameMode.gd" id="1_5csjc"]
+[ext_resource type="FontFile" uid="uid://x2gip7rha1re" path="res://Resources/Fonts/CherryBombOne-Regular.ttf" id="2_73wpi"]
+[ext_resource type="Texture2D" uid="uid://cwjnwr8pycsee" path="res://Entities/Target/Target@2x.png" id="3_joj22"]
+
+[node name="TimeTrialGameMode" type="Node2D"]
+script = ExtResource("1_5csjc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer"]
+layout_mode = 2
+
+[node name="Timer" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_73wpi")
+theme_override_font_sizes/font_size = 100
+text = "5.912"
+
+[node name="Control2" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control2"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 40
+
+[node name="TargetsLeftHBox" type="HBoxContainer" parent="CanvasLayer/Control2/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/Control2/MarginContainer/TargetsLeftHBox"]
+custom_minimum_size = Vector2(40, 60)
+layout_mode = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Control2/MarginContainer/TargetsLeftHBox/Control"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_joj22")
+
+[node name="Control2" type="Control" parent="CanvasLayer/Control2/MarginContainer/TargetsLeftHBox"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer/Control2/MarginContainer/TargetsLeftHBox/Control2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_joj22")

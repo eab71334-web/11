@@ -1,0 +1,119 @@
+[gd_scene load_steps=16 format=3 uid="uid://j7wb7qahkvx2"]
+
+[ext_resource type="Script" path="res://Entities/Lever/Lever.gd" id="1_66u5b"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="2_arlrd"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="2_ty1sl"]
+[ext_resource type="Texture2D" uid="uid://bxvaxqsmxlsce" path="res://Entities/Lever/Sprites/LeverHandle.png" id="2_w3htr"]
+[ext_resource type="Texture2D" uid="uid://c4v2af3w250f3" path="res://Entities/Lever/Sprites/LeverHandleNormal.png" id="4_2w5av"]
+[ext_resource type="Texture2D" uid="uid://b463huhc0fgjx" path="res://Entities/Lever/Sprites/LeverBase.png" id="6_0at2b"]
+[ext_resource type="Texture2D" uid="uid://dvcaasxlsosw1" path="res://Entities/Lever/Sprites/LeverBaseNormal.png" id="7_p6l5m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4y0t"]
+shader = ExtResource("2_arlrd")
+shader_parameter/lightIntensity = 1.0
+shader_parameter/lightOpacity = 0.65
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_c8op4"]
+diffuse_texture = ExtResource("2_w3htr")
+normal_texture = ExtResource("4_2w5av")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5arkj"]
+size = Vector2(4, 64)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hmbnb"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cryd3"]
+radius = 31.0161
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sgf8p"]
+radius = 19.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tq6eh"]
+shader = ExtResource("2_arlrd")
+shader_parameter/lightIntensity = 0.531
+shader_parameter/lightOpacity = 0.873
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ri45r"]
+diffuse_texture = ExtResource("6_0at2b")
+normal_texture = ExtResource("7_p6l5m")
+
+[node name="Lever" type="Node2D"]
+script = ExtResource("1_66u5b")
+
+[node name="Shaft" type="RigidBody2D" parent="."]
+collision_layer = 268435456
+collision_mask = 268435456
+gravity_scale = 2.66454e-15
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Shaft"]
+node_a = NodePath("..")
+
+[node name="LeverHandle" type="Sprite2D" parent="Shaft/PinJoint2D"]
+light_mask = 6
+material = SubResource("ShaderMaterial_x4y0t")
+position = Vector2(0, -48)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_c8op4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shaft"]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_5arkj")
+
+[node name="Handle" type="RigidBody2D" parent="."]
+position = Vector2(0, -72)
+collision_layer = 2
+collision_mask = 0
+gravity_scale = 2.66454e-15
+script = ExtResource("2_ty1sl")
+climbable = true
+slingshottable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Handle"]
+shape = SubResource("CircleShape2D_hmbnb")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Handle"]
+node_a = NodePath("..")
+node_b = NodePath("../../Shaft")
+
+[node name="PullWalls" type="RigidBody2D" parent="."]
+visible = false
+position = Vector2(0, 2)
+collision_layer = 268435456
+collision_mask = 268435456
+gravity_scale = 2.66454e-15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PullWalls"]
+position = Vector2(-44, 15)
+shape = SubResource("CircleShape2D_cryd3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PullWalls"]
+position = Vector2(44, 15)
+shape = SubResource("CircleShape2D_cryd3")
+
+[node name="LeftJoint" type="PinJoint2D" parent="PullWalls"]
+position = Vector2(-44, 15)
+node_a = NodePath("..")
+
+[node name="RightJoint" type="PinJoint2D" parent="PullWalls"]
+position = Vector2(44, 15)
+node_a = NodePath("..")
+
+[node name="SwitchCooldown" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="HandleAnchor" type="StaticBody2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HandleAnchor"]
+shape = SubResource("CircleShape2D_sgf8p")
+
+[node name="LeverBaseSprite" type="Sprite2D" parent="."]
+light_mask = 6
+material = SubResource("ShaderMaterial_tq6eh")
+position = Vector2(0, -5)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_ri45r")

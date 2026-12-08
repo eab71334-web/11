@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://b64m5tsnmet2f"]
+
+[ext_resource type="Script" path="res://Effects/ParticleCanvas/ParticleCanvas.gd" id="1_r8yp4"]
+[ext_resource type="Shader" path="res://Effects/ParticleCanvas/ParticleCanvas.gdshader" id="2_vmw56"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6vw0"]
+shader = ExtResource("2_vmw56")
+shader_parameter/outline_color = Color(0.235294, 0.168627, 0.2, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fitbb"]
+viewport_path = NodePath("SubViewport")
+
+[node name="ParticleCanvas" type="Node2D"]
+position = Vector2(2, 0)
+script = ExtResource("1_r8yp4")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+msaa_2d = 2
+size = Vector2i(100, 100)
+
+[node name="NodeContainer" type="Node2D" parent="SubViewport"]
+
+[node name="ParticleTexture" type="TextureRect" parent="."]
+texture_filter = 4
+material = SubResource("ShaderMaterial_m6vw0")
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = SubResource("ViewportTexture_fitbb")
+
+[node name="ShadowTexture" type="TextureRect" parent="."]
+self_modulate = Color(0.25098, 0.0627451, 0.0509804, 0.164706)
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = SubResource("ViewportTexture_fitbb")

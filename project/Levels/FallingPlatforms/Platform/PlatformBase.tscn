@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj17cgpwyu3nq"]
+
+[ext_resource type="Script" path="res://Levels/FallingPlatforms/Platform/PlatformBase.gd" id="1_mx5uy"]
+[ext_resource type="Script" path="res://Effects/CollisionShapeCanvas/CollisionShapeCanvas.gd" id="1_q8iiw"]
+
+[node name="PlatformBase" type="Node2D"]
+script = ExtResource("1_mx5uy")
+softness = 0.5
+
+[node name="CollisionShapeCanvas" type="Node2D" parent="."]
+script = ExtResource("1_q8iiw")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="CollisionShapeCanvas"]
+
+[node name="PinJoint2D" type="PinJoint2D" parent="CollisionShapeCanvas/AnimatableBody2D"]
+softness = 0.2

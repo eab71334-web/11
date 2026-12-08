@@ -1,0 +1,460 @@
+[gd_scene load_steps=31 format=3 uid="uid://cf86osvaml6n7"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_10luc"]
+[ext_resource type="PackedScene" uid="uid://cvlag3do26fri" path="res://UI/TiledFaceBackground.tscn" id="1_817q5"]
+[ext_resource type="Script" path="res://UI/Lobby/Lobby.gd" id="2_cwmbv"]
+[ext_resource type="Theme" uid="uid://c4wl4rr077yx8" path="res://UI/Lobby/lobby_ui.tres" id="3_qi3u6"]
+[ext_resource type="PackedScene" uid="uid://c1nwy7gbgma5l" path="res://Gameplay/ArenaLevel/ArenaLevel.tscn" id="5_1n62i"]
+[ext_resource type="PackedScene" uid="uid://b6ceh83arthw6" path="res://Entities/Rope/Rope.tscn" id="6_eqfsp"]
+[ext_resource type="PackedScene" uid="uid://okwhxpccgq7w" path="res://Entities/Crate/Crate.tscn" id="7_arthd"]
+[ext_resource type="PackedScene" uid="uid://ca1dfswiu88rr" path="res://Entities/GameBounds/GameBounds.tscn" id="7_mn6hi"]
+[ext_resource type="Script" path="res://Gameplay/GameModes/LobbyGameMode.gd" id="8_km4rp"]
+[ext_resource type="Script" path="res://Effects/CollisionShapeCanvas/CollisionShapeCanvas.gd" id="9_mclq4"]
+[ext_resource type="PackedScene" uid="uid://022ltj0fm0w8" path="res://Entities/Oblinterator/Oblinterator.tscn" id="9_nmwi0"]
+[ext_resource type="PackedScene" uid="uid://c00h60c747841" path="res://Gameplay/ArenaCamera/ArenaCamera.tscn" id="10_pmune"]
+[ext_resource type="Resource" uid="uid://bjmkc0wicsp2b" path="res://Utilities/ColorPalettes/yellow.tres" id="11_6kfi8"]
+[ext_resource type="PackedScene" uid="uid://bbhi45e8ui5em" path="res://UI/SadLink.tscn" id="13_h0mhk"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="13_xlyd1"]
+[ext_resource type="PackedScene" uid="uid://ccxdtkg4nh8v5" path="res://UI/ControlPrompt/ControlPrompt.tscn" id="14_0r7f6"]
+[ext_resource type="Texture2D" uid="uid://cvfjomr1mtjdi" path="res://UI/Lobby/oblin-slingshot-filled.png" id="17_07kfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gth3p"]
+size = Vector2(3455, 2619.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wxu1"]
+size = Vector2(1884, 2294)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h6ino"]
+radius = 24.0
+height = 124.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yagxt"]
+size = Vector2(1884, 2069)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7iyoa"]
+size = Vector2(6914, 1146)
+
+[sub_resource type="InputEventAction" id="InputEventAction_u4hvj"]
+action = &"BACK"
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_hjq1i"]
+events = [SubResource("InputEventAction_u4hvj")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_616yr"]
+action = &"ALT_MENU_2"
+
+[sub_resource type="Shortcut" id="Shortcut_obcsc"]
+events = [SubResource("InputEventAction_616yr")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_sf40b"]
+action = &"ALT_MENU"
+
+[sub_resource type="Shortcut" id="Shortcut_t3aq8"]
+events = [SubResource("InputEventAction_sf40b")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_dwril"]
+action = &"START"
+
+[sub_resource type="Shortcut" id="Shortcut_2r42b"]
+events = [SubResource("InputEventAction_dwril")]
+
+[node name="Lobby" type="Node2D"]
+script = ExtResource("2_cwmbv")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="ArenaLevel" parent="Node2D" node_paths=PackedStringArray("collision_shape_canvas", "game_mode") instance=ExtResource("5_1n62i")]
+unique_name_in_owner = true
+collision_shape_canvas = NodePath("CollisionShapeCanvas2")
+game_mode = NodePath("LobbyGameMode")
+
+[node name="Background2" parent="Node2D/ArenaLevel" instance=ExtResource("1_817q5")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -1613.0
+offset_top = -961.0
+offset_right = 6387.0
+offset_bottom = 5039.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.4, 0.4)
+
+[node name="GameBounds" parent="Node2D/ArenaLevel" instance=ExtResource("7_mn6hi")]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/ArenaLevel/GameBounds"]
+position = Vector2(-42.5, -578.25)
+shape = SubResource("RectangleShape2D_gth3p")
+
+[node name="Walls" type="StaticBody2D" parent="Node2D/ArenaLevel"]
+position = Vector2(0, 282)
+collision_layer = 16973829
+collision_mask = 1793
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/ArenaLevel/Walls"]
+position = Vector2(-1737, -929)
+shape = SubResource("RectangleShape2D_1wxu1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/ArenaLevel/Walls"]
+position = Vector2(797, -707)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_h6ino")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Node2D/ArenaLevel/Walls"]
+position = Vector2(-51, -1963.5)
+shape = SubResource("RectangleShape2D_yagxt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Node2D/ArenaLevel/Walls"]
+position = Vector2(1737, -981)
+shape = SubResource("RectangleShape2D_1wxu1")
+
+[node name="CollisionShapeCanvas2" type="Node2D" parent="Node2D/ArenaLevel"]
+script = ExtResource("9_mclq4")
+
+[node name="Ground" type="StaticBody2D" parent="Node2D/ArenaLevel/CollisionShapeCanvas2"]
+position = Vector2(0, 282)
+collision_layer = 16973829
+collision_mask = 1793
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/ArenaLevel/CollisionShapeCanvas2/Ground"]
+position = Vector2(-36, 576)
+shape = SubResource("RectangleShape2D_7iyoa")
+
+[node name="Crates2" type="Node2D" parent="Node2D/ArenaLevel"]
+position = Vector2(-448, 103)
+
+[node name="Crate8" parent="Node2D/ArenaLevel/Crates2" instance=ExtResource("7_arthd")]
+position = Vector2(0, 152)
+
+[node name="Crate9" parent="Node2D/ArenaLevel/Crates2" instance=ExtResource("7_arthd")]
+position = Vector2(0, 104)
+
+[node name="Crate6" parent="Node2D/ArenaLevel/Crates2" instance=ExtResource("7_arthd")]
+position = Vector2(-48, 152)
+
+[node name="Crate7" parent="Node2D/ArenaLevel/Crates2" instance=ExtResource("7_arthd")]
+position = Vector2(48, 152)
+
+[node name="Crates" type="Node2D" parent="Node2D/ArenaLevel"]
+position = Vector2(584, 58)
+
+[node name="Crate" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(0, 200)
+
+[node name="Crate8" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(0, 152)
+
+[node name="Crate9" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(0, 104)
+
+[node name="Crate3" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(-48, 200)
+
+[node name="Crate6" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(-48, 152)
+
+[node name="Crate4" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(-96, 200)
+
+[node name="Crate2" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(48, 200)
+
+[node name="Crate7" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(48, 152)
+
+[node name="Crate5" parent="Node2D/ArenaLevel/Crates" instance=ExtResource("7_arthd")]
+position = Vector2(96, 200)
+
+[node name="SlingshotRope" parent="Node2D/ArenaLevel" instance=ExtResource("6_eqfsp")]
+unique_name_in_owner = true
+position = Vector2(-635, 152)
+start_node = NodePath("../CollisionShapeCanvas2/Ground")
+end_node = NodePath("../CollisionShapeCanvas2/Ground")
+
+[node name="Marker2D" type="Marker2D" parent="Node2D/ArenaLevel/SlingshotRope"]
+position = Vector2(-179, -253)
+
+[node name="Marker2D2" type="Marker2D" parent="Node2D/ArenaLevel/SlingshotRope"]
+position = Vector2(197, 154)
+
+[node name="Rope2" parent="Node2D/ArenaLevel" instance=ExtResource("6_eqfsp")]
+position = Vector2(584, -85)
+
+[node name="Marker2D" type="Marker2D" parent="Node2D/ArenaLevel/Rope2"]
+
+[node name="Marker2D2" type="Marker2D" parent="Node2D/ArenaLevel/Rope2"]
+position = Vector2(0, 88)
+
+[node name="ArenaCamera" parent="Node2D/ArenaLevel" instance=ExtResource("10_pmune")]
+unique_name_in_owner = true
+position = Vector2(-4, 48)
+zoom = Vector2(2.5, 2.5)
+
+[node name="Oblinterator" parent="Node2D/ArenaLevel" instance=ExtResource("9_nmwi0")]
+position = Vector2(779, -500)
+rotation = 1.5708
+
+[node name="LobbyGameMode" type="Node" parent="Node2D/ArenaLevel"]
+unique_name_in_owner = true
+script = ExtResource("8_km4rp")
+forced_palette = ExtResource("11_6kfi8")
+
+[node name="SlingshotTutorial" type="CanvasGroup" parent="Node2D/ArenaLevel"]
+unique_name_in_owner = true
+position = Vector2(-560, -35)
+rotation = 0.820305
+scale = Vector2(0.35, 0.35)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Node2D/ArenaLevel/SlingshotTutorial"]
+offset_left = -120.029
+offset_top = 325.616
+offset_right = 537.971
+offset_bottom = 428.616
+pivot_offset = Vector2(203, 91)
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="Node2D/ArenaLevel/SlingshotTutorial/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_10luc")
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 70
+text = "Hold to slingshot"
+
+[node name="MarginContainer" type="MarginContainer" parent="Node2D/ArenaLevel/SlingshotTutorial/HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="SlingshotPromptController" parent="Node2D/ArenaLevel/SlingshotTutorial/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ACTION"
+
+[node name="SlingshotPromptKeyboard" parent="Node2D/ArenaLevel/SlingshotTutorial/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ACTION"
+input_type = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UIContainer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_10luc")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_qi3u6")
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"HeaderLarge"
+theme_override_font_sizes/font_size = 120
+text = "Player Lobby"
+
+[node name="PlayerCardContainer" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="Back" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer" instance=ExtResource("13_h0mhk")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 80
+shortcut = SubResource("Shortcut_hjq1i")
+text = "Back"
+disable_on_press = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 28
+
+[node name="BackPromptController" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "BACK"
+
+[node name="BackPromptKeyboard" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "BACK"
+input_type = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 120
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ViewControls" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/MarginContainer/HBoxContainer2" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("13_xlyd1")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 56
+shortcut = SubResource("Shortcut_obcsc")
+text = "View Controls"
+focus_sound = NodePath("../../../StartGameContainer/StartGame/FocusSound")
+press_sound = NodePath("../../../StartGameContainer/StartGame/PressSound")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/MarginContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/margin_top = 0
+
+[node name="ViewControlsPromptController" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/MarginContainer/HBoxContainer2/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ALT_MENU_2"
+
+[node name="ViewControlsPromptKeyboard" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/MarginContainer/HBoxContainer2/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ALT_MENU_2"
+input_type = 1
+
+[node name="LobbySettingsContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/LobbySettingsContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LobbySettings" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/LobbySettingsContainer/HBoxContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("13_xlyd1")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 56
+shortcut = SubResource("Shortcut_t3aq8")
+text = "Lobby Settings"
+focus_sound = NodePath("../../../StartGameContainer/StartGame/FocusSound")
+press_sound = NodePath("../../../StartGameContainer/StartGame/PressSound")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/LobbySettingsContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 0
+
+[node name="LobbySettingsPromptController" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/LobbySettingsContainer/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ALT_MENU"
+
+[node name="LobbySettingsPromptKeyboard" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/LobbySettingsContainer/HBoxContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "ALT_MENU"
+input_type = 1
+
+[node name="StartGameContainer" type="HBoxContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="StartGame" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/StartGameContainer" instance=ExtResource("13_xlyd1")]
+unique_name_in_owner = true
+modulate = Color(0.815686, 0.807843, 0.733333, 1)
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 80
+disabled = true
+shortcut = SubResource("Shortcut_2r42b")
+text = "Start Game"
+disable_on_press = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/StartGameContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 28
+
+[node name="StartGamePromptController" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/StartGameContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "START"
+disabled = true
+
+[node name="StartGamePromptKeyboard" parent="CanvasLayer/UIContainer/MarginContainer/VBoxContainer2/HBoxContainer2/HBoxContainer2/StartGameContainer/MarginContainer" instance=ExtResource("14_0r7f6")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action = "START"
+input_type = 1
+disabled = true
+
+[node name="Oblin-slingshot-filled" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.427451)
+position = Vector2(-648, 156)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("17_07kfc")

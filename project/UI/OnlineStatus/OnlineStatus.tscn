@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://b16a2qeyevuoc"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_hm6bl"]
+[ext_resource type="Script" path="res://UI/OnlineStatus/OnlineStatus.gd" id="1_w0hlo"]
+[ext_resource type="Texture2D" uid="uid://jp60cl412hi3" path="res://UI/OnlineStatus/Sprites/ConnectionProblem.webp" id="3_m7bwf"]
+
+[sub_resource type="Animation" id="Animation_ue7gg"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ConnectionProblem:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5x8hg"]
+resource_name = "blink"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ConnectionProblem:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.313726), Color(1, 1, 1, 1), Color(1, 1, 1, 0.313726)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kkk6o"]
+_data = {
+"RESET": SubResource("Animation_ue7gg"),
+"blink": SubResource("Animation_5x8hg")
+}
+
+[node name="OnlineStatus" type="CanvasLayer"]
+script = ExtResource("1_w0hlo")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+modulate = Color(1, 1, 1, 0.960784)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasGroup"]
+offset_right = 340.0
+offset_bottom = 40.0
+theme = ExtResource("1_hm6bl")
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasGroup/MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="PingLabel" type="Label" parent="CanvasGroup/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "100 ms"
+
+[node name="PlayerNameList" type="VBoxContainer" parent="CanvasGroup/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="ConnectionProblem" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(3671, 160)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_m7bwf")
+
+[node name="ConnectionProblemAnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_kkk6o")
+}

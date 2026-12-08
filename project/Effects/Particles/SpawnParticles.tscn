@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dtv0jcw864wve"]
+
+[ext_resource type="Texture2D" uid="uid://ldnbiscx0v0y" path="res://Effects/Particles/Sprites/CircleParticle.png" id="1_pkubg"]
+[ext_resource type="Script" path="res://Effects/Particles/LandingParticles.gd" id="2_bi6bh"]
+
+[sub_resource type="Curve" id="Curve_o4vag"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.98106, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jg6j7"]
+curve = SubResource("Curve_o4vag")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kj1m1"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 2.08165e-12, 1)
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 37.71
+initial_velocity_max = 127.59
+gravity = Vector3(0, 0, 0)
+damping_min = 60.1
+damping_max = 60.1
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_jg6j7")
+color = Color(1, 0.027451, 1, 1)
+
+[node name="SpawnParticles" type="GPUParticles2D"]
+scale = Vector2(2, 2)
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_kj1m1")
+texture = ExtResource("1_pkubg")
+lifetime = 0.5
+explosiveness = 1.0
+fixed_fps = 60
+script = ExtResource("2_bi6bh")

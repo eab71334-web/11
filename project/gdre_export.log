@@ -1,0 +1,56 @@
+GDRE Tools v2.7.4
+Ubuntu 26.04.1 LTS 26.04, headless
+Opening file: ~/work/_temp/input/Oblin.Party.exe
+Guessing best bytecode revision from engine version 4.2.1: 4.3.0-stable (rev 0x77af6ca)
+Loaded 247 imported files
+Detected Engine Version: 4.2.1
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Successfully loaded PCK!
+Version: 4.2.1
+Verified 803 files, no errors detected!
+Extracted 803 files, no errors detected!
+Recreating plugin configs...
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     0
+Scripts not decompiled:                 0
+Imported resources for export session:  247
+Successfully converted:                 247
+Lossy:                                  2
+Rewrote metadata:                       247
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+------
+
+The following plugins failed to have their plugin.cfg regenerated:
+op_export
+
+
+
+---------------------------------IMPORTANT NOTES----------------------------------
+
+
+Incomplete Plugin Export:
+The following addons failed to have their plugin.cfg regenerated
+You may encounter editor errors due to this.
+Tip: Try finding the plugin in the Godot Asset Library or Github.
+
+ - op_export
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.2.1 (Steam edition) to edit the project.
+GodotSteam can be found here: https://codeberg.org/GodotSteam/GodotSteam/releases 
+
+*******************************************************************************
+
+Recovery finished in 00m05s

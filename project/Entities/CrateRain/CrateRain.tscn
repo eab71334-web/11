@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dicgdtdyvtw8i"]
+
+[ext_resource type="Script" path="res://Entities/CrateRain/CrateRain.gd" id="1_2n35c"]
+
+[node name="CrateRain" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_2n35c")

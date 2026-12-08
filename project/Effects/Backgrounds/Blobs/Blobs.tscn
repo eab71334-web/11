@@ -1,0 +1,120 @@
+[gd_scene load_steps=14 format=3 uid="uid://crloln48lf3dx"]
+
+[ext_resource type="Script" path="res://Gameplay/ArenaLevel/Blobs.gd" id="1_eymug"]
+[ext_resource type="PackedScene" uid="uid://4p1g8w7a8y4m" path="res://Effects/Backgrounds/Blobs/Blob.tscn" id="2_ifxja"]
+[ext_resource type="Shader" path="res://Effects/Backgrounds/Blobs/Blurrer.gdshader" id="3_a1c6i"]
+[ext_resource type="Shader" path="res://Effects/Backgrounds/Blobs/Blobber.gdshader" id="4_he574"]
+
+[sub_resource type="Gradient" id="Gradient_n7kjs"]
+offsets = PackedFloat32Array(0.184848, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.611765, 0.956863, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8vrsw"]
+gradient = SubResource("Gradient_n7kjs")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3uma1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7o33d"]
+frequency = 0.336
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ekomt"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_7o33d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4m8oi"]
+shader = ExtResource("3_a1c6i")
+shader_parameter/blurSize = 3.617
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4yhpo"]
+shader = ExtResource("4_he574")
+shader_parameter/blob_color = Color(0, 0.372549, 0.427451, 1)
+shader_parameter/opacity = 0.043
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rkk7g"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btbg4"]
+shader = ExtResource("4_he574")
+shader_parameter/blob_color = Color(0.909804, 0.984314, 1, 1)
+shader_parameter/opacity = 1.0
+
+[node name="Blobs" type="Node2D"]
+script = ExtResource("1_eymug")
+blobScene = ExtResource("2_ifxja")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 10000.0
+offset_bottom = 10000.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_8vrsw")
+
+[node name="Noise" type="TextureRect" parent="."]
+visible = false
+self_modulate = Color(0, 0.529412, 0.533333, 0.141176)
+material = SubResource("CanvasItemMaterial_3uma1")
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("NoiseTexture2D_ekomt")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Blobs" type="Node2D" parent="SubViewport"]
+unique_name_in_owner = true
+use_parent_material = true
+
+[node name="ColorRect2" type="ColorRect" parent="SubViewport"]
+material = SubResource("ShaderMaterial_4m8oi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ViewportTextureShadows" type="TextureRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_4yhpo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 536.0
+offset_bottom = 528.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_rkk7g")
+
+[node name="ViewportTexture" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_btbg4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 512.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_rkk7g")

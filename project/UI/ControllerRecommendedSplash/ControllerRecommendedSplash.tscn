@@ -1,0 +1,128 @@
+[gd_scene load_steps=10 format=3 uid="uid://d1xfnq52jky7"]
+
+[ext_resource type="PackedScene" uid="uid://cvlag3do26fri" path="res://UI/TiledFaceBackground.tscn" id="1_pwv4p"]
+[ext_resource type="Script" path="res://UI/ControllerRecommendedSplash/ControllerRecommendedSplash.gd" id="1_wjqsf"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="2_kxf58"]
+[ext_resource type="Texture2D" uid="uid://djj37mnglgaw3" path="res://UI/ControllerRecommendedSplash/controller-1784571_1280.png" id="3_du5xj"]
+[ext_resource type="Shader" path="res://UI/ControllerRecommendedSplash/Vignette.gdshader" id="3_g8ksj"]
+[ext_resource type="AudioStream" uid="uid://y6idtpugwtld" path="res://UI/Lobby/boop cropped.wav" id="6_ur1vx"]
+
+[sub_resource type="Gradient" id="Gradient_wbki2"]
+colors = PackedColorArray(0.417239, 0.301018, 0.272823, 0.117647, 0.13803, 0.0232406, 0.0132511, 0.658824)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ix54y"]
+gradient = SubResource("Gradient_wbki2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_061fl"]
+shader = ExtResource("3_g8ksj")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/multiplier = -0.095
+shader_parameter/softness = 1.345
+
+[node name="ControllerRecommendedSplash" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wjqsf")
+
+[node name="Background" parent="." instance=ExtResource("1_pwv4p")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -339.0
+offset_top = -129.0
+offset_right = 4161.0
+offset_bottom = 2371.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ix54y")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_061fl")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.568627)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+offset_left = -325.0
+offset_top = -49.5
+offset_right = 4125.0
+offset_bottom = 2169.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_kxf58")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 100
+text = "Controller strongly recommended"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Controller" type="Sprite2D" parent="CenterContainer/VBoxContainer/Control/CenterContainer"]
+unique_name_in_owner = true
+modulate = Color(0.741176, 0.380392, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_du5xj")
+
+[node name="Boop" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_ur1vx")
+bus = &"SFX"

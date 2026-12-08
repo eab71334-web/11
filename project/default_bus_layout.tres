@@ -1,0 +1,88 @@
+[gd_resource type="AudioBusLayout" load_steps=11 format=3 uid="uid://c88ruax6tfwfp"]
+
+[sub_resource type="AudioEffectChorus" id="AudioEffectChorus_dn5ig"]
+resource_name = "Chorus"
+voice/1/rate_hz = 7.7
+voice/1/depth_ms = 11.82
+voice/2/depth_ms = 17.29
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_u0s2i"]
+resource_name = "LowPassFilter"
+cutoff_hz = 1238.0
+
+[sub_resource type="AudioEffectPhaser" id="AudioEffectPhaser_mnbfl"]
+resource_name = "Phaser"
+range_min_hz = 838.051
+range_max_hz = 668.729
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_ay0sl"]
+resource_name = "Reverb"
+room_size = 0.3
+damping = 0.21
+spread = 0.51
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_nda5r"]
+resource_name = "LowPassFilter"
+
+[sub_resource type="AudioEffectChorus" id="AudioEffectChorus_hbmm6"]
+resource_name = "Chorus"
+
+[sub_resource type="AudioEffectPhaser" id="AudioEffectPhaser_ntydd"]
+resource_name = "Phaser"
+
+[sub_resource type="AudioEffectPhaser" id="AudioEffectPhaser_2ykt5"]
+resource_name = "Phaser"
+range_min_hz = 2260.21
+
+[sub_resource type="AudioEffectChorus" id="AudioEffectChorus_db8w2"]
+resource_name = "Chorus"
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_os1o0"]
+resource_name = "PitchShift"
+pitch_scale = 4.41
+
+[resource]
+bus/0/effect/0/effect = SubResource("AudioEffectChorus_dn5ig")
+bus/0/effect/0/enabled = false
+bus/0/effect/1/effect = SubResource("AudioEffectLowPassFilter_u0s2i")
+bus/0/effect/1/enabled = false
+bus/0/effect/2/effect = SubResource("AudioEffectPhaser_mnbfl")
+bus/0/effect/2/enabled = false
+bus/1/name = &"SFX"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -0.00162125
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectReverb_ay0sl")
+bus/1/effect/0/enabled = false
+bus/2/name = &"Music"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = -0.626003
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_nda5r")
+bus/2/effect/0/enabled = false
+bus/3/name = &"Rocket"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"SFX"
+bus/3/effect/0/effect = SubResource("AudioEffectChorus_hbmm6")
+bus/3/effect/0/enabled = true
+bus/3/effect/1/effect = SubResource("AudioEffectPhaser_ntydd")
+bus/3/effect/1/enabled = false
+bus/4/name = &"Oblinterator"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"SFX"
+bus/4/effect/0/effect = SubResource("AudioEffectPhaser_2ykt5")
+bus/4/effect/0/enabled = false
+bus/4/effect/1/effect = SubResource("AudioEffectChorus_db8w2")
+bus/4/effect/1/enabled = false
+bus/4/effect/2/effect = SubResource("AudioEffectPitchShift_os1o0")
+bus/4/effect/2/enabled = false

@@ -1,0 +1,70 @@
+[gd_scene load_steps=12 format=3 uid="uid://duvxxqdem50kl"]
+
+[ext_resource type="Script" path="res://Entities/Crate/BigCrate.gd" id="1_rov37"]
+[ext_resource type="Script" path="res://Effects/ParticleOccluder/ParticleOccluder.gd" id="2_g2uxd"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="3_ef2qy"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="4_qvnab"]
+[ext_resource type="Texture2D" uid="uid://dvmcmdvhn73cw" path="res://Entities/Crate/Sprites/BigCrate.png" id="5_lb0e2"]
+[ext_resource type="Texture2D" uid="uid://b04nunhe5un6a" path="res://Entities/Crate/Sprites/CrateNormal.png" id="6_087ws"]
+[ext_resource type="AudioStream" uid="uid://dltobv8ppjh04" path="res://Sound/sfx/wood_hit.ogg" id="8_4sh8q"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_t18vb"]
+polygon = PackedVector2Array(-48, -48, 47, -48, 47, 47, -48, 47)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rnr2u"]
+shader = ExtResource("4_qvnab")
+shader_parameter/lightIntensity = 1.0
+shader_parameter/lightOpacity = 1.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bjrda"]
+diffuse_texture = ExtResource("5_lb0e2")
+normal_texture = ExtResource("6_087ws")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cn03d"]
+size = Vector2(96, 96)
+
+[node name="Crate" type="RigidBody2D" node_paths=PackedStringArray("impact_sound")]
+position = Vector2(-1, 0)
+collision_layer = 17236015
+collision_mask = 1793
+mass = 35.0
+continuous_cd = 2
+max_contacts_reported = 2
+contact_monitor = true
+angular_damp = 3.0
+script = ExtResource("1_rov37")
+explosion_power_multiplier = 8.0
+impact_sound = NodePath("AudioStreamPlayer2D")
+pitch_scale_enabled = true
+pitch_scale_to = 3.0
+metadata/body_color = Color(0.65098, 0.560784, 0.482353, 1)
+
+[node name="ParticleOccluder" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_t18vb")
+script = ExtResource("2_g2uxd")
+
+[node name="GroundCast" type="RayCast2D" parent="."]
+target_position = Vector2(0, 59)
+collision_mask = 65536
+
+[node name="ImpactSquash" type="Node2D" parent="." node_paths=PackedStringArray("parent_body")]
+script = ExtResource("3_ef2qy")
+parent_body = NodePath("..")
+offset_radius = 48
+max_squash = 0.05
+skew_damping = 0.5
+impact_divider = 2500
+
+[node name="Sprite2D" type="Sprite2D" parent="ImpactSquash"]
+light_mask = 6
+material = SubResource("ShaderMaterial_rnr2u")
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_bjrda")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cn03d")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_4sh8q")
+volume_db = -15.0
+bus = &"SFX"

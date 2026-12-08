@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://pfagvhms2odx"]
+
+[ext_resource type="Script" path="res://Entities/SpikeMat/SpikeMat.gd" id="1_vcbwu"]
+
+[node name="SpikeMat" type="Node2D"]
+script = ExtResource("1_vcbwu")

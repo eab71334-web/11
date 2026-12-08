@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://0wljvpdfaxwc"]
+
+[ext_resource type="Script" path="res://UI/ItemActionPrompt/ItemActionPrompt.gd" id="1_qyf8a"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="2_k5j85"]
+[ext_resource type="PackedScene" uid="uid://ccxdtkg4nh8v5" path="res://UI/ControlPrompt/ControlPrompt.tscn" id="2_xbxoo"]
+
+[node name="ItemActionPrompt" type="Node2D"]
+script = ExtResource("1_qyf8a")
+
+[node name="Container" type="CanvasGroup" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container"]
+offset_left = -95.0
+offset_top = -39.0
+offset_right = 80.0
+offset_bottom = 31.0
+theme_override_constants/separation = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -10
+
+[node name="Label" type="Label" parent="Container/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_k5j85")
+theme_override_font_sizes/font_size = 50
+text = "Use"
+
+[node name="ControlPrompt" parent="Container/HBoxContainer" instance=ExtResource("2_xbxoo")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "ACTION"
+
+[node name="DisappearTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true

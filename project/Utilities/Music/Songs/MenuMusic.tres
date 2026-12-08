@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://c5ckhe2gh67a"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_ycsr5"]
+[ext_resource type="AudioStream" uid="uid://b5u4bvr5uyb0t" path="res://Utilities/Music/Songs/MenuMusic.ogg" id="2_rcnkj"]
+
+[resource]
+script = ExtResource("1_ycsr5")
+song_stream = ExtResource("2_rcnkj")
+reference_key = ""
+name = ""
+artist = "Axel Rosén"
+relative_db = -5.0

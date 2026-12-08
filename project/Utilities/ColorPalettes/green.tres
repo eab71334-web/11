@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ColorPalette" load_steps=2 format=3 uid="uid://uxllvot432ws"]
+
+[ext_resource type="Script" path="res://Utilities/ColorPalettes/PaletteResource.gd" id="1_2wdr8"]
+
+[resource]
+script = ExtResource("1_2wdr8")
+background_color_1 = Color(0.172549, 0.470588, 0.254902, 1)
+background_color_2 = Color(0.192157, 0.745098, 0.435294, 1)
+primary_color = Color(0.290196, 0.831373, 0.435294, 1)
+accent_color = Color(0, 0, 0, 1)
+force = false
+disabled = false
+light_intensity = 1.0
+light_opacity = 0.45

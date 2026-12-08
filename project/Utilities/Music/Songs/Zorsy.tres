@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://ckvvfp3o8mm1d"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_kmep4"]
+[ext_resource type="AudioStream" uid="uid://8eot3utx2r7v" path="res://Utilities/Music/Songs/Zorsy.ogg" id="2_246fx"]
+
+[resource]
+script = ExtResource("1_kmep4")
+song_stream = ExtResource("2_246fx")
+reference_key = "zorzy"
+name = ""
+artist = "Zorsy"
+relative_db = -7.5

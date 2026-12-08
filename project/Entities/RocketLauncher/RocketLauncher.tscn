@@ -1,0 +1,189 @@
+[gd_scene load_steps=25 format=3 uid="uid://8y2ghbx2xvv0"]
+
+[ext_resource type="Script" path="res://Entities/RocketLauncher/RocketLauncher.gd" id="1_pvbus"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="2_xk4rc"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="3_6pc2o"]
+[ext_resource type="Texture2D" uid="uid://cjgi75sd7fibh" path="res://Entities/RocketLauncher/Sprites/RocketLauncher.webp" id="4_7wu3m"]
+[ext_resource type="Script" path="res://Effects/SpriteFlip/SpriteFlip.gd" id="4_ysx2r"]
+[ext_resource type="Texture2D" uid="uid://chlt4dj5mpigv" path="res://Entities/RocketLauncher/Sprites/RocketLauncherNormal.webp" id="5_64hxe"]
+[ext_resource type="Texture2D" uid="uid://ldnbiscx0v0y" path="res://Effects/Particles/Sprites/CircleParticle.png" id="6_1dhcd"]
+[ext_resource type="Script" path="res://Effects/ParticleOccluder/ParticleOccluder.gd" id="9_cqmjc"]
+[ext_resource type="Script" path="res://Utilities/OPNodes/OPGPUParticles2D.gd" id="9_neac5"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoints.gd" id="10_i43hf"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoint.gd" id="11_p53v0"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="11_qvm34"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/AttachPoint.gd" id="12_dpxfx"]
+[ext_resource type="Texture2D" uid="uid://ch07q5w10sv0g" path="res://Entities/RocketLauncher/Sprites/Crosshair.webp" id="14_qjj26"]
+[ext_resource type="AudioStream" uid="uid://d3g6hrlmfb4n7" path="res://Entities/RocketLauncher/rocket_launcher_shoot_2.wav" id="14_vv4g7"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_vrxyb"]
+polygon = PackedVector2Array(-54, -14, -40, -15, -40, -12, -24, -11, -18, -17, -2, -17, 9, -12, 16, -16, 39, -16, 41, -19, 51, -18, 57, -14, 57, 12, 52, 16, 41, 17, 38, 15, 26, 14, 10, 17, -9, 15, -40, 14, -40, 20, -55, 18)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_06bdh"]
+shader = ExtResource("3_6pc2o")
+shader_parameter/lightIntensity = 1.709
+shader_parameter/lightOpacity = 0.201
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pbsxe"]
+diffuse_texture = ExtResource("4_7wu3m")
+normal_texture = ExtResource("5_64hxe")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kibnn"]
+radius = 14.0
+height = 106.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0vap7"]
+radius = 9.0
+height = 54.0
+
+[sub_resource type="Curve" id="Curve_peu3m"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8yabm"]
+curve = SubResource("Curve_peu3m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_syk75"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 59.48
+initial_velocity_max = 88.65
+gravity = Vector3(0, 0, 0)
+damping_min = 60.0
+damping_max = 60.0
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_8yabm")
+color = Color(0.85098, 0.901961, 0.921569, 1)
+
+[sub_resource type="Gradient" id="Gradient_62die"]
+colors = PackedColorArray(0.909804, 0.333333, 0.52549, 1, 0.909804, 0.333333, 0.52549, 0)
+
+[node name="RocketLauncher" type="RigidBody2D" node_paths=PackedStringArray("grab_points", "health_component")]
+collision_layer = 27
+mass = 3.5
+max_contacts_reported = 1
+contact_monitor = true
+angular_damp = 10.0
+script = ExtResource("1_pvbus")
+grab_points = NodePath("GrabPoints")
+prioritized_action = null
+health_component = NodePath("HealthComponent")
+impact_force_threshold = null
+pitch_scale_enabled = null
+pitch_scale_from = null
+pitch_scale_to = null
+
+[node name="ParticleOccluder" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_vrxyb")
+script = ExtResource("9_cqmjc")
+
+[node name="ImpactSquash" type="Node2D" parent="." node_paths=PackedStringArray("parent_body")]
+script = ExtResource("2_xk4rc")
+parent_body = NodePath("..")
+offset_radius = 10
+max_squash = 0.1
+skew_damping = 0.5
+
+[node name="ShootSquash" type="Node2D" parent="ImpactSquash"]
+unique_name_in_owner = true
+position = Vector2(-40, 0)
+
+[node name="SpriteFlip" type="Node2D" parent="ImpactSquash/ShootSquash"]
+unique_name_in_owner = true
+script = ExtResource("4_ysx2r")
+
+[node name="Sprite2D" type="Sprite2D" parent="ImpactSquash/ShootSquash/SpriteFlip"]
+unique_name_in_owner = true
+light_mask = 6
+material = SubResource("ShaderMaterial_06bdh")
+position = Vector2(40, 0)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_pbsxe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_kibnn")
+
+[node name="StabiliserFront" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(44, 0)
+shape = SubResource("CapsuleShape2D_0vap7")
+disabled = true
+
+[node name="StabiliserBack" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-41, 0)
+shape = SubResource("CapsuleShape2D_0vap7")
+disabled = true
+
+[node name="ShootPoint" type="Marker2D" parent="."]
+position = Vector2(80, 0)
+
+[node name="ShootingParticles" type="GPUParticles2D" parent="."]
+position = Vector2(80, 0)
+emitting = false
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_syk75")
+texture = ExtResource("6_1dhcd")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.5
+fixed_fps = 60
+script = ExtResource("9_neac5")
+
+[node name="ShootingCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="GrabPoints" type="Node2D" parent="."]
+script = ExtResource("10_i43hf")
+
+[node name="LeftGrabPoint" type="Marker2D" parent="GrabPoints"]
+position = Vector2(-39, 0)
+script = ExtResource("11_p53v0")
+
+[node name="RightGrabPoint" type="Marker2D" parent="GrabPoints"]
+position = Vector2(13, 0)
+script = ExtResource("11_p53v0")
+steady = true
+
+[node name="AttachPoint" type="Marker2D" parent="GrabPoints"]
+position = Vector2(-29, 0)
+script = ExtResource("12_dpxfx")
+
+[node name="LaserContainer" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Laser" type="Line2D" parent="LaserContainer"]
+unique_name_in_owner = true
+position = Vector2(30, -8)
+points = PackedVector2Array(0, 0, 190, 0)
+width = 2.0
+default_color = Color(0.909804, 0.333333, 0.52549, 1)
+
+[node name="LaserEnd" type="Line2D" parent="LaserContainer"]
+unique_name_in_owner = true
+position = Vector2(220, -8)
+points = PackedVector2Array(0, 0, 10, 0)
+width = 2.0
+default_color = Color(0.909804, 0.333333, 0.52549, 0.792157)
+gradient = SubResource("Gradient_62die")
+end_cap_mode = 2
+
+[node name="Crosshair" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_qjj26")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("11_qvm34")
+infinite_health = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_vv4g7")
+volume_db = 2.0

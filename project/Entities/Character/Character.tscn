@@ -1,0 +1,393 @@
+[gd_scene load_steps=39 format=3 uid="uid://b0jdswrh78knq"]
+
+[ext_resource type="Script" path="res://Entities/Character/Character.gd" id="1_thpg5"]
+[ext_resource type="PackedScene" uid="uid://cgwdqwyxwo7rq" path="res://Entities/Character/PlayerNumber/PlayerNumber.tscn" id="2_4xr7o"]
+[ext_resource type="PackedScene" uid="uid://cped1sf7o7nhf" path="res://Entities/Character/HealthBar/HealthBar.tscn" id="2_scutw"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="3_13wu3"]
+[ext_resource type="Script" path="res://Entities/Character/Body.gd" id="4_5emyb"]
+[ext_resource type="PackedScene" uid="uid://b1bs7durxyce6" path="res://Entities/Character/MouseMovementGuide/MouseMovementGuide.tscn" id="4_bqjim"]
+[ext_resource type="PackedScene" uid="uid://bovt0mjilk2vl" path="res://Entities/Character/Hand/hand.tscn" id="5_117fe"]
+[ext_resource type="Texture2D" uid="uid://b84ypehjqc0fk" path="res://Entities/Character/Sprites/Eyes.png" id="5_bg57p"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="6_4yebs"]
+[ext_resource type="Script" path="res://Entities/Character/HatSlot.gd" id="6_kxyj0"]
+[ext_resource type="PackedScene" uid="uid://cjkwrtuwaa3l2" path="res://Entities/Character/Foot/Foot.tscn" id="6_l8f5c"]
+[ext_resource type="Texture2D" uid="uid://ddt4km4xui0wm" path="res://Entities/Character/Sprites/Mouth.png" id="6_y2b4q"]
+[ext_resource type="Texture2D" uid="uid://xmucq8fadnyw" path="res://Entities/Character/Sprites/Body.png" id="7_u0ko0"]
+[ext_resource type="Texture2D" uid="uid://bju4yovksf73r" path="res://Entities/Character/Sprites/BodyNormal.png" id="7_x10ey"]
+[ext_resource type="Texture2D" uid="uid://ldnbiscx0v0y" path="res://Effects/Particles/Sprites/CircleParticle.png" id="11_p48or"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="13_a6bjv"]
+[ext_resource type="AudioStream" uid="uid://ckd7vevho2wxg" path="res://Entities/Character/Sounds/leather stretch final.wav" id="16_pp36n"]
+[ext_resource type="AudioStream" uid="uid://dartusfyq1naf" path="res://Entities/Character/Sounds/release slingshot sound.wav" id="17_24cfp"]
+[ext_resource type="AudioStream" uid="uid://7uomq157mymi" path="res://Entities/Character/Sounds/footstep_2.wav" id="18_emabj"]
+[ext_resource type="AudioStream" uid="uid://duf8o11qlwkut" path="res://Entities/Character/Sounds/jump.wav" id="19_ehqh4"]
+[ext_resource type="PackedScene" uid="uid://c1ajceml04mcn" path="res://Entities/Character/SlingshotArrow/SlingshotArrow.tscn" id="23_4cy13"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="23_b0hxd"]
+[ext_resource type="PackedScene" uid="uid://sct15mbmxpoj" path="res://UI/ItemActionPrompt/CharacterActionPrompt.tscn" id="24_nkv5v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y2bjl"]
+shader = ExtResource("3_13wu3")
+shader_parameter/lightIntensity = 0.55
+shader_parameter/lightOpacity = 0.25
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_brxo2"]
+friction = 0.5
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kf15d"]
+random_pitch = 1.5
+random_volume_offset_db = 4.0
+streams_count = 1
+stream_0/stream = ExtResource("18_emabj")
+stream_0/weight = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pbnt5"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("19_ehqh4")
+stream_0/weight = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kbnxj"]
+radius = 17.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rw1q8"]
+radius = 17.0
+height = 46.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jxj6j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hsnwr"]
+shader = ExtResource("3_13wu3")
+shader_parameter/lightIntensity = 0.698
+shader_parameter/lightOpacity = 0.267
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cfxpt"]
+diffuse_texture = ExtResource("7_u0ko0")
+normal_texture = ExtResource("7_x10ey")
+
+[sub_resource type="Animation" id="Animation_enusw"]
+resource_name = "Blink"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Rect2(2.08165e-12, 2.08165e-12, 96, 14), Rect2(2.08165e-12, 6, 96, 2), Rect2(2.08165e-12, 2.08165e-12, 96, 14)]
+}
+
+[sub_resource type="Animation" id="Animation_7nuac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(2.08165e-12, 2.08165e-12, 48, 14)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hpje0"]
+_data = {
+"Blink": SubResource("Animation_enusw"),
+"RESET": SubResource("Animation_7nuac")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tkolc"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+spread = 0.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
+scale_min = 0.5
+scale_max = 0.5
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yae03"]
+radius = 1.40037
+height = 10.3947
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0iv80"]
+radius = 1.39472
+height = 9.16035
+
+[node name="Character" type="Node2D" node_paths=PackedStringArray("health_component")]
+script = ExtResource("1_thpg5")
+health_component = NodePath("HealthComponent")
+
+[node name="PlayerNumber" parent="." node_paths=PackedStringArray("character") instance=ExtResource("2_4xr7o")]
+visible = false
+position = Vector2(0, -60)
+character = NodePath("..")
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("character") instance=ExtResource("2_scutw")]
+character = NodePath("..")
+
+[node name="MouseMovementGuide" parent="." node_paths=PackedStringArray("character") instance=ExtResource("4_bqjim")]
+visible = false
+position = Vector2(0, -6)
+character = NodePath("..")
+
+[node name="Body" type="RigidBody2D" parent="."]
+material = SubResource("ShaderMaterial_y2bjl")
+collision_layer = 266
+collision_mask = 65792
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_brxo2")
+continuous_cd = 2
+max_contacts_reported = 4
+contact_monitor = true
+script = ExtResource("4_5emyb")
+slingshottable = false
+action_throwable = true
+grab_force_multiplier = 3.0
+
+[node name="ChargeSlingshotSound" type="AudioStreamPlayer2D" parent="Body"]
+unique_name_in_owner = true
+stream = ExtResource("16_pp36n")
+volume_db = -14.054
+bus = &"SFX"
+
+[node name="ReleaseSlingshotSound" type="AudioStreamPlayer2D" parent="Body"]
+unique_name_in_owner = true
+stream = ExtResource("17_24cfp")
+volume_db = -12.0
+bus = &"SFX"
+
+[node name="FootstepSound" type="AudioStreamPlayer2D" parent="Body"]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_kf15d")
+volume_db = 12.0
+pitch_scale = 2.62
+bus = &"SFX"
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="Body"]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_pbnt5")
+volume_db = 2.0
+bus = &"SFX"
+
+[node name="HatSlot" type="Node2D" parent="Body"]
+position = Vector2(0, -21)
+script = ExtResource("6_kxyj0")
+
+[node name="FootCast" type="RayCast2D" parent="Body"]
+target_position = Vector2(0, 35)
+collision_mask = 4
+
+[node name="AirCollisionShape" type="CollisionShape2D" parent="Body"]
+shape = SubResource("CapsuleShape2D_kbnxj")
+
+[node name="GroundCollisionShape" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_rw1q8")
+disabled = true
+
+[node name="ProximityCast" type="ShapeCast2D" parent="Body"]
+visible = false
+shape = SubResource("CircleShape2D_jxj6j")
+target_position = Vector2(2.08165e-12, 2.08165e-12)
+margin = 30.0
+max_results = 3
+collision_mask = 65536
+
+[node name="GroundCast" type="RayCast2D" parent="Body"]
+target_position = Vector2(0, 35)
+collision_mask = 65536
+
+[node name="ImpactSquash" type="Node2D" parent="Body" node_paths=PackedStringArray("parent_body")]
+script = ExtResource("6_4yebs")
+parent_body = NodePath("..")
+offset_radius = 20
+max_squash = 0.2
+impact_divider = 3000
+
+[node name="BodyShape" type="Sprite2D" parent="Body/ImpactSquash"]
+light_mask = 6
+material = SubResource("ShaderMaterial_hsnwr")
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_cfxpt")
+
+[node name="Eyes" type="Node2D" parent="Body"]
+position = Vector2(0, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Body/Eyes"]
+position = Vector2(0, -9)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_bg57p")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(2.08165e-12, 2.08165e-12, 48, 14)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body/Eyes"]
+libraries = {
+"": SubResource("AnimationLibrary_hpje0")
+}
+
+[node name="Mouth" type="Node2D" parent="Body"]
+position = Vector2(0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Body/Mouth"]
+position = Vector2(0, -2)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_y2b4q")
+hframes = 2
+
+[node name="StunSwirl" type="GPUParticles2D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-1, -22)
+scale = Vector2(1.75, 0.175)
+amount = 1
+process_material = SubResource("ParticleProcessMaterial_tkolc")
+texture = ExtResource("11_p48or")
+lifetime = 60.0
+fixed_fps = 60
+local_coords = true
+trail_enabled = true
+trail_lifetime = 0.5
+trail_sections = 5
+trail_section_subdivisions = 5
+
+[node name="LeftHand" parent="." instance=ExtResource("5_117fe")]
+position = Vector2(-60, 2.08165e-12)
+continuous_cd = 1
+
+[node name="RightHand" parent="." instance=ExtResource("5_117fe")]
+position = Vector2(60, 0)
+continuous_cd = 1
+hand_name = "RH"
+
+[node name="LeftUpperLeg" type="RigidBody2D" parent="."]
+position = Vector2(-12, 13)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("13_a6bjv")
+slingshottable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftUpperLeg"]
+position = Vector2(9.53674e-07, -1.90735e-06)
+rotation = 0.645374
+shape = SubResource("CapsuleShape2D_yae03")
+
+[node name="BodyJoint" type="PinJoint2D" parent="LeftUpperLeg"]
+visible = false
+position = Vector2(2, -3)
+node_a = NodePath("../../Body")
+node_b = NodePath("..")
+
+[node name="LeftLowerLeg" type="RigidBody2D" parent="."]
+position = Vector2(-14, 19)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("13_a6bjv")
+slingshottable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftLowerLeg"]
+rotation = -0.230785
+shape = SubResource("CapsuleShape2D_0iv80")
+
+[node name="UpperLegJoint" type="PinJoint2D" parent="LeftLowerLeg"]
+visible = false
+position = Vector2(-1, -3)
+node_a = NodePath("../../LeftUpperLeg")
+node_b = NodePath("..")
+softness = 0.5
+
+[node name="FootJoint" type="PinJoint2D" parent="LeftLowerLeg"]
+visible = false
+position = Vector2(1, 3)
+node_a = NodePath("..")
+node_b = NodePath("../../LeftFoot")
+softness = 16.0
+
+[node name="LeftFoot" parent="." instance=ExtResource("6_l8f5c")]
+position = Vector2(-13, 22)
+lock_rotation = true
+
+[node name="RightUpperLeg" type="RigidBody2D" parent="."]
+position = Vector2(12, 13)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("13_a6bjv")
+slingshottable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightUpperLeg"]
+position = Vector2(9.53674e-07, -1.90735e-06)
+rotation = -0.645772
+shape = SubResource("CapsuleShape2D_yae03")
+
+[node name="BodyJoint" type="PinJoint2D" parent="RightUpperLeg"]
+visible = false
+position = Vector2(-2, -3)
+node_a = NodePath("../../Body")
+node_b = NodePath("..")
+
+[node name="RightLowerLeg" type="RigidBody2D" parent="."]
+position = Vector2(14, 19)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("13_a6bjv")
+slingshottable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightLowerLeg"]
+rotation = 0.230383
+shape = SubResource("CapsuleShape2D_0iv80")
+
+[node name="UpperLegJoint" type="PinJoint2D" parent="RightLowerLeg"]
+visible = false
+position = Vector2(1, -3)
+node_a = NodePath("../../RightUpperLeg")
+node_b = NodePath("..")
+softness = 0.5
+
+[node name="FootJoint" type="PinJoint2D" parent="RightLowerLeg"]
+visible = false
+position = Vector2(-1, 3)
+node_a = NodePath("..")
+node_b = NodePath("../../RightFoot")
+softness = 16.0
+
+[node name="RightFoot" parent="." instance=ExtResource("6_l8f5c")]
+position = Vector2(13, 22)
+lock_rotation = true
+foot_name = "RF"
+
+[node name="SlingshotArrow" parent="." instance=ExtResource("23_4cy13")]
+visible = false
+
+[node name="CurlBoostCooldown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="JumpCooldown" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="PunchCooldown" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="StunTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("23_b0hxd")
+regeneration_timeout = 5.0
+
+[node name="CharacterActionPrompt" parent="." instance=ExtResource("24_nkv5v")]
+unique_name_in_owner = true

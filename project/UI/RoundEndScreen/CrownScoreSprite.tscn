@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://boxx8ibbdfycy"]
+
+[ext_resource type="Texture2D" uid="uid://dp2ucdhrxnyss" path="res://Entities/Hats/Crown/Crown@2x.png" id="1_b5bm1"]
+
+[node name="Crown" type="Sprite2D"]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_b5bm1")

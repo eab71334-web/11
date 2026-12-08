@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://oqo8t6uu1w1o"]
+
+[ext_resource type="Script" path="res://Gameplay/GameModes/DeathmatchGameMode.gd" id="1_idm2j"]
+
+[node name="DeathmatchGameMode" type="Node2D"]
+script = ExtResource("1_idm2j")

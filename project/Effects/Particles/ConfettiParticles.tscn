@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://dquaw2q18pgko"]
+
+[ext_resource type="Texture2D" uid="uid://bi3p3bwmxgeq5" path="res://Effects/Particles/Sprites/ConfettiParticleSheet.png" id="1_dd7ho"]
+[ext_resource type="Script" path="res://Effects/Particles/ConfettiParticles.gd" id="2_d7y2s"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ow8an"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_2me5r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.89415, 0.985496), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4v8ja"]
+curve = SubResource("Curve_2me5r")
+
+[sub_resource type="Curve" id="Curve_3r42c"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.291634, 1), 0.0641541, 0.0538577, 0, 0, Vector2(0.323004, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_kqk85"]
+curve = SubResource("Curve_3r42c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0cfig"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 75.0
+initial_velocity_min = 161.11
+initial_velocity_max = 721.36
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(2.08165e-12, 700, 2.08165e-12)
+attractor_interaction_enabled = false
+scale_min = 0.55
+scale_max = 0.65
+scale_curve = SubResource("CurveTexture_4v8ja")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 12.0
+turbulence_influence_min = 0.06
+turbulence_influence_max = 0.13
+turbulence_influence_over_life = SubResource("CurveTexture_kqk85")
+collision_mode = 1
+collision_friction = 0.14
+collision_bounce = 0.18
+collision_use_scale = true
+
+[node name="ConfettiParticles" type="GPUParticles2D"]
+material = SubResource("CanvasItemMaterial_ow8an")
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_0cfig")
+texture = ExtResource("1_dd7ho")
+lifetime = 7.5
+explosiveness = 1.0
+fixed_fps = 60
+collision_base_size = 0.1
+visibility_rect = Rect2(-1500, -1600, 3000, 3200)
+draw_order = 0
+script = ExtResource("2_d7y2s")

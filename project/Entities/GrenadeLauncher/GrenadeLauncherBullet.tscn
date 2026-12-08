@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3 uid="uid://btgl2dn408kl4"]
+
+[ext_resource type="Script" path="res://Entities/GrenadeLauncher/GrenadeLauncherBullet.gd" id="1_r6rss"]
+[ext_resource type="Texture2D" uid="uid://dg3bmu71rkott" path="res://Entities/GrenadeLauncher/Sprites/GrenadeLauncherBullet.webp" id="2_mk60x"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="2_qk0ts"]
+[ext_resource type="Texture2D" uid="uid://cijpssje5xsrq" path="res://Entities/GrenadeLauncher/Sprites/GrenadeLauncherBulletNormal.webp" id="3_t8pxe"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="5_7icgk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ecs7c"]
+bounce = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_er5pg"]
+shader = ExtResource("2_qk0ts")
+shader_parameter/lightIntensity = 1.828
+shader_parameter/lightOpacity = 0.2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_a8y14"]
+diffuse_texture = ExtResource("2_mk60x")
+normal_texture = ExtResource("3_t8pxe")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hwolp"]
+
+[node name="GrenadeLauncherBullet" type="RigidBody2D" node_paths=PackedStringArray("health_component")]
+collision_layer = 11
+collision_mask = 257
+physics_material_override = SubResource("PhysicsMaterial_ecs7c")
+can_sleep = false
+max_contacts_reported = 1
+contact_monitor = true
+angular_damp = 3.0
+script = ExtResource("1_r6rss")
+slingshottable = false
+action_throwable = true
+health_component = NodePath("HealthComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 6
+material = SubResource("ShaderMaterial_er5pg")
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_a8y14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hwolp")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("5_7icgk")
+infinite_health = true
+
+[node name="AutoDetonateTimer" type="Timer" parent="."]

@@ -1,0 +1,144 @@
+[gd_scene load_steps=10 format=3 uid="uid://de71yhc46crej"]
+
+[ext_resource type="Script" path="res://UI/RoundEndScreen/RoundEndScreen.gd" id="1_34a6q"]
+[ext_resource type="FontFile" uid="uid://x2gip7rha1re" path="res://Resources/Fonts/CherryBombOne-Regular.ttf" id="1_gq75q"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="2_dvnqm"]
+[ext_resource type="AudioStream" uid="uid://b88bwc4re5obg" path="res://Entities/Character/Sounds/swoosh-02.wav" id="4_8ib6o"]
+[ext_resource type="AudioStream" uid="uid://y6idtpugwtld" path="res://UI/Lobby/boop cropped.wav" id="5_gfbmi"]
+
+[sub_resource type="Animation" id="Animation_2h7md"]
+resource_name = "FadeIn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_458we"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2uml4"]
+_data = {
+"FadeIn": SubResource("Animation_2h7md"),
+"RESET": SubResource("Animation_458we")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3hwgb"]
+random_pitch = 1.5
+streams_count = 1
+stream_0/stream = ExtResource("5_gfbmi")
+stream_0/weight = 1.0
+
+[node name="RoundEndScreen" type="CanvasLayer"]
+script = ExtResource("1_34a6q")
+
+[node name="RefControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+
+[node name="TopContainer" type="Control" parent="CanvasGroup"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 960.0
+theme = ExtResource("2_dvnqm")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasGroup/TopContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.611765)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasGroup/TopContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasGroup/TopContainer/CenterContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -500
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasGroup/TopContainer/CenterContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="WinLabel" type="RichTextLabel" parent="CanvasGroup/TopContainer/CenterContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_gq75q")
+theme_override_font_sizes/normal_font_size = 120
+text = "Player 1 Wins!"
+fit_content = true
+autowrap_mode = 0
+
+[node name="WinLabel2" type="RichTextLabel" parent="CanvasGroup/TopContainer/CenterContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_gq75q")
+theme_override_font_sizes/normal_font_size = 50
+text = "Crown stolen! +1 points"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PlayerScores" type="VBoxContainer" parent="CanvasGroup/TopContainer/CenterContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_2uml4")
+}
+
+[node name="CrownSwoosh" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_8ib6o")
+volume_db = -20.0
+pitch_scale = 1.5
+bus = &"SFX"
+
+[node name="SpawnSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_3hwgb")
+volume_db = -5.0
+pitch_scale = 2.0

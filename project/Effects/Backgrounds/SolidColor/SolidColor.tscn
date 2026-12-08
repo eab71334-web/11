@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuedse5wm0n8a"]
+
+[ext_resource type="Script" path="res://Effects/Backgrounds/SolidColor/SolidColor.gd" id="1_xfrym"]
+
+[sub_resource type="Gradient" id="Gradient_u1ngm"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x0f7h"]
+gradient = SubResource("Gradient_u1ngm")
+width = 256
+height = 256
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[node name="SolidColor" type="Node2D"]
+script = ExtResource("1_xfrym")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_x0f7h")

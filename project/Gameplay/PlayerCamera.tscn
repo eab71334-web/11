@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://df28tcd6fxmwx"]
+
+[ext_resource type="Script" path="res://Gameplay/PlayerCamera.gd" id="1_5hjmh"]
+
+[node name="PlayerCamera" type="Camera2D"]
+enabled = false
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+script = ExtResource("1_5hjmh")

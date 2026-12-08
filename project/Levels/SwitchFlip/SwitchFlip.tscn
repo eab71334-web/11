@@ -1,0 +1,455 @@
+[gd_scene load_steps=17 format=3 uid="uid://5wodbbvwpety"]
+
+[ext_resource type="PackedScene" uid="uid://c1nwy7gbgma5l" path="res://Gameplay/ArenaLevel/ArenaLevel.tscn" id="1_2b1i5"]
+[ext_resource type="Script" path="res://Levels/SwitchFlip/SwitchFlip.gd" id="2_gbh61"]
+[ext_resource type="Script" path="res://Entities/ExtendedRigidBody2D/ExtendedRigidBody2D.gd" id="2_n8s7e"]
+[ext_resource type="Script" path="res://Effects/CollisionShapeCanvas/CollisionShapeCanvas.gd" id="3_hnvrs"]
+[ext_resource type="PackedScene" uid="uid://okwhxpccgq7w" path="res://Entities/Crate/Crate.tscn" id="4_7dx1i"]
+[ext_resource type="Script" path="res://Entities/Rope/Rope.gd" id="5_jtx36"]
+[ext_resource type="PackedScene" uid="uid://dccntklve20fb" path="res://Entities/ExplodingCrate/ExplodingCrate.tscn" id="6_lwe7w"]
+[ext_resource type="PackedScene" uid="uid://b0jdswrh78knq" path="res://Entities/Character/Character.tscn" id="6_t4yi5"]
+[ext_resource type="PackedScene" uid="uid://ca1dfswiu88rr" path="res://Entities/GameBounds/GameBounds.tscn" id="9_nr7k7"]
+[ext_resource type="PackedScene" uid="uid://c00h60c747841" path="res://Gameplay/ArenaCamera/ArenaCamera.tscn" id="10_iknt4"]
+[ext_resource type="PackedScene" uid="uid://vy8ggc82em5w" path="res://Entities/ItemSpawnPoint/ItemSpawnPoint.tscn" id="12_we40p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rh0kf"]
+radius = 176.182
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jexj8"]
+size = Vector2(256, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ynuln"]
+radius = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ajm10"]
+radius = 16.0
+height = 296.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u0sa"]
+size = Vector2(2624, 1779)
+
+[node name="SwitchFlip" type="Node2D"]
+position = Vector2(0, 4)
+script = ExtResource("2_gbh61")
+
+[node name="ArenaLevel" parent="." node_paths=PackedStringArray("collision_shape_canvas") instance=ExtResource("1_2b1i5")]
+collision_shape_canvas = NodePath("CollisionShapeCanvas")
+
+[node name="CenterRotator" type="RigidBody2D" parent="ArenaLevel"]
+collision_layer = 0
+collision_mask = 0
+mass = 1000.0
+gravity_scale = 2.66454e-15
+angular_damp = 15.0
+script = ExtResource("2_n8s7e")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CenterRotator"]
+node_a = NodePath("..")
+node_b = NodePath("../../CollisionShapeCanvas/Ground")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CenterRotator"]
+shape = SubResource("CircleShape2D_rh0kf")
+
+[node name="CollisionShapeCanvas" type="Node2D" parent="ArenaLevel"]
+script = ExtResource("3_hnvrs")
+manual_setup = null
+background_color = null
+light_intensity = null
+light_opacity = null
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas"]
+collision_layer = 720901
+collision_mask = 1793
+
+[node name="TopPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(0, -400)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/TopPlatform"]
+shape = SubResource("RectangleShape2D_jexj8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/TopPlatform"]
+position = Vector2(-128, 0)
+shape = SubResource("CircleShape2D_ynuln")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/TopPlatform"]
+position = Vector2(128, 0)
+shape = SubResource("CircleShape2D_ynuln")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/TopPlatform"]
+position = Vector2(-128, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/TopPlatform"]
+position = Vector2(128, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../CenterRotator")
+softness = 0.05
+
+[node name="BottomPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(0, 400)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/BottomPlatform"]
+shape = SubResource("RectangleShape2D_jexj8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/BottomPlatform"]
+position = Vector2(-128, 0)
+shape = SubResource("CircleShape2D_ynuln")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/BottomPlatform"]
+position = Vector2(128, 0)
+shape = SubResource("CircleShape2D_ynuln")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/BottomPlatform"]
+position = Vector2(-128, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/BottomPlatform"]
+position = Vector2(128, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-620, -1)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D2" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(620, 1)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D2/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D4" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(305, 191)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D4/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D3" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-305, 191)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D3/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D5" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(305, -193)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D5/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Node2D6" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas"]
+position = Vector2(-305, -193)
+
+[node name="Rope9" type="Node2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6"]
+script = ExtResource("5_jtx36")
+joint_softness = 0.5
+start_node = NodePath("../CenterLeftPlatform")
+end_node = NodePath("../CenterLeftPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6/Rope9"]
+position = Vector2(-130, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6/Rope9"]
+position = Vector2(130, 0)
+
+[node name="CenterLeftPlatform" type="RigidBody2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6"]
+position = Vector2(0, 1)
+collision_layer = 17760261
+collision_mask = 1793
+mass = 40.0
+script = ExtResource("2_n8s7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6/CenterLeftPlatform"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ajm10")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6/CenterLeftPlatform"]
+position = Vector2(-102, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="ArenaLevel/CollisionShapeCanvas/Node2D6/CenterLeftPlatform"]
+position = Vector2(98, 0)
+node_a = NodePath("..")
+node_b = NodePath("../../../../CenterRotator")
+softness = 0.05
+
+[node name="Crates2" type="Node2D" parent="ArenaLevel"]
+position = Vector2(-304, -388)
+
+[node name="Crate9" parent="ArenaLevel/Crates2" instance=ExtResource("4_7dx1i")]
+position = Vector2(0, 104)
+
+[node name="Crate6" parent="ArenaLevel/Crates2" instance=ExtResource("4_7dx1i")]
+position = Vector2(-48, 152)
+
+[node name="Crate7" parent="ArenaLevel/Crates2" instance=ExtResource("4_7dx1i")]
+position = Vector2(48, 152)
+
+[node name="ExplodingCrate" parent="ArenaLevel/Crates2" instance=ExtResource("6_lwe7w")]
+position = Vector2(0, 152)
+
+[node name="Crates3" type="Node2D" parent="ArenaLevel"]
+position = Vector2(302, -388)
+
+[node name="Crate9" parent="ArenaLevel/Crates3" node_paths=PackedStringArray("impact_sound") instance=ExtResource("4_7dx1i")]
+position = Vector2(0, 104)
+impact_sound = NodePath("../../Crates2/Crate9/AudioStreamPlayer2D")
+
+[node name="Crate6" parent="ArenaLevel/Crates3" node_paths=PackedStringArray("impact_sound") instance=ExtResource("4_7dx1i")]
+position = Vector2(-48, 152)
+impact_sound = NodePath("../../Crates2/Crate6/AudioStreamPlayer2D")
+
+[node name="Crate7" parent="ArenaLevel/Crates3" node_paths=PackedStringArray("impact_sound") instance=ExtResource("4_7dx1i")]
+position = Vector2(48, 152)
+impact_sound = NodePath("../../Crates2/Crate7/AudioStreamPlayer2D")
+
+[node name="ExplodingCrate" parent="ArenaLevel/Crates3" instance=ExtResource("6_lwe7w")]
+position = Vector2(0, 152)
+
+[node name="Rope" type="Node2D" parent="ArenaLevel"]
+position = Vector2(0, -400)
+script = ExtResource("5_jtx36")
+start_node = NodePath("../CollisionShapeCanvas/TopPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/Rope"]
+position = Vector2(-128, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/Rope"]
+position = Vector2(-128, 116)
+
+[node name="Rope2" type="Node2D" parent="ArenaLevel"]
+position = Vector2(256, -400)
+script = ExtResource("5_jtx36")
+start_node = NodePath("../CollisionShapeCanvas/TopPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/Rope2"]
+position = Vector2(-128, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/Rope2"]
+position = Vector2(-133, 116)
+
+[node name="Rope3" type="Node2D" parent="ArenaLevel"]
+position = Vector2(0, 400)
+script = ExtResource("5_jtx36")
+start_node = NodePath("../CollisionShapeCanvas/BottomPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/Rope3"]
+position = Vector2(-128, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/Rope3"]
+position = Vector2(-128, 116)
+
+[node name="Rope4" type="Node2D" parent="ArenaLevel"]
+position = Vector2(256, 400)
+script = ExtResource("5_jtx36")
+start_node = NodePath("../CollisionShapeCanvas/BottomPlatform")
+
+[node name="Marker2D" type="Marker2D" parent="ArenaLevel/Rope4"]
+position = Vector2(-128, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="ArenaLevel/Rope4"]
+position = Vector2(-128, 116)
+
+[node name="Character" parent="ArenaLevel" instance=ExtResource("6_t4yi5")]
+position = Vector2(-620, -73.096)
+
+[node name="Character2" parent="ArenaLevel" instance=ExtResource("6_t4yi5")]
+position = Vector2(620, -55)
+player_index = 1
+
+[node name="Character3" parent="ArenaLevel" instance=ExtResource("6_t4yi5")]
+position = Vector2(305, 133)
+player_index = 2
+
+[node name="Character4" parent="ArenaLevel" instance=ExtResource("6_t4yi5")]
+position = Vector2(-306, 126)
+player_index = 3
+
+[node name="GameBounds" parent="ArenaLevel" instance=ExtResource("9_nr7k7")]
+
+[node name="GameBoundsCollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/GameBounds"]
+position = Vector2(-1, -158.5)
+shape = SubResource("RectangleShape2D_3u0sa")
+
+[node name="ArenaCamera" parent="ArenaLevel" instance=ExtResource("10_iknt4")]
+ignore_rotation = false
+zoom = Vector2(1.75, 1.75)
+
+[node name="ItemSpawnPoint" parent="." instance=ExtResource("12_we40p")]
+position = Vector2(0, -432)

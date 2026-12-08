@@ -1,0 +1,109 @@
+[gd_scene load_steps=13 format=3 uid="uid://jcn37brofnml"]
+
+[ext_resource type="PackedScene" uid="uid://c1nwy7gbgma5l" path="res://Gameplay/ArenaLevel/ArenaLevel.tscn" id="1_2eckt"]
+[ext_resource type="PackedScene" uid="uid://ca1dfswiu88rr" path="res://Entities/GameBounds/GameBounds.tscn" id="2_fms0c"]
+[ext_resource type="PackedScene" uid="uid://bxvvsqehwbsq4" path="res://Gameplay/GameModes/TimeTrialGameMode.tscn" id="3_f1jp3"]
+[ext_resource type="PackedScene" uid="uid://dccntklve20fb" path="res://Entities/ExplodingCrate/ExplodingCrate.tscn" id="3_pe5rd"]
+[ext_resource type="PackedScene" uid="uid://okwhxpccgq7w" path="res://Entities/Crate/Crate.tscn" id="4_4y2bm"]
+[ext_resource type="PackedScene" uid="uid://b0jdswrh78knq" path="res://Entities/Character/Character.tscn" id="5_s0enp"]
+[ext_resource type="Script" path="res://Effects/CollisionShapeCanvas/CollisionShapeCanvas.gd" id="6_ihbpt"]
+[ext_resource type="PackedScene" uid="uid://c00h60c747841" path="res://Gameplay/ArenaCamera/ArenaCamera.tscn" id="7_6y1aw"]
+[ext_resource type="PackedScene" uid="uid://fwpmh8b00l8b" path="res://Entities/Target/Target.tscn" id="8_6sm0e"]
+[ext_resource type="PackedScene" uid="uid://022ltj0fm0w8" path="res://Entities/Oblinterator/Oblinterator.tscn" id="9_jotrc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_js3ul"]
+size = Vector2(2146, 1860)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r8usi"]
+radius = 25.0
+height = 1200.0
+
+[node name="TimeTrialLevel" type="Node2D"]
+position = Vector2(0, 1)
+
+[node name="ArenaLevel" parent="." node_paths=PackedStringArray("collision_shape_canvas", "game_mode") instance=ExtResource("1_2eckt")]
+collision_shape_canvas = NodePath("CollisionShapeCanvas")
+game_mode = NodePath("../TimeTrialGameMode")
+
+[node name="Oblinterator" parent="ArenaLevel" instance=ExtResource("9_jotrc")]
+position = Vector2(-337, -57)
+
+[node name="GameBounds" parent="ArenaLevel" instance=ExtResource("2_fms0c")]
+
+[node name="GameBoundsCollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/GameBounds"]
+position = Vector2(13, -293)
+shape = SubResource("RectangleShape2D_js3ul")
+
+[node name="Crates" type="Node2D" parent="ArenaLevel"]
+position = Vector2(1, -281)
+
+[node name="ExplodingCrate" parent="ArenaLevel/Crates" instance=ExtResource("3_pe5rd")]
+position = Vector2(0, 200)
+
+[node name="ExplodingCrate2" parent="ArenaLevel/Crates" instance=ExtResource("3_pe5rd")]
+position = Vector2(-518, 206)
+
+[node name="Crate8" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(0, 152)
+
+[node name="Crate9" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(0, 104)
+
+[node name="Crate3" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(-48, 200)
+
+[node name="Crate6" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(-48, 152)
+
+[node name="Crate4" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(-96, 200)
+
+[node name="Crate2" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(48, 200)
+
+[node name="Crate7" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(48, 152)
+
+[node name="Crate5" parent="ArenaLevel/Crates" instance=ExtResource("4_4y2bm")]
+position = Vector2(96, 200)
+
+[node name="Character" parent="ArenaLevel" instance=ExtResource("5_s0enp")]
+position = Vector2(-378, -92)
+
+[node name="Target" parent="ArenaLevel" instance=ExtResource("8_6sm0e")]
+z_index = 100
+position = Vector2(-223, -136)
+
+[node name="Target4" parent="ArenaLevel" instance=ExtResource("8_6sm0e")]
+z_index = 100
+position = Vector2(248, -506)
+
+[node name="Target2" parent="ArenaLevel" instance=ExtResource("8_6sm0e")]
+z_index = 100
+position = Vector2(-771, 1)
+
+[node name="Target3" parent="ArenaLevel" instance=ExtResource("8_6sm0e")]
+z_index = 100
+position = Vector2(-540, -310)
+
+[node name="Target5" parent="ArenaLevel" instance=ExtResource("8_6sm0e")]
+z_index = 100
+position = Vector2(-5, -523)
+
+[node name="CollisionShapeCanvas" type="Node2D" parent="ArenaLevel"]
+script = ExtResource("6_ihbpt")
+
+[node name="Ground" type="StaticBody2D" parent="ArenaLevel/CollisionShapeCanvas"]
+collision_layer = 17760293
+collision_mask = 1793
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaLevel/CollisionShapeCanvas/Ground"]
+position = Vector2(0, 1)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_r8usi")
+
+[node name="ArenaCamera" parent="ArenaLevel" instance=ExtResource("7_6y1aw")]
+position = Vector2(0, -283)
+zoom = Vector2(2, 2)
+
+[node name="TimeTrialGameMode" parent="." instance=ExtResource("3_f1jp3")]

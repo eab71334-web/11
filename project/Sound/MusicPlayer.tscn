@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbe3itceruk0l"]
+
+[ext_resource type="AudioStream" uid="uid://d1mwcja6mdjfb" path="res://Sound/crash.mp3" id="1_gx8of"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_gx8of")
+bus = &"Music"

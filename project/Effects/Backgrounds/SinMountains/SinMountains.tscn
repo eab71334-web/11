@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2fc861nmoqid"]
+
+[ext_resource type="Script" path="res://Effects/Backgrounds/SinMountains/SinMountains.gd" id="1_c6tci"]
+[ext_resource type="Shader" path="res://Effects/Backgrounds/SinMountains/SinMountains.gdshader" id="1_udbio"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbjet"]
+shader = ExtResource("1_udbio")
+shader_parameter/color_1 = Color(0.4, 0.25, 0.5, 1)
+shader_parameter/color_2 = Color(0.00784314, 0, 0.0431373, 1)
+shader_parameter/color_3 = Color(0.709804, 0.65098, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_cy0cq"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yx2ip"]
+gradient = SubResource("Gradient_cy0cq")
+
+[node name="SinMountains" type="Node2D"]
+script = ExtResource("1_c6tci")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+z_index = -1
+material = SubResource("ShaderMaterial_nbjet")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 3848.0
+offset_bottom = 2178.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_yx2ip")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

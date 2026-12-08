@@ -1,0 +1,212 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqfxx865e5ay"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_lpjtq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwcso"]
+content_margin_bottom = 10.0
+bg_color = Color(0.14902, 0.0980392, 0.00784314, 0.0627451)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+expand_margin_left = 50.0
+expand_margin_right = 50.0
+
+[node name="Credits" type="MarginContainer"]
+theme = ExtResource("1_lpjtq")
+theme_override_constants/margin_left = -80
+theme_override_constants/margin_right = -80
+theme_override_constants/margin_bottom = -40
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(960, 1200)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 200
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Game Design & Development"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Robin Björklund"
+
+[node name="Label3" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Joel Besada"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer2/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Sound Design"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Robin Björklund"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Music"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Julian Sanchez (Zorsy)"
+
+[node name="Label3" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Axel Rosén"
+
+[node name="Label4" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Robin Björklund"
+
+[node name="Label5" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Joel Besada"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer4"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer4/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Key Art"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer4"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer4/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Jon Nielsen (Encifer)"
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer5"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer5/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "In-game Art"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer5"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer5/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Robin Björklund"
+
+[node name="Label3" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer5/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Joel Besada"
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwcso")
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/PanelContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Special Thanks"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Lisa Olsson"
+
+[node name="Label3" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Katie Wu"
+
+[node name="Label4" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Emil Rosén"
+
+[node name="Label5" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Hampus Eklund"
+
+[node name="Label6" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Adrián Menéndez"
+
+[node name="Label7" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer2/VBoxContainer6/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Anders Nord"

@@ -1,0 +1,320 @@
+[gd_scene load_steps=29 format=3 uid="uid://nh0e1lam6pqn"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_ap1g5"]
+[ext_resource type="Script" path="res://UI/ThanksForPlayingDemo/ThanksForPlayingDemo.gd" id="2_pxxgh"]
+[ext_resource type="PackedScene" uid="uid://b64m5tsnmet2f" path="res://Effects/ParticleCanvas/ParticleCanvas.tscn" id="3_j5apq"]
+[ext_resource type="PackedScene" uid="uid://ca0j3me1dhcti" path="res://Effects/Fanfare/Fanfare.tscn" id="3_jqpc8"]
+[ext_resource type="PackedScene" uid="uid://cvlag3do26fri" path="res://UI/TiledFaceBackground.tscn" id="3_qs7b8"]
+[ext_resource type="PackedScene" uid="uid://ca1dfswiu88rr" path="res://Entities/GameBounds/GameBounds.tscn" id="3_tb5pd"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="5_0m2hj"]
+[ext_resource type="PackedScene" uid="uid://dquaw2q18pgko" path="res://Effects/Particles/ConfettiParticles.tscn" id="5_wx141"]
+[ext_resource type="PackedScene" uid="uid://bbe3itceruk0l" path="res://Sound/MusicPlayer.tscn" id="7_lrpfv"]
+[ext_resource type="Script" path="res://Sound/Conductor.gd" id="8_w4o1f"]
+[ext_resource type="AudioStream" uid="uid://brmiyioekbgcl" path="res://UI/Sounds/menu_select_sound.wav" id="9_c3rrq"]
+[ext_resource type="Texture2D" uid="uid://dyd5uunldpo5x" path="res://UI/ThanksForPlayingDemo/Sprites/background.webp" id="9_gd2t0"]
+[ext_resource type="Texture2D" uid="uid://bvkqkw13d3vdj" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-slingshot.webp" id="10_6cpn3"]
+[ext_resource type="AudioStream" uid="uid://r4ngtajli3x1" path="res://UI/ThanksForPlayingDemo/VICTORY 12.wav" id="10_hqqdo"]
+[ext_resource type="AudioStream" uid="uid://cqpl4cegrxgul" path="res://UI/Sounds/menu_back.wav" id="10_tddk3"]
+[ext_resource type="Texture2D" uid="uid://dit3ga2tocn6u" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-group-left.webp" id="11_6hg0d"]
+[ext_resource type="Texture2D" uid="uid://rkdc308xurv0" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-jetpack.webp" id="12_1yhor"]
+[ext_resource type="Texture2D" uid="uid://c4smt3wvqsmeh" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-main.webp" id="13_uwl14"]
+[ext_resource type="Texture2D" uid="uid://uhfk4tjfdcvl" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-hammer.webp" id="14_8rgao"]
+[ext_resource type="Texture2D" uid="uid://cp3ciwfe7nf62" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-rocket.webp" id="15_l4q4m"]
+[ext_resource type="Texture2D" uid="uid://cywidmy5h6thm" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-group-right.webp" id="16_7bkp4"]
+[ext_resource type="Texture2D" uid="uid://csuav33hbso1x" path="res://UI/ThanksForPlayingDemo/Sprites/logo.webp" id="17_q337b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avch4"]
+size = Vector2(3841, 2156.75)
+
+[sub_resource type="Curve" id="Curve_45gh5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.89415, 0.985496), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4v8ja"]
+curve = SubResource("Curve_45gh5")
+
+[sub_resource type="Curve" id="Curve_6hmay"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.291634, 1), 0.0641541, 0.0538577, 0, 0, Vector2(0.323004, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_kqk85"]
+curve = SubResource("Curve_6hmay")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c0uel"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 29.23
+initial_velocity_min = 296.72
+initial_velocity_max = 1000.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(2.08165e-12, 700, 2.08165e-12)
+attractor_interaction_enabled = false
+scale_min = 0.85
+scale_curve = SubResource("CurveTexture_4v8ja")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 12.0
+turbulence_influence_min = 0.06
+turbulence_influence_max = 0.13
+turbulence_influence_over_life = SubResource("CurveTexture_kqk85")
+collision_mode = 1
+collision_friction = 0.14
+collision_bounce = 0.18
+collision_use_scale = true
+
+[node name="ThanksForPlayingDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_ap1g5")
+script = ExtResource("2_pxxgh")
+
+[node name="GameBounds" parent="." instance=ExtResource("3_tb5pd")]
+position = Vector2(1739, 1314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameBounds"]
+position = Vector2(181.5, -231.375)
+shape = SubResource("RectangleShape2D_avch4")
+
+[node name="ParticleCanvas" parent="." instance=ExtResource("3_j5apq")]
+
+[node name="ConfettiParticles" parent="." instance=ExtResource("5_wx141")]
+visible = false
+position = Vector2(2037, 357)
+amount = 300
+
+[node name="Fanfare" parent="." instance=ExtResource("3_jqpc8")]
+
+[node name="Left" type="Marker2D" parent="Fanfare"]
+position = Vector2(391, 930)
+
+[node name="Right" type="Marker2D" parent="Fanfare"]
+position = Vector2(1912, 253)
+
+[node name="Background" parent="." instance=ExtResource("3_qs7b8")]
+layout_mode = 1
+
+[node name="LandingScreen" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 200
+
+[node name="Control2" type="Control" parent="LandingScreen"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="LandingScreen/Control2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1119.0
+offset_top = -1127.0
+offset_right = 1119.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ThankYouLabel" type="Label" parent="LandingScreen/Control2/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"HeaderLarge"
+text = "Thank you for playing our demo!"
+horizontal_alignment = 1
+
+[node name="Congrats" type="Label" parent="LandingScreen/Control2/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"HeaderLarge"
+text = "player_name won!"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="LandingScreen"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LandingScreen/Control"]
+layout_mode = 2
+anchor_left = 0.036
+anchor_top = 0.035
+anchor_right = 0.036
+anchor_bottom = 0.035
+offset_left = 477.16
+offset_top = 441.94
+offset_right = 2715.16
+offset_bottom = 1170.94
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="LandingScreen/Control/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MainMenuContainer" type="MarginContainer" parent="LandingScreen/Control/MarginContainer/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/margin_top = 10
+
+[node name="MenuItemContainer" type="VBoxContainer" parent="LandingScreen/Control/MarginContainer/VBoxContainer2/MainMenuContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Play" parent="LandingScreen/Control/MarginContainer/VBoxContainer2/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 106
+text = "Play again"
+disable_on_press = true
+
+[node name="Wishlist" parent="LandingScreen/Control/MarginContainer/VBoxContainer2/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 106
+text = "Wishlist"
+
+[node name="Feedback" parent="LandingScreen/Control/MarginContainer/VBoxContainer2/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 106
+text = "Feedback"
+
+[node name="Exit" parent="LandingScreen/Control/MarginContainer/VBoxContainer2/MainMenuContainer/MenuItemContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 106
+text = "Exit to Main Menu"
+focus_sound = NodePath("../Feedback/FocusSound")
+press_sound = NodePath("../Feedback/PressSound")
+
+[node name="AudioStreamPlayer" parent="." instance=ExtResource("7_lrpfv")]
+stream = ExtResource("10_hqqdo")
+autoplay = true
+script = ExtResource("8_w4o1f")
+bpm = 135
+
+[node name="MenuFocusSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("9_c3rrq")
+volume_db = -4.379
+bus = &"SFX"
+
+[node name="MenuBackSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("10_tddk3")
+volume_db = -4.379
+bus = &"SFX"
+
+[node name="LogoContainer" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Logo" type="Sprite2D" parent="LogoContainer"]
+unique_name_in_owner = true
+position = Vector2(1992, 487)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("17_q337b")
+
+[node name="Images" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Dudes-main" type="Sprite2D" parent="Images"]
+modulate = Color(0.870588, 0.898039, 0.984314, 1)
+position = Vector2(2504, 1987)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("13_uwl14")
+
+[node name="Background" type="Sprite2D" parent="Images"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(1806, 3549)
+rotation = 1.5708
+scale = Vector2(1.3447, 1.3447)
+texture = ExtResource("9_gd2t0")
+
+[node name="SlingshotDude" type="Sprite2D" parent="Images"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(2724, 1694)
+texture = ExtResource("10_6cpn3")
+
+[node name="LeftDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+
+[node name="Dudes-groupLeft" type="Sprite2D" parent="Images/LeftDudes"]
+position = Vector2(2942, 2023)
+scale = Vector2(0.642141, 0.64214)
+texture = ExtResource("11_6hg0d")
+
+[node name="MainDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(140, 88)
+
+[node name="Dudes-jetpack" type="Sprite2D" parent="Images/MainDudes"]
+position = Vector2(1318, 1848)
+rotation = -0.28088
+scale = Vector2(0.79681, 0.79681)
+texture = ExtResource("12_1yhor")
+
+[node name="RightDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+
+[node name="Dudes-rocket" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(738, 2054)
+scale = Vector2(0.553913, 0.553913)
+texture = ExtResource("15_l4q4m")
+
+[node name="Dudes-hammer" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(991, 1947)
+scale = Vector2(0.519101, 0.519101)
+texture = ExtResource("14_8rgao")
+
+[node name="Dudes-groupRight" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(1979, 1919.51)
+scale = Vector2(0.553307, 0.553307)
+texture = ExtResource("16_7bkp4")
+
+[node name="ConfettiLeft" parent="." instance=ExtResource("5_wx141")]
+position = Vector2(-243, 1651)
+rotation = 0.682424
+scale = Vector2(4, 4)
+emitting = false
+amount = 600
+process_material = SubResource("ParticleProcessMaterial_c0uel")
+lifetime = 5.5
+one_shot = true
+
+[node name="ConfettiRight" parent="." instance=ExtResource("5_wx141")]
+position = Vector2(4073, 1706)
+rotation = -0.698132
+scale = Vector2(4, 4)
+emitting = false
+amount = 600
+process_material = SubResource("ParticleProcessMaterial_c0uel")
+lifetime = 5.5
+one_shot = true

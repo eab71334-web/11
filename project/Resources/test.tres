@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UserPreferences" load_steps=2 format=3 uid="uid://udqvdr4yummc"]
+
+[ext_resource type="Script" path="res://Resources/user_preferences.gd" id="1_ehwmj"]
+
+[resource]
+script = ExtResource("1_ehwmj")
+music_audio_level = 100.0
+sfx_audio_level = 100.0
+master_audio_level = 100.0
+resolution = ""

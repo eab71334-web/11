@@ -1,0 +1,235 @@
+[gd_scene load_steps=7 format=3 uid="uid://bmrgh3ymymfon"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_stmd6"]
+[ext_resource type="Script" path="res://UI/LobbySettings/LobbySettings.gd" id="2_r87gr"]
+[ext_resource type="PackedScene" uid="uid://b4g3s7e1rug4c" path="res://UI/Spinner/Spinner.tscn" id="3_kuhuf"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_0gvbm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dm7j"]
+content_margin_left = 30.0
+content_margin_top = 5.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.839216, 0.831373, 0.760784, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_xht5b"]
+
+[node name="LobbySettings" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_stmd6")
+theme_override_constants/separation = 30
+script = ExtResource("2_r87gr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Play Online"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PlayOnline" type="CheckButton" parent="HBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OnlineSpinner" parent="HBoxContainer/HBoxContainer" instance=ExtResource("3_kuhuf")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="OnlineSection" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="OnlineSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OnlineSection/HBoxContainer2"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"HeaderSmall"
+text = "Lobby Visibility"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OnlineSection/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OnlineSection/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="CheckBox" type="CheckBox" parent="OnlineSection/HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_0gvbm")
+text = "Friends Only"
+
+[node name="CheckBox2" type="CheckBox" parent="OnlineSection/HBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+disabled = true
+button_group = SubResource("ButtonGroup_0gvbm")
+text = "Public"
+
+[node name="PanelContainer" type="PanelContainer" parent="OnlineSection/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8dm7j")
+
+[node name="Label" type="Label" parent="OnlineSection/HBoxContainer2/VBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Public lobbies are not 
+available in the demo"
+
+[node name="MarginContainer" type="MarginContainer" parent="OnlineSection/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="InviteFriends" type="Button" parent="OnlineSection/HBoxContainer2/VBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Invite Friend"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="OnlineSection"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OnlineSection/HBoxContainer3"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Lobby Name"
+
+[node name="LineEdit" type="LineEdit" parent="OnlineSection/HBoxContainer3"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+focus_mode = 0
+text = "<Lobby Name>"
+max_length = 80
+editable = false
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer3"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Rounds Per Match"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer3"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="RoundsSlider" type="HSlider" parent="HBoxContainer3/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 25.0
+value = 5.0
+
+[node name="RoundsValueLabel" type="Label" parent="HBoxContainer3/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "5"
+
+[node name="GameModeSection" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="GameModeSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameModeSection/HBoxContainer2"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"HeaderSmall"
+text = "Game Mode"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameModeSection/HBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameModeSection/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="EliminationCheckBox" type="CheckBox" parent="GameModeSection/HBoxContainer2/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_xht5b")
+text = "Brawl"
+
+[node name="DeathmatchCheckBox" type="CheckBox" parent="GameModeSection/HBoxContainer2/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_xht5b")
+text = "Deathmatch"
+
+[node name="PanelContainer" type="PanelContainer" parent="GameModeSection/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8dm7j")
+
+[node name="EliminationInfo" type="Label" parent="GameModeSection/HBoxContainer2/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Players get stunned when their health
+reaches zero, and are only eliminated
+when thrown out of the level or by 
+other fatal events."
+
+[node name="DeathmatchInfo" type="Label" parent="GameModeSection/HBoxContainer2/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Players are eliminated soon as
+their health bar reaches zero. "
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="GameModeSection"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameModeSection/HBoxContainer3"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Lobby Name"
+
+[node name="LineEdit" type="LineEdit" parent="GameModeSection/HBoxContainer3"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+focus_mode = 0
+text = "<Lobby Name>"
+max_length = 80
+editable = false

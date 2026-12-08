@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6y6bc8dxg17y"]
+
+[ext_resource type="Script" path="res://Effects/BackgroundShadowCanvas/BackgroundShadowCanvas.gd" id="1_p6586"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pu48m"]
+viewport_path = NodePath("SubViewport")
+
+[node name="BackgroundShadowCanvas" type="Node2D"]
+self_modulate = Color(0.25098, 0.0627451, 0.0509804, 0.164706)
+script = ExtResource("1_p6586")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+msaa_2d = 2
+size = Vector2i(100, 100)
+
+[node name="NodeContainer" type="Node2D" parent="SubViewport"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 960.0
+texture = SubResource("ViewportTexture_pu48m")

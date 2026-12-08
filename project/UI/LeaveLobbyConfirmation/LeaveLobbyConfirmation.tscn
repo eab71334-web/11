@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://qaw78cq6j0gk"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_ee68n"]
+[ext_resource type="Script" path="res://UI/LeaveLobbyConfirmation/LeaveLobbyConfirmation.gd" id="2_62jdn"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="3_fyqhs"]
+
+[node name="LeaveLobbyConfirmation" type="MarginContainer"]
+process_mode = 3
+theme = ExtResource("1_ee68n")
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+script = ExtResource("2_62jdn")
+
+[node name="MenuItemContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeaveLobby" parent="MenuItemContainer" instance=ExtResource("3_fyqhs")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Leave Lobby"
+
+[node name="Cancel" parent="MenuItemContainer" instance=ExtResource("3_fyqhs")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Cancel"

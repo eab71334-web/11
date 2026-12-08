@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3 uid="uid://clc2je2auhlxu"]
+
+[ext_resource type="Shader" path="res://Effects/Explosion/Shaders/Explosion.gdshader" id="1_ex17g"]
+[ext_resource type="Script" path="res://Effects/Explosion/ExplosionEffect.gd" id="1_nvs8q"]
+[ext_resource type="PackedScene" uid="uid://dquaw2q18pgko" path="res://Effects/Particles/ConfettiParticles.tscn" id="2_38j7y"]
+[ext_resource type="PackedScene" uid="uid://87gf5j7ndo0x" path="res://Effects/Particles/SlamParticles.tscn" id="4_n8pfp"]
+[ext_resource type="AudioStream" uid="uid://c63nktoixf5vt" path="res://Effects/Explosion/explosion.wav" id="4_pa73j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fn8rj"]
+resource_local_to_scene = true
+shader = ExtResource("1_ex17g")
+shader_parameter/size = 1250
+shader_parameter/color = Color(1, 1, 1, 0.278431)
+shader_parameter/time = 0.0
+
+[sub_resource type="Curve" id="Curve_2me5r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.89415, 0.985496), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4v8ja"]
+curve = SubResource("Curve_2me5r")
+
+[sub_resource type="Curve" id="Curve_3r42c"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.274179, 1), 0.0641541, 0.0538577, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kqk85"]
+curve = SubResource("Curve_3r42c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f26gg"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 180.0
+initial_velocity_min = 340.33
+initial_velocity_max = 968.11
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(2.08165e-12, 700, 2.08165e-12)
+attractor_interaction_enabled = false
+scale_min = 0.55
+scale_max = 0.65
+scale_curve = SubResource("CurveTexture_4v8ja")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 12.0
+turbulence_influence_min = 0.06
+turbulence_influence_max = 0.13
+turbulence_influence_over_life = SubResource("CurveTexture_kqk85")
+collision_mode = 1
+collision_friction = 0.14
+collision_bounce = 0.18
+collision_use_scale = true
+
+[node name="Explosion" type="Node2D" node_paths=PackedStringArray("explosion_sound")]
+script = ExtResource("1_nvs8q")
+explosion_sound = NodePath("ExplosionSound")
+
+[node name="ExplosionCircle" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fn8rj")
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+
+[node name="ConfettiParticles" parent="." instance=ExtResource("2_38j7y")]
+position = Vector2(0, 1)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_f26gg")
+lifetime = 2.5
+one_shot = true
+
+[node name="SlamParticles" parent="." instance=ExtResource("4_n8pfp")]
+
+[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_pa73j")
+bus = &"SFX"

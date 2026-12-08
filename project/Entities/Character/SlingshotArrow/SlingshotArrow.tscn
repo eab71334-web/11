@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1ajceml04mcn"]
+
+[ext_resource type="Script" path="res://Entities/Character/SlingshotArrow/SlingshotArrow.gd" id="1_v2cea"]
+[ext_resource type="Texture2D" uid="uid://b0hln14es6qem" path="res://Entities/Character/Sprites/SlingshotArrowHead.webp" id="3_mgr1b"]
+
+[sub_resource type="Curve2D" id="Curve2D_crsky"]
+_data = {
+"points": PackedVector2Array(0, 0, 5, -1, 53, -10, 15, 10, -15, -10, 25, -15, 0, -10, -15, 0, 0, 0)
+}
+point_count = 3
+
+[node name="SlingshotArrow" type="Node2D"]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_v2cea")
+curve = SubResource("Curve2D_crsky")
+
+[node name="OpacityContainer" type="CanvasGroup" parent="."]
+unique_name_in_owner = true
+
+[node name="ModulateContainer" type="Node2D" parent="OpacityContainer"]
+unique_name_in_owner = true
+
+[node name="Outline" type="Line2D" parent="OpacityContainer/ModulateContainer"]
+unique_name_in_owner = true
+default_color = Color(0.188235, 0.188235, 0.188235, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="SlingshotArrowHead" type="Sprite2D" parent="OpacityContainer/ModulateContainer"]
+unique_name_in_owner = true
+position = Vector2(72, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_mgr1b")
+
+[node name="Fill" type="Polygon2D" parent="OpacityContainer/ModulateContainer"]
+unique_name_in_owner = true

@@ -1,0 +1,309 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfqh135e0pmbj"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_5bjjl"]
+[ext_resource type="Script" path="res://UI/SettingsMenu/SettingsMenu.gd" id="2_yljiu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ffrti"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 15.0
+bg_color = Color(0.839216, 0.831373, 0.760784, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="SettingsMenu" type="MarginContainer"]
+theme = ExtResource("1_5bjjl")
+theme_override_constants/margin_left = -80
+theme_override_constants/margin_right = -80
+theme_override_constants/margin_bottom = -40
+script = ExtResource("2_yljiu")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+clip_contents = false
+custom_minimum_size = Vector2(960, 1200)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Content" type="MarginContainer" parent="ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/Content"]
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Audio"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Master
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MasterSlider" type="HSlider" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+rounded = true
+scrollable = false
+
+[node name="Master_Slider_Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_direction = 2
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "SFX"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="SFXSlider" type="HSlider" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer2/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+rounded = true
+scrollable = false
+
+[node name="SFX_Slider_Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer2/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer3"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Music
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer3"]
+layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer3/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+rounded = true
+scrollable = false
+
+[node name="Music_Slider_Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer3/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Video"
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer5"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Window Mode
+"
+
+[node name="WindowModeDropdown" type="OptionButton" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer5"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 2
+selected = 0
+popup/item_0/text = "Fullscreen"
+popup/item_0/id = 0
+popup/item_1/text = "Windowed"
+popup/item_1/id = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer4"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Window Size"
+
+[node name="WindowSizeDropdown" type="OptionButton" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer4"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+disabled = true
+item_count = 1
+selected = 0
+popup/item_0/text = "1920x1080"
+popup/item_0/id = 1
+
+[node name="WindowSizeInfo" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer4"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer4/WindowSizeInfo"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ffrti")
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer4/WindowSizeInfo/PanelContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Window size can only be set when using windowed mode. "
+autowrap_mode = 3
+
+[node name="MarginContainer3" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 40
+
+[node name="VSyncCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer/MarginContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "V-Sync"
+
+[node name="MarginContainer6" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/MarginContainer6"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Graphics"
+
+[node name="GraphicsApplyInfo" type="PanelContainer" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ffrti")
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/GraphicsApplyInfo"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Graphic settings are applied once the next level starts."
+autowrap_mode = 3
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer6"]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Particle Density"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer6"]
+layout_mode = 2
+
+[node name="ParticleDensitySlider" type="HSlider" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer6/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+rounded = true
+scrollable = false
+
+[node name="ParticleDensitySliderLabel" type="Label" parent="ScrollContainer/Content/VBoxContainer/VBoxContainer6/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LightsCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lights"
+
+[node name="ShadowsCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shadows"
+
+[node name="BackgroundEffectsCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Background Effects"
+
+[node name="MarginContainer4" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="ScrollContainer/Content/VBoxContainer/MarginContainer4"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Gameplay"
+
+[node name="ScreenshakeCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Screenshake"
+
+[node name="ControllerRumbleCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Controller Vibration"
+
+[node name="ActionPromptsCheckbox" type="CheckBox" parent="ScrollContainer/Content/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Action Prompts"
+
+[node name="MarginContainer5" type="MarginContainer" parent="ScrollContainer/Content/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 30

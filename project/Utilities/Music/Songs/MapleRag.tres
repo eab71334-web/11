@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SongResource" load_steps=3 format=3 uid="uid://pudkiht0ibq7"]
+
+[ext_resource type="Script" path="res://Utilities/Music/SongResource.gd" id="1_vtw43"]
+[ext_resource type="AudioStream" uid="uid://cpjdeo135dc8v" path="res://Utilities/Music/Songs/Maple Rag.mp3" id="2_qxbf1"]
+
+[resource]
+script = ExtResource("1_vtw43")
+song_stream = ExtResource("2_qxbf1")
+reference_key = ""
+name = "Maple Rag"
+artist = "Joel, Robin"
+loop = false
+loop_begin = 0.0

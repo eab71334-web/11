@@ -1,0 +1,269 @@
+[gd_scene load_steps=41 format=3 uid="uid://022ltj0fm0w8"]
+
+[ext_resource type="Script" path="res://Entities/Oblinterator/Oblinterator.gd" id="1_p2rxx"]
+[ext_resource type="Texture2D" uid="uid://dp27qvj46norc" path="res://Entities/Oblinterator/Sprites/OblinteratorCrystal.png" id="2_4ruh3"]
+[ext_resource type="Texture2D" uid="uid://dlfvxn1wj0q0t" path="res://Entities/Oblinterator/Sprites/Oblinterator.png" id="2_17elp"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="2_cd7vw"]
+[ext_resource type="Script" path="res://Entities/Oblinterator/OblinteratorBody.gd" id="2_jub4l"]
+[ext_resource type="Script" path="res://Effects/SpriteFlip/SpriteFlip.gd" id="4_vsrra"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="5_ukdl7"]
+[ext_resource type="Texture2D" uid="uid://ca24n6xqi1wdr" path="res://Entities/Oblinterator/Sprites/OblinteratorCrystalNormal.png" id="6_3frr7"]
+[ext_resource type="Shader" path="res://Entities/Oblinterator/Beam.gdshader" id="6_6anhf"]
+[ext_resource type="Texture2D" uid="uid://ivc41845fr4c" path="res://Entities/Oblinterator/Sprites/OblinteratorBeam.png" id="6_47mfa"]
+[ext_resource type="Texture2D" uid="uid://dmsus1y4bt2io" path="res://Entities/Oblinterator/Sprites/OblinteratorNormal.png" id="7_ntpkv"]
+[ext_resource type="Script" path="res://Effects/ParticleOccluder/ParticleOccluder.gd" id="9_256af"]
+[ext_resource type="Texture2D" uid="uid://ccx1l4wmp8mmw" path="res://Effects/Particles/Sprites/SparkParticle.png" id="9_xvkt0"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoints.gd" id="11_vmyjn"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoint.gd" id="12_2fnri"]
+[ext_resource type="AudioStream" uid="uid://certm3jyupcsn" path="res://Entities/Oblinterator/Sounds/laser_oscillator.wav" id="13_ocdge"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/AttachPoint.gd" id="13_vfmxn"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="15_5vxy1"]
+[ext_resource type="Script" path="res://Utilities/OPNodes/OPPointLight2D.gd" id="17_247oq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5beb"]
+shader = ExtResource("5_ukdl7")
+shader_parameter/lightIntensity = 0.75
+shader_parameter/lightOpacity = 0.5
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_82apx"]
+diffuse_texture = ExtResource("2_4ruh3")
+normal_texture = ExtResource("6_3frr7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p0onk"]
+shader = ExtResource("5_ukdl7")
+shader_parameter/lightIntensity = 3.0
+shader_parameter/lightOpacity = 0.151
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_38kpt"]
+diffuse_texture = ExtResource("2_17elp")
+normal_texture = ExtResource("7_ntpkv")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_col1v"]
+polygon = PackedVector2Array(-53, -6, -13, -7, 26, -8, 33, -14, 44, -14, 44, 14, 32, 13, 25, 8, -14, 8, -41, 18)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_irsa6"]
+height = 98.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oh7tv"]
+radius = 9.0
+height = 42.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ds48d"]
+radius = 9.0
+height = 40.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yanqn"]
+resource_local_to_scene = true
+shader = ExtResource("6_6anhf")
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Gradient" id="Gradient_j71uu"]
+offsets = PackedFloat32Array(0, 0.792763, 1)
+colors = PackedColorArray(0.729412, 0.486275, 0.898039, 1, 0.945098, 0.866667, 1, 1, 0.945098, 0.866667, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d706h"]
+gradient = SubResource("Gradient_j71uu")
+
+[sub_resource type="Curve" id="Curve_wxdhl"]
+_data = [Vector2(0.0137157, 0.0236642), 0.0, 0.0, 0, 0, Vector2(0.217207, 0.545802), 0.0, 0.0, 0, 0, Vector2(0.681047, 0.243512), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_y8mrv"]
+curve = SubResource("Curve_wxdhl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yq7ky"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = -90.0
+spread = 76.005
+initial_velocity_min = 85.72
+initial_velocity_max = 131.43
+gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
+scale_curve = SubResource("CurveTexture_y8mrv")
+color_ramp = SubResource("GradientTexture1D_d706h")
+
+[sub_resource type="Gradient" id="Gradient_7osmq"]
+offsets = PackedFloat32Array(0, 0.964467, 1)
+colors = PackedColorArray(0.729412, 0.486275, 0.898039, 1, 0.945098, 0.866667, 1, 1, 0.945098, 0.866667, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w4euw"]
+gradient = SubResource("Gradient_7osmq")
+
+[sub_resource type="Curve" id="Curve_tpbji"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.11509, 0.043956), 0.0, 0.0, 0, 0, Vector2(0.286445, 0.703297), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_es0st"]
+curve = SubResource("Curve_tpbji")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_se2e6"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 32.323
+initial_velocity_min = 588.51
+initial_velocity_max = 765.55
+gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
+scale_curve = SubResource("CurveTexture_es0st")
+color_ramp = SubResource("GradientTexture1D_w4euw")
+
+[sub_resource type="Gradient" id="Gradient_g522o"]
+offsets = PackedFloat32Array(0, 0.857143)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h1kjp"]
+gradient = SubResource("Gradient_g522o")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.196581, 0.162393)
+
+[node name="Oblinterator" type="Node2D" node_paths=PackedStringArray("health_component")]
+script = ExtResource("1_p2rxx")
+health_component = NodePath("HealthComponent")
+
+[node name="Body" type="RigidBody2D" parent="." node_paths=PackedStringArray("grab_points")]
+collision_layer = 27
+mass = 3.5
+max_contacts_reported = 1
+contact_monitor = true
+angular_damp = 10.0
+script = ExtResource("2_jub4l")
+grab_points = NodePath("GrabPoints")
+
+[node name="ImpactSquash" type="Node2D" parent="Body" node_paths=PackedStringArray("parent_body")]
+script = ExtResource("2_cd7vw")
+parent_body = NodePath("..")
+offset_radius = 10
+max_squash = 0.1
+skew_damping = 0.5
+
+[node name="SpriteFlip" type="Node2D" parent="Body/ImpactSquash"]
+unique_name_in_owner = true
+script = ExtResource("4_vsrra")
+
+[node name="SpriteContainer" type="Node2D" parent="Body/ImpactSquash/SpriteFlip"]
+unique_name_in_owner = true
+
+[node name="OblinteratorCrystal" type="Sprite2D" parent="Body/ImpactSquash/SpriteFlip/SpriteContainer"]
+light_mask = 6
+material = SubResource("ShaderMaterial_i5beb")
+position = Vector2(34, 0)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_82apx")
+
+[node name="Oblinterator" type="Sprite2D" parent="Body/ImpactSquash/SpriteFlip/SpriteContainer"]
+light_mask = 6
+z_index = 2
+material = SubResource("ShaderMaterial_p0onk")
+position = Vector2(-2, 0)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_38kpt")
+
+[node name="ParticleOccluder" type="LightOccluder2D" parent="Body"]
+occluder = SubResource("OccluderPolygon2D_col1v")
+script = ExtResource("9_256af")
+
+[node name="GrabPoints" type="Node2D" parent="Body"]
+script = ExtResource("11_vmyjn")
+
+[node name="LeftGrabPoint" type="Marker2D" parent="Body/GrabPoints"]
+position = Vector2(-37, 0)
+script = ExtResource("12_2fnri")
+
+[node name="RightGrabPoint" type="Marker2D" parent="Body/GrabPoints"]
+position = Vector2(12, 0)
+script = ExtResource("12_2fnri")
+steady = true
+
+[node name="AttachPoint" type="Marker2D" parent="Body/GrabPoints"]
+position = Vector2(-38, 3)
+script = ExtResource("13_vfmxn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(-4, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_irsa6")
+
+[node name="StabiliserFront" type="CollisionShape2D" parent="Body"]
+unique_name_in_owner = true
+position = Vector2(44, 0)
+shape = SubResource("CapsuleShape2D_oh7tv")
+disabled = true
+
+[node name="StabiliserBack" type="CollisionShape2D" parent="Body"]
+unique_name_in_owner = true
+position = Vector2(-36, 0)
+shape = SubResource("CapsuleShape2D_ds48d")
+disabled = true
+
+[node name="BeamLine" type="Line2D" parent="."]
+visible = false
+z_index = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_yanqn")
+position = Vector2(84, -4)
+points = PackedVector2Array(2.08165e-12, 2.08165e-12, 400, 2.08165e-12)
+width = 40.0
+texture = ExtResource("6_47mfa")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BeamSplash" type="Node2D" parent="."]
+visible = false
+position = Vector2(489, -6)
+
+[node name="ParticlesGlobal" type="GPUParticles2D" parent="BeamSplash"]
+position = Vector2(34, 2.08165e-12)
+rotation = 3.14159
+emitting = false
+amount = 25
+process_material = SubResource("ParticleProcessMaterial_yq7ky")
+texture = ExtResource("9_xvkt0")
+lifetime = 0.1
+fixed_fps = 60
+visibility_rect = Rect2(-5000, -5000, 10000, 10000)
+
+[node name="ParticlesLocal" type="GPUParticles2D" parent="BeamSplash"]
+position = Vector2(44, 2.08165e-12)
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 75
+process_material = SubResource("ParticleProcessMaterial_se2e6")
+texture = ExtResource("9_xvkt0")
+lifetime = 0.25
+fixed_fps = 60
+local_coords = true
+
+[node name="PointLight2D" type="PointLight2D" parent="BeamSplash"]
+position = Vector2(0, 1)
+scale = Vector2(10, 10)
+color = Color(0.25098, 0, 0.905882, 1)
+energy = 2.5
+range_item_cull_mask = 4
+texture = SubResource("GradientTexture2D_h1kjp")
+height = 20.0
+script = ExtResource("17_247oq")
+
+[node name="BeamLineContainer" type="Node2D" parent="."]
+
+[node name="ShootCooldownTimer" type="Timer" parent="."]
+wait_time = 0.35
+
+[node name="ShootWiggleTimer" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="BeamSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_ocdge")
+volume_db = 5.0
+bus = &"Oblinterator"
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("15_5vxy1")
+max_health = 1000.0
+infinite_health = true
+
+[connection signal="timeout" from="ShootCooldownTimer" to="." method="_on_shoot_cooldown_timeout"]
+[connection signal="timeout" from="ShootWiggleTimer" to="." method="_on_shoot_wiggle_timeout"]

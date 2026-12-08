@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="LevelList" load_steps=13 format=3 uid="uid://bhqs5prt6km0w"]
+
+[ext_resource type="Script" path="res://Levels/LevelList/LevelList.gd" id="1_104bx"]
+[ext_resource type="Script" path="res://Levels/LevelList/LevelEntry.gd" id="1_m5bgb"]
+
+[sub_resource type="Resource" id="Resource_lxn7s"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "SwitchFlip"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_w1sgd"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "FerrisWheel"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_xels7"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "RopeElimination"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_bypcf"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "CrateBalance"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_ejm3q"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "PitOfDoom"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_44q8l"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "FallingPlatforms"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_xbnk6"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "SpinningSpikeBall"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_b5ym3"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "PhantomBreakout"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_vypo2"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "DanglingDanger"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[sub_resource type="Resource" id="Resource_xa3lr"]
+script = ExtResource("1_m5bgb")
+level_scene_name = "BazookaBlastoff"
+included_in_demo = true
+properties = {}
+forced = false
+disabled = false
+
+[resource]
+script = ExtResource("1_104bx")
+levels = Array[ExtResource("1_m5bgb")]([SubResource("Resource_lxn7s"), SubResource("Resource_w1sgd"), SubResource("Resource_xels7"), SubResource("Resource_bypcf"), SubResource("Resource_ejm3q"), SubResource("Resource_44q8l"), SubResource("Resource_xbnk6"), SubResource("Resource_b5ym3"), SubResource("Resource_vypo2"), SubResource("Resource_xa3lr")])

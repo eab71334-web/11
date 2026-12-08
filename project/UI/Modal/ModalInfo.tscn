@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0trykrap47eb"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_dguea"]
+[ext_resource type="PackedScene" uid="uid://b4g3s7e1rug4c" path="res://UI/Spinner/Spinner.tscn" id="2_xu6i1"]
+
+[node name="ModalInfo" type="MarginContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_dguea")
+theme_override_constants/margin_top = 20
+
+[node name="MarginContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Spinner" parent="MarginContainer" instance=ExtResource("2_xu6i1")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+auto_start = true
+
+[node name="InfoText" type="Label" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "<Info Text>"

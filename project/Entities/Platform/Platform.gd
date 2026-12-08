@@ -1,0 +1,3 @@
+extends ExtendedRigidBody2D
+
+class_name Platform

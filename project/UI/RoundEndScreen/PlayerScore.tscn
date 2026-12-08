@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3 uid="uid://ij6pof4qu8nx"]
+
+[ext_resource type="Script" path="res://UI/RoundEndScreen/PlayerScore.gd" id="1_2obkj"]
+[ext_resource type="Texture2D" uid="uid://dmbhuotqybdl2" path="res://UI/RoundEndScreen/Sprites/RoundScoreEmpty.png" id="1_lev3j"]
+[ext_resource type="Texture2D" uid="uid://cotqu6gdu5dju" path="res://UI/RoundEndScreen/Sprites/RoundScore.png" id="3_6vvv8"]
+[ext_resource type="Texture2D" uid="uid://856lhh6nyjwb" path="res://UI/RoundEndScreen/Sprites/RoundScoreEyes.png" id="4_gklfk"]
+[ext_resource type="Texture2D" uid="uid://cm41ipdy2tofc" path="res://UI/RoundEndScreen/Sprites/RoundScoreMouth.png" id="5_206e6"]
+[ext_resource type="PackedScene" uid="uid://boxx8ibbdfycy" path="res://UI/RoundEndScreen/CrownScoreSprite.tscn" id="6_bf1up"]
+[ext_resource type="AudioStream" uid="uid://y6idtpugwtld" path="res://UI/Lobby/boop cropped.wav" id="7_dx2nx"]
+
+[sub_resource type="Animation" id="Animation_tf7at"]
+resource_name = "Blink"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Rect2(2.08165e-12, 2.08165e-12, 96, 28), Rect2(2.08165e-12, 8, 96, 8), Rect2(2.08165e-12, 2.08165e-12, 96, 28)]
+}
+
+[sub_resource type="Animation" id="Animation_c1o1s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(2.08165e-12, 2.08165e-12, 96, 28)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8rlm"]
+_data = {
+"Blink": SubResource("Animation_tf7at"),
+"RESET": SubResource("Animation_c1o1s")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qt5qv"]
+random_pitch = 1.5
+streams_count = 1
+stream_0/stream = ExtResource("7_dx2nx")
+stream_0/weight = 1.0
+
+[node name="PlayerScore" type="Control"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_2obkj")
+
+[node name="Empty" type="Sprite2D" parent="."]
+position = Vector2(50, 50)
+texture = ExtResource("1_lev3j")
+
+[node name="Fill" type="Node2D" parent="."]
+position = Vector2(50, 50)
+
+[node name="RoundScore" type="Sprite2D" parent="Fill"]
+texture = ExtResource("3_6vvv8")
+
+[node name="Face" type="Node2D" parent="Fill"]
+unique_name_in_owner = true
+
+[node name="Eyes" type="Node2D" parent="Fill/Face"]
+unique_name_in_owner = true
+position = Vector2(-50, -39)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fill/Face/Eyes"]
+position = Vector2(50, 27)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_gklfk")
+region_enabled = true
+region_rect = Rect2(2.08165e-12, 2.08165e-12, 96, 28)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fill/Face/Eyes"]
+libraries = {
+"": SubResource("AnimationLibrary_g8rlm")
+}
+
+[node name="RoundScoreMouth" type="Sprite2D" parent="Fill/Face"]
+unique_name_in_owner = true
+position = Vector2(0, 4)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("5_206e6")
+
+[node name="Crown" parent="Fill/Face" instance=ExtResource("6_bf1up")]
+unique_name_in_owner = true
+visible = false
+
+[node name="SpawnSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_qt5qv")
+volume_db = -5.0

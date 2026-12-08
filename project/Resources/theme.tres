@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://biu3731q0uuvo"]
+
+[ext_resource type="FontFile" uid="uid://x2gip7rha1re" path="res://Resources/Fonts/CherryBombOne-Regular.ttf" id="1_mhki7"]
+
+[resource]
+default_font = ExtResource("1_mhki7")
+MarginContainer/constants/margin_bottom = 0
+MarginContainer/constants/margin_left = 2
+MarginContainer/constants/margin_right = 2
+MarginContainer/constants/margin_top = 2

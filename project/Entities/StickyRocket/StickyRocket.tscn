@@ -1,0 +1,318 @@
+[gd_scene load_steps=39 format=3 uid="uid://carogipqargtw"]
+
+[ext_resource type="Script" path="res://Entities/StickyRocket/StickyRocket.gd" id="1_8u43u"]
+[ext_resource type="Texture2D" uid="uid://ldnbiscx0v0y" path="res://Effects/Particles/Sprites/CircleParticle.png" id="2_prjsl"]
+[ext_resource type="Script" path="res://Utilities/OPNodes/OPGPUParticles2D.gd" id="3_kofm4"]
+[ext_resource type="Script" path="res://Effects/ImpactSquash/ImpactSquash.gd" id="3_rybo4"]
+[ext_resource type="Texture2D" uid="uid://cotq5l20wcg2l" path="res://Entities/StickyRocket/Sprites/Sticky Rocket Bottom Behind v2@2x.png" id="4_bamtd"]
+[ext_resource type="Shader" path="res://Effects/Lights/Shaders/ToonLight.gdshader" id="5_m3alj"]
+[ext_resource type="Texture2D" uid="uid://tdmxvclhm5nd" path="res://Entities/StickyRocket/Sprites/Sticky Rocket Bottom v2@2x.png" id="6_yn057"]
+[ext_resource type="Texture2D" uid="uid://2eqh1m753nwe" path="res://Entities/StickyRocket/Sprites/Sticky Rocket Shape Normal.png" id="7_2rll7"]
+[ext_resource type="Texture2D" uid="uid://bapgb2s07i4bn" path="res://Entities/StickyRocket/Sprites/Sticky Rocket Fake Top@2x.png" id="7_avt3s"]
+[ext_resource type="Shader" path="res://Effects/Backgrounds/Blobs/Blurrer.gdshader" id="7_cyvu8"]
+[ext_resource type="Shader" path="res://Entities/StickyRocket/OutlineBlobber.gdshader" id="8_fpxwq"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoints.gd" id="9_hrcde"]
+[ext_resource type="AudioStream" uid="uid://d34sel2y4r0v" path="res://Entities/StickyRocket/Sounds/metal_clink.mp3" id="9_pbf11"]
+[ext_resource type="AudioStream" uid="uid://htaac22vq1vs" path="res://Entities/StickyRocket/Sounds/rocket_thruster.wav" id="10_1ymc4"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/GrabPoint.gd" id="11_jihd8"]
+[ext_resource type="AudioStream" uid="uid://gtkdp86snf8l" path="res://Entities/StickyRocket/Sounds/sticky_3_with_boop.wav" id="12_86ib2"]
+[ext_resource type="Script" path="res://Utilities/GrabPoints/AttachPoint.gd" id="12_cnj6a"]
+[ext_resource type="AudioStream" uid="uid://p5gmdyqg5lt" path="res://Sound/sfx/tnt.ogg" id="12_v3vbm"]
+[ext_resource type="Script" path="res://Gameplay/Damage/HealthComponent.gd" id="16_1a5u5"]
+[ext_resource type="Script" path="res://Effects/ParticleOccluder/ParticleOccluder.gd" id="18_s08qp"]
+
+[sub_resource type="Gradient" id="Gradient_0sofv"]
+offsets = PackedFloat32Array(0, 0.354115, 0.683292, 0.825436)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0.380392, 1, 1, 0.333333, 0.168627, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8q4rc"]
+gradient = SubResource("Gradient_0sofv")
+
+[sub_resource type="Curve" id="Curve_awa21"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.322072, 1), 0.0, 0.0, 0, 0, Vector2(0.79955, 0.745455), 0.0, 0.0, 0, 0, Vector2(1, 0.345455), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ld85k"]
+curve = SubResource("Curve_awa21")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qy218"]
+particle_flag_disable_z = true
+direction = Vector3(2.08165e-12, 100, 2.08165e-12)
+spread = 25.83
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(2.08165e-12, -10, 2.08165e-12)
+scale_min = 0.1
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_ld85k")
+color_ramp = SubResource("GradientTexture1D_8q4rc")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7e1tm"]
+polygon = PackedVector2Array(-20.9643, -12.0623, -14.9168, -28.0444, 1.11874, -39.9969, 16.0712, -23.9524, 21.0296, -9.93762, 15.9791, 7.04747, 20.2802, 26.1251, 23.8752, 42.0711, 8.89012, 37.0266, -7.10981, 36.9791, -27.1246, 41.9197, -17.0148, 4.94951)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jwwl"]
+shader = ExtResource("5_m3alj")
+shader_parameter/lightIntensity = 1.643
+shader_parameter/lightOpacity = 0.305
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jr1vv"]
+diffuse_texture = ExtResource("6_yn057")
+normal_texture = ExtResource("7_2rll7")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a587m"]
+radius = 32.0
+height = 108.011
+
+[sub_resource type="Curve" id="Curve_o8ciq"]
+_data = [Vector2(0, 0.078626), 0.0, 0.0, 0, 0, Vector2(0.236173, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8sdq6"]
+curve = SubResource("Curve_o8ciq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h8vl0"]
+particle_flag_disable_z = true
+gravity = Vector3(2.08165e-12, 150, 2.08165e-12)
+scale_min = 0.3
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_8sdq6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vop0r"]
+shader = ExtResource("7_cyvu8")
+shader_parameter/blurSize = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ku0g4"]
+shader = ExtResource("8_fpxwq")
+shader_parameter/blob_color = Color(0.4, 0.611765, 0.686275, 1)
+shader_parameter/blob_outline_color = Color(0.101961, 0.152941, 0.172549, 1)
+shader_parameter/border_width = 0.217
+shader_parameter/opacity = 0.95
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yhp17"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xcwas"]
+radius = 14.9999
+height = 53.9998
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ajawk"]
+streams_count = 1
+stream_0/stream = ExtResource("12_86ib2")
+stream_0/weight = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kusyv"]
+size = Vector2(63.8097, 64.1897)
+
+[node name="StickyRocket" type="RigidBody2D" node_paths=PackedStringArray("grab_points", "health_component")]
+collision_layer = 11
+mass = 10.0
+max_contacts_reported = 2
+contact_monitor = true
+script = ExtResource("1_8u43u")
+slingshottable = false
+action_throwable = true
+grab_points = NodePath("GrabPoints")
+health_component = NodePath("HealthComponent")
+metadata/unflippable = true
+
+[node name="BackThrusterParticles" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-1, 37)
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_qy218")
+texture = ExtResource("2_prjsl")
+lifetime = 0.4
+randomness = 1.0
+fixed_fps = 60
+draw_order = 0
+script = ExtResource("3_kofm4")
+
+[node name="ParticleOccluder" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_7e1tm")
+script = ExtResource("18_s08qp")
+
+[node name="ImpactSquash" type="Node2D" parent="." node_paths=PackedStringArray("parent_body")]
+script = ExtResource("3_rybo4")
+parent_body = NodePath("..")
+
+[node name="BackPlate" type="Sprite2D" parent="ImpactSquash"]
+position = Vector2(0.00296856, -0.999996)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("4_bamtd")
+
+[node name="Rocket" type="Sprite2D" parent="ImpactSquash"]
+clip_children = 2
+light_mask = 6
+z_index = 1
+material = SubResource("ShaderMaterial_3jwwl")
+position = Vector2(-1.0564, 18.9969)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CanvasTexture_jr1vv")
+
+[node name="SpriteMaskOverlay" type="ColorRect" parent="ImpactSquash/Rocket"]
+visible = false
+offset_left = -59.8572
+offset_top = -48.1779
+offset_right = 60.1428
+offset_bottom = 71.8222
+color = Color(1, 1, 1, 0)
+
+[node name="FakeTop" type="Sprite2D" parent="ImpactSquash"]
+visible = false
+position = Vector2(-1.93765, -21.0058)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("7_avt3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-0.00296855, 0.999995)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_a587m")
+
+[node name="GrabPoints" type="Node2D" parent="."]
+script = ExtResource("9_hrcde")
+auto_attach = false
+change_mass_on_steady = false
+
+[node name="BottomGrabpoint" type="Marker2D" parent="GrabPoints"]
+position = Vector2(-0.0771825, 25.9999)
+script = ExtResource("11_jihd8")
+
+[node name="GrabPoint" type="Marker2D" parent="GrabPoints"]
+script = ExtResource("11_jihd8")
+steady = true
+
+[node name="AttachPoint" type="Marker2D" parent="GrabPoints"]
+position = Vector2(0, 22)
+script = ExtResource("12_cnj6a")
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(49.733, -13.3261)
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(256, 256)
+
+[node name="Blackground" type="ColorRect" parent="SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StickyBlobParticleContainer" type="Node2D" parent="SubViewport"]
+unique_name_in_owner = true
+position = Vector2(127.12, 176.293)
+rotation = -0.00296856
+metadata/_edit_group_ = true
+
+[node name="StickyBlobParticles" type="GPUParticles2D" parent="SubViewport/StickyBlobParticleContainer"]
+position = Vector2(2.08165e-12, -30)
+rotation = 0.00296856
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_h8vl0")
+texture = ExtResource("2_prjsl")
+lifetime = 0.15
+preprocess = 0.25
+speed_scale = 0.05
+fixed_fps = 60
+local_coords = true
+draw_order = 0
+
+[node name="StickyBlobParticles2" type="GPUParticles2D" parent="SubViewport/StickyBlobParticleContainer"]
+position = Vector2(-7, -14)
+rotation = 0.00296856
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_h8vl0")
+texture = ExtResource("2_prjsl")
+lifetime = 0.15
+preprocess = 0.25
+speed_scale = 0.05
+fixed_fps = 60
+local_coords = true
+draw_order = 0
+
+[node name="StickyBlobParticles3" type="GPUParticles2D" parent="SubViewport/StickyBlobParticleContainer"]
+position = Vector2(7, -14)
+rotation = 0.00296856
+amount = 10
+process_material = SubResource("ParticleProcessMaterial_h8vl0")
+texture = ExtResource("2_prjsl")
+lifetime = 0.15
+preprocess = 0.25
+speed_scale = 0.05
+fixed_fps = 60
+local_coords = true
+draw_order = 0
+
+[node name="Blurrer" type="ColorRect" parent="SubViewport"]
+material = SubResource("ShaderMaterial_vop0r")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Marker2D" type="Marker2D" parent="SubViewport"]
+position = Vector2(51.1074, -12.7666)
+rotation = -0.00296856
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ku0g4")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.489
+offset_top = -172.382
+offset_right = 127.511
+offset_bottom = 83.6179
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(115.047, 178.756)
+texture = SubResource("ViewportTexture_yhp17")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_pbf11")
+bus = &"SFX"
+
+[node name="StickyArea" type="Area2D" parent="."]
+collision_mask = 801
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StickyArea"]
+position = Vector2(0.0474969, -15.9999)
+shape = SubResource("CapsuleShape2D_xcwas")
+
+[node name="ThrustAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_1ymc4")
+volume_db = -15.0
+bus = &"SFX"
+
+[node name="StickyAudio" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_ajawk")
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="FuseTickSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_v3vbm")
+bus = &"SFX"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+z_index = 4096
+position = Vector2(-0.00296855, 0.999995)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_a587m")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+z_index = 4096
+position = Vector2(-0.0653082, 21.9999)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_kusyv")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("16_1a5u5")
+max_health = 10.0

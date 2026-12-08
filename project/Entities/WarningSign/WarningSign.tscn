@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://nhydal8j10bi"]
+
+[ext_resource type="Script" path="res://Entities/WarningSign/WarningSign.gd" id="1_5dcjq"]
+[ext_resource type="Texture2D" uid="uid://ds8hoe400k0h4" path="res://Entities/WarningSign/Sprites/WarningSign.png" id="1_ytjev"]
+
+[node name="WarningSign" type="Node2D"]
+script = ExtResource("1_5dcjq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ytjev")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3 uid="uid://sct15mbmxpoj"]
+
+[ext_resource type="Script" path="res://UI/ItemActionPrompt/CharacterActionPrompt.gd" id="1_2f5yr"]
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="2_c35uq"]
+[ext_resource type="PackedScene" uid="uid://ccxdtkg4nh8v5" path="res://UI/ControlPrompt/ControlPrompt.tscn" id="3_372s1"]
+
+[node name="CharacterActionPrompt" type="Node2D"]
+script = ExtResource("1_2f5yr")
+
+[node name="Container" type="CanvasGroup" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.5
+offset_top = -35.0
+offset_right = 304.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = -10
+
+[node name="Label" type="Label" parent="Container/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_c35uq")
+theme_override_font_sizes/font_size = 60
+text = "Shoot / Hold to charge"
+
+[node name="ControlPrompt" parent="Container/HBoxContainer" instance=ExtResource("3_372s1")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "ACTION"
+
+[node name="DisappearTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 3.0
+one_shot = true

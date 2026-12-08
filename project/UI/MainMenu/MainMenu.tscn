@@ -1,0 +1,339 @@
+[gd_scene load_steps=26 format=3 uid="uid://d26jtm52pk446"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_ap1g5"]
+[ext_resource type="Script" path="res://UI/MainMenu/MainMenu.gd" id="2_in2a5"]
+[ext_resource type="PackedScene" uid="uid://cvlag3do26fri" path="res://UI/TiledFaceBackground.tscn" id="3_qs7b8"]
+[ext_resource type="PackedScene" uid="uid://dbax2o7vxe3ch" path="res://UI/HappyLink.tscn" id="5_0m2hj"]
+[ext_resource type="PackedScene" uid="uid://bbhi45e8ui5em" path="res://UI/SadLink.tscn" id="5_c76qg"]
+[ext_resource type="Texture2D" uid="uid://cyusxcf21ppfq" path="res://UI/ThanksForPlayingDemo/Sprites/discord-logo.webp" id="5_fwp2w"]
+[ext_resource type="Texture2D" uid="uid://cftrqas4caxit" path="res://UI/ThanksForPlayingDemo/Sprites/tiktok-logo.webp" id="6_j2pno"]
+[ext_resource type="Script" path="res://UI/LinkButtonWithSound.gd" id="7_a3npo"]
+[ext_resource type="AudioStream" uid="uid://brmiyioekbgcl" path="res://UI/Sounds/menu_select_sound.wav" id="9_c3rrq"]
+[ext_resource type="Texture2D" uid="uid://dyd5uunldpo5x" path="res://UI/ThanksForPlayingDemo/Sprites/background.webp" id="9_gd2t0"]
+[ext_resource type="Texture2D" uid="uid://bvkqkw13d3vdj" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-slingshot.webp" id="10_6cpn3"]
+[ext_resource type="AudioStream" uid="uid://cqpl4cegrxgul" path="res://UI/Sounds/menu_back.wav" id="10_tddk3"]
+[ext_resource type="Texture2D" uid="uid://dit3ga2tocn6u" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-group-left.webp" id="11_6hg0d"]
+[ext_resource type="Texture2D" uid="uid://rkdc308xurv0" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-jetpack.webp" id="12_1yhor"]
+[ext_resource type="Texture2D" uid="uid://c4smt3wvqsmeh" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-main.webp" id="13_uwl14"]
+[ext_resource type="Texture2D" uid="uid://uhfk4tjfdcvl" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-hammer.webp" id="14_8rgao"]
+[ext_resource type="Texture2D" uid="uid://cp3ciwfe7nf62" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-rocket.webp" id="15_l4q4m"]
+[ext_resource type="Texture2D" uid="uid://cywidmy5h6thm" path="res://UI/ThanksForPlayingDemo/Sprites/dudes-group-right.webp" id="16_7bkp4"]
+[ext_resource type="Texture2D" uid="uid://csuav33hbso1x" path="res://UI/ThanksForPlayingDemo/Sprites/logo.webp" id="17_q337b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5jl8f"]
+content_margin_left = 30.0
+content_margin_top = 5.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.839216, 0.831373, 0.760784, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="InputEventAction" id="InputEventAction_uoljf"]
+action = &"BACK"
+
+[sub_resource type="Shortcut" id="Shortcut_h7t0l"]
+events = [SubResource("InputEventAction_uoljf")]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fxge1"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_rwa58"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jtsjo"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_ap1g5")
+script = ExtResource("2_in2a5")
+
+[node name="Background" parent="." instance=ExtResource("3_qs7b8")]
+layout_mode = 1
+
+[node name="LandingScreen" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 200
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LandingScreen"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LandingScreen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainMenuContainer" type="MarginContainer" parent="LandingScreen/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuItemContainer" type="VBoxContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Play" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+disable_on_press = true
+
+[node name="OnlineLink" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Online"
+
+[node name="SettingsLink" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+
+[node name="Wishlist" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wishlist"
+
+[node name="Feedback" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Feedback"
+focus_sound = NodePath("../Wishlist/FocusSound")
+press_sound = NodePath("../Wishlist/PressSound")
+
+[node name="Credits" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="Exit" parent="LandingScreen/HBoxContainer/VBoxContainer/MainMenuContainer/MenuItemContainer" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+disable_on_press = true
+
+[node name="OnlineContainer" type="MarginContainer" parent="LandingScreen/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="OnlineMenuItems" type="VBoxContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="JoinGame" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems" instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+modulate = Color(0.815686, 0.807843, 0.733333, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+disabled = true
+text = "Join Game"
+
+[node name="PanelContainer" type="PanelContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5jl8f")
+
+[node name="Label" type="Label" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems/PanelContainer"]
+custom_minimum_size = Vector2(650, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 48
+text = "Public lobbies are not available 
+in the demo. Ask a friend to invite
+you to their private game, or join
+trough the Steam friends list."
+
+[node name="HostGame" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems" node_paths=PackedStringArray("focus_sound", "press_sound") instance=ExtResource("5_0m2hj")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Host game"
+focus_sound = NodePath("../JoinGame/FocusSound")
+press_sound = NodePath("../JoinGame/PressSound")
+disable_on_press = true
+
+[node name="OnlineBack" parent="LandingScreen/HBoxContainer/VBoxContainer/OnlineContainer/VBoxContainer/OnlineMenuItems" instance=ExtResource("5_c76qg")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+shortcut = SubResource("Shortcut_h7t0l")
+text = "Back"
+
+[node name="Social" type="HBoxContainer" parent="LandingScreen/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+alignment = 2
+
+[node name="DiscordButton" type="LinkButton" parent="LandingScreen/HBoxContainer/VBoxContainer/Social"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+focus_mode = 1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fxge1")
+button_group = SubResource("ButtonGroup_rwa58")
+script = ExtResource("7_a3npo")
+
+[node name="Discord-logo" type="Sprite2D" parent="LandingScreen/HBoxContainer/VBoxContainer/Social/DiscordButton"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_fwp2w")
+centered = false
+
+[node name="TikTok" type="CenterContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/Social/DiscordButton"]
+layout_mode = 0
+size_flags_horizontal = 3
+
+[node name="TikTokButton" type="LinkButton" parent="LandingScreen/HBoxContainer/VBoxContainer/Social"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(98, 0)
+layout_mode = 2
+focus_mode = 1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jtsjo")
+button_group = SubResource("ButtonGroup_rwa58")
+script = ExtResource("7_a3npo")
+
+[node name="Tiktok-logo" type="Sprite2D" parent="LandingScreen/HBoxContainer/VBoxContainer/Social/TikTokButton"]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_j2pno")
+centered = false
+
+[node name="TikTok" type="CenterContainer" parent="LandingScreen/HBoxContainer/VBoxContainer/Social/TikTokButton"]
+layout_mode = 0
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="Control" parent="LandingScreen/HBoxContainer"]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LandingScreen/HBoxContainer/CenterContainer"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -472.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VersionMarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -123.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Version" type="RichTextLabel" parent="VersionMarginContainer"]
+unique_name_in_owner = true
+z_index = 6
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 28
+theme_override_font_sizes/normal_font_size = 50
+text = "v. 0.0.0
+"
+fit_content = true
+text_direction = 2
+
+[node name="MenuFocusSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("9_c3rrq")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="MenuBackSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("10_tddk3")
+volume_db = 2.0
+bus = &"SFX"
+
+[node name="Images" type="Node" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(3225, 1059)
+texture = ExtResource("9_gd2t0")
+
+[node name="SlingshotDude" type="Sprite2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(2763, 811)
+texture = ExtResource("10_6cpn3")
+
+[node name="LeftDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(0, 201)
+
+[node name="Dudes-groupLeft" type="Sprite2D" parent="Images/LeftDudes"]
+position = Vector2(1872, 1916)
+texture = ExtResource("11_6hg0d")
+
+[node name="MainDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(140, 88)
+
+[node name="Dudes-jetpack" type="Sprite2D" parent="Images/MainDudes"]
+position = Vector2(2065, 1328)
+texture = ExtResource("12_1yhor")
+
+[node name="Dudes-main" type="Sprite2D" parent="Images/MainDudes"]
+position = Vector2(1905, 474)
+texture = ExtResource("13_uwl14")
+
+[node name="RightDudes" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+position = Vector2(0, 116)
+
+[node name="Dudes-hammer" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(2641, 1605)
+texture = ExtResource("14_8rgao")
+
+[node name="Dudes-rocket" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(3598, 1196)
+texture = ExtResource("15_l4q4m")
+
+[node name="Dudes-groupRight" type="Sprite2D" parent="Images/RightDudes"]
+position = Vector2(3088, 1797)
+texture = ExtResource("16_7bkp4")
+
+[node name="LogoContainer" type="Node2D" parent="Images"]
+unique_name_in_owner = true
+
+[node name="Logo" type="Sprite2D" parent="Images/LogoContainer"]
+unique_name_in_owner = true
+position = Vector2(3238, 409)
+texture = ExtResource("17_q337b")

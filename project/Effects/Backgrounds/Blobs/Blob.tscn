@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://4p1g8w7a8y4m"]
+
+[ext_resource type="Script" path="res://Effects/Backgrounds/Blobs/Blob.gd" id="2_57r0x"]
+
+[sub_resource type="Gradient" id="Gradient_yshof"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.677215)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8e3cq"]
+gradient = SubResource("Gradient_yshof")
+width = 200
+height = 200
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Blob" type="Sprite2D"]
+texture = SubResource("GradientTexture2D_8e3cq")
+script = ExtResource("2_57r0x")

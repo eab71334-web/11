@@ -1,0 +1,425 @@
+[gd_scene load_steps=5 format=3 uid="uid://xy38ji7a1a4g"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_m7a5h"]
+[ext_resource type="PackedScene" uid="uid://ccxdtkg4nh8v5" path="res://UI/ControlPrompt/ControlPrompt.tscn" id="2_naxon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bo7l"]
+content_margin_left = 30.0
+content_margin_top = 5.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0.980392, 0.52549, 0.435294, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.152941, 0.0392157, 0.0156863, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7v00"]
+bg_color = Color(0.14902, 0.0980392, 0.00784314, 0.0509804)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+expand_margin_left = 50.0
+
+[node name="ControlsPanel" type="VBoxContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1204.0
+offset_top = -414.0
+offset_right = 1204.0
+offset_bottom = 414.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_m7a5h")
+theme_override_constants/separation = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"HeaderMedium"
+text = "Action"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Controller"
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4bo7l")
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Strongly Recommended!"
+
+[node name="Label4" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"HeaderMedium"
+text = "Keyboard & Mouse"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Move Hands"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer2/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "LH_MOVE"
+
+[node name="Slash" type="Label" parent="PanelContainer2/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer2/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "RH_MOVE"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer2/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "LH_MOVE"
+input_type = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer5"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer5/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Left Hand Grab"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer5/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer5/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "LH_GRAB"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer5/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer5/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "LH_GRAB"
+input_type = 1
+
+[node name="Slash" type="Label" parent="PanelContainer5/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer5/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "LH_GRAB"
+input_type = 1
+input_index = 1
+
+[node name="PanelContainer7" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer7"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer7/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Right Hand Grab"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer7/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer7/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "RH_GRAB"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer7/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer7/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "RH_GRAB"
+input_type = 1
+
+[node name="Slash" type="Label" parent="PanelContainer7/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer7/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "RH_GRAB"
+input_type = 1
+input_index = 1
+
+[node name="PanelContainer6" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer6"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer6/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Jump
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer6/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer6/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+
+[node name="Slash" type="Label" parent="PanelContainer6/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer6/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+input_index = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer6/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer6/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+input_type = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer3"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer3/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Punch
+Throw
+Use Item"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer3/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer3/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+
+[node name="Slash" type="Label" parent="PanelContainer3/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer3/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_index = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer3/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="ControlPrompt" parent="PanelContainer3/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_type = 1
+
+[node name="Slash" type="Label" parent="PanelContainer3/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer3/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_type = 1
+input_index = 1
+
+[node name="PanelContainer8" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer8"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer8/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Charge Punch 
+Charge Throw
+Slingshot"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer8/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer8/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Hold"
+
+[node name="ControlPrompt" parent="PanelContainer8/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+
+[node name="Slash" type="Label" parent="PanelContainer8/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer8/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_index = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer8/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer8/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Hold"
+
+[node name="ControlPrompt" parent="PanelContainer8/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_type = 1
+
+[node name="Slash" type="Label" parent="PanelContainer8/HBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "/"
+
+[node name="ControlPrompt2" parent="PanelContainer8/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "ACTION"
+input_type = 1
+input_index = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n7v00")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer4"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="PanelContainer4/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Open Menu"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer4/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer4/HBoxContainer/HBoxContainer" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "MENU"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer4/HBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ControlPrompt" parent="PanelContainer4/HBoxContainer/HBoxContainer2" instance=ExtResource("2_naxon")]
+layout_mode = 2
+action = "MENU"
+input_type = 1

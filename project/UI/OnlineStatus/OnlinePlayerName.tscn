@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjj6dqalhkhaj"]
+
+[ext_resource type="Theme" uid="uid://4gibk2gd5hwj" path="res://Resources/main_ui.tres" id="1_tlepu"]
+[ext_resource type="Script" path="res://UI/OnlineStatus/OnlinePlayerName.gd" id="2_u1xd8"]
+
+[node name="OnlinePlayerName" type="HBoxContainer"]
+theme = ExtResource("1_tlepu")
+theme_override_constants/separation = 20
+script = ExtResource("2_u1xd8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="ImageContainer" type="Control" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/ImageContainer"]
+unique_name_in_owner = true
+centered = false
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "player_name"
