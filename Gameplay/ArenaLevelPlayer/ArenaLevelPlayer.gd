@@ -12,6 +12,7 @@ var songs: Array[SongResource] = [
 var RoundEndScreenScene = preload("res://UI/RoundEndScreen/RoundEndScreen.tscn")
 var LevelTransitionScene = preload("res://UI/LevelTransition/LevelTransition.tscn")
 var DemoEndScreen = load("res://UI/ThanksForPlayingDemo/ThanksForPlayingDemo.tscn")
+var TouchControlsScript = preload("res://UI/TouchControls/TouchControls.gd")
 
 var CrownScene = preload("res://Entities/Hats/Crown/Crown.tscn")
 
@@ -46,6 +47,10 @@ func _ready():
 	RPC.register_method(self, "mark_ready_for_next_round", RPC.RELIABLE, RPC.ANY_PEER)
 
 	MusicManager.play_songs(songs, {prevent_cross_playlist_repeats = true})
+
+	# تفعيل التحكم اللمسي على الجوال تلقائياً
+	if OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios"):
+		_setup_touch_controls()
 
 	shuffle_levels()
 	ArenaContext.match_data.reset_scores()
@@ -333,6 +338,16 @@ func seeded_shuffle(array: Array, rng: RandomNumberGenerator):
 			array[rand_idx] = array[i]
 			array[i] = temp
 	return array
+
+
+func _setup_touch_controls():
+	# اللاعب الأول فقط يستخدم اللمس
+	var pinput: PlayerInput = InputManager.get_player_input(0)
+	pinput.set_input_type(InputManager.InputType.TOUCH)
+
+	var touch_layer = TouchControlsScript.new()
+	add_child(touch_layer)
+	touch_layer.bind_player_input(pinput)
 
 
 func add_debug_players():

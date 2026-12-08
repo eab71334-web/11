@@ -9,6 +9,7 @@ var focus_only := false
 enum InputType {
 	CONTROLLER,
 	KEYBOARD_MOUSE,
+	TOUCH,
 }
 
 enum InputMode {

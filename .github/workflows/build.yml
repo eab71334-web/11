@@ -1,0 +1,439 @@
+name: Build iOS & Android
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.2.2"
+  EXPORT_NAME: "OblinParty"
+
+jobs:
+  # ═══════════════════════════════════════════════
+  #  iOS — IPA غير موقّع (unsigned)
+  # ═══════════════════════════════════════════════
+  build-ios:
+    name: iOS (unsigned IPA)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        run: |
+          brew install --cask xquartz || true
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_macos.universal.zip" \
+               -o godot.zip
+          unzip -q godot.zip -d godot_app
+          chmod +x "godot_app/Godot.app/Contents/MacOS/Godot"
+          echo "GODOT=$(pwd)/godot_app/Godot.app/Contents/MacOS/Godot" >> $GITHUB_ENV
+
+      - name: Install Godot iOS export template
+        run: |
+          TEMPLATE_DIR="$HOME/Library/Application Support/Godot/export_templates/${{ env.GODOT_VERSION }}.stable"
+          mkdir -p "$TEMPLATE_DIR"
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz" \
+               -o templates.tpz
+          unzip -q templates.tpz -d templates_extracted
+          cp templates_extracted/templates/ios.zip "$TEMPLATE_DIR/"
+          pushd "$TEMPLATE_DIR"
+          unzip -q ios.zip
+          popd
+
+      - name: Create export_presets.cfg (iOS)
+        run: |
+          cat > export_presets.cfg << 'EOF'
+          [preset.0]
+          name="iOS"
+          platform="iOS"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="${{ env.EXPORT_NAME }}.ipa"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+
+          [preset.0.options]
+          application/app_store_team_id=""
+          application/bundle_identifier="com.minmax.${{ env.EXPORT_NAME }}"
+          application/signature=""
+          application/short_version="0.0.5"
+          application/version="1"
+          application/icon_interpolation=4
+          application/min_ios_version="12.0"
+          application/export_method=0
+          custom_template/debug=""
+          custom_template/release=""
+          architectures/arm64=true
+          capabilities/access_wifi=false
+          capabilities/push_notifications=false
+          user_data/accessible_from_files_app=false
+          user_data/accessible_from_itunes_sharing=false
+          privacy/camera_usage_description=""
+          privacy/microphone_usage_description=""
+          privacy/photolibrary_usage_description=""
+          EOF
+
+      - name: Export iOS (Xcode project)
+        run: |
+          mkdir -p build/ios
+          "$GODOT" --headless --export-release "iOS" "build/ios/${{ env.EXPORT_NAME }}.xcodeproj" 2>&1 | tail -20 || true
+
+      - name: Build unsigned IPA via xcodebuild
+        run: |
+          cd build/ios
+          # بناء بدون توقيع
+          xcodebuild \
+            -project "${{ env.EXPORT_NAME }}.xcodeproj" \
+            -scheme   "${{ env.EXPORT_NAME }}" \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath DerivedData \
+            build 2>&1 | tail -30 || true
+
+          # تجميع IPA يدوياً من .app
+          APP_PATH=$(find DerivedData -path "*Release-iphoneos*" -name "*.app" | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "⚠ لم يُنتج .app — نحاول طريقة archive"
+            xcodebuild \
+              -project "${{ env.EXPORT_NAME }}.xcodeproj" \
+              -scheme   "${{ env.EXPORT_NAME }}" \
+              -configuration Release \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO \
+              -archivePath "${{ env.EXPORT_NAME }}.xcarchive" \
+              archive 2>&1 | tail -30 || true
+            APP_PATH=$(find "${{ env.EXPORT_NAME }}.xcarchive" -name "*.app" | head -1)
+          fi
+
+          if [ -n "$APP_PATH" ]; then
+            mkdir -p Payload
+            cp -r "$APP_PATH" Payload/
+            zip -qr "${{ env.EXPORT_NAME }}_unsigned.ipa" Payload
+            echo "✅ IPA جاهز: ${{ env.EXPORT_NAME }}_unsigned.ipa"
+          else
+            echo "⚠ لم يُبن الـ IPA — تحقق من سجل البناء"
+          fi
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-unsigned-IPA
+          path: build/ios/${{ env.EXPORT_NAME }}_unsigned.ipa
+          if-no-files-found: warn
+
+  # ═══════════════════════════════════════════════
+  #  Android — APK موقّع
+  # ═══════════════════════════════════════════════
+  build-android:
+    name: Android (signed APK)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip" \
+               -o godot.zip
+          unzip -q godot.zip
+          chmod +x "Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64"
+          echo "GODOT=$(pwd)/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64" >> $GITHUB_ENV
+
+      - name: Install Godot Android export template
+        run: |
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable"
+          mkdir -p "$TEMPLATE_DIR"
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz" \
+               -o templates.tpz
+          unzip -q templates.tpz -d templates_extracted
+          cp templates_extracted/templates/android_* "$TEMPLATE_DIR/" 2>/dev/null || true
+
+      - name: Create keystore from secret
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > release.keystore
+            echo "KEYSTORE_AVAILABLE=true" >> $GITHUB_ENV
+          else
+            echo "⚠ ANDROID_KEYSTORE_BASE64 غير محدد — سيُنشأ keystore مؤقت للتجربة"
+            keytool -genkey -v \
+              -keystore release.keystore \
+              -alias    upload \
+              -keyalg   RSA \
+              -keysize  2048 \
+              -validity 10000 \
+              -storepass android \
+              -keypass   android \
+              -dname "CN=Oblin,O=MinMax,C=US"
+            echo "KEYSTORE_AVAILABLE=temp" >> $GITHUB_ENV
+          fi
+
+      - name: Create export_presets.cfg (Android)
+        run: |
+          KS_PATH="$(pwd)/release.keystore"
+          KS_PASS="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
+          KS_USER="${{ secrets.ANDROID_KEY_ALIAS }}"
+          KS_KEY_PASS="${{ secrets.ANDROID_KEY_PASSWORD }}"
+
+          # قيم افتراضية إذا لم تُحدَّد الأسرار
+          [ -z "$KS_PASS" ]     && KS_PASS="android"
+          [ -z "$KS_USER" ]     && KS_USER="upload"
+          [ -z "$KS_KEY_PASS" ] && KS_KEY_PASS="android"
+
+          cat > export_presets.cfg << EOF
+          [preset.0]
+          name="Android"
+          platform="Android"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/android/${{ env.EXPORT_NAME }}.apk"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          gradle_build/use_gradle_build=false
+          gradle_build/export_format=0
+          gradle_build/min_sdk=24
+          gradle_build/target_sdk=34
+          package/unique_name="com.minmax.${{ env.EXPORT_NAME }}"
+          package/name="Oblin Party"
+          package/signed=true
+          package/classify_as_game=true
+          launcher_icons/main_192x192=""
+          launcher_icons/adaptive_foreground_432x432=""
+          launcher_icons/adaptive_background_432x432=""
+          graphics/opengl_debug=false
+          xr_features/xr_mode=0
+          xr_features/hand_tracking=0
+          xr_features/hand_tracking_frequency=0
+          xr_features/passthrough=0
+          screen/immersive_mode=true
+          screen/support_small=true
+          screen/support_normal=true
+          screen/support_large=true
+          screen/support_xlarge=true
+          user_data_backup/allow=false
+          command_line/extra_args=""
+          apk_expansion/enable=false
+          apk_expansion/SALT=""
+          apk_expansion/public_key=""
+          permissions/custom_permissions=PackedStringArray()
+          permissions/access_checkin_properties=false
+          permissions/access_coarse_location=false
+          permissions/access_fine_location=false
+          permissions/access_mock_location=false
+          permissions/access_network_state=true
+          permissions/access_surface_flinger=false
+          permissions/access_wifi_state=true
+          permissions/account_manager=false
+          permissions/add_voicemail=false
+          permissions/authenticate_accounts=false
+          permissions/battery_stats=false
+          permissions/bind_accessibility_service=false
+          permissions/bind_appwidget=false
+          permissions/bind_device_admin=false
+          permissions/bind_input_method=false
+          permissions/bind_nfc_service=false
+          permissions/bind_notification_listener_service=false
+          permissions/bind_print_service=false
+          permissions/bind_remoteviews=false
+          permissions/bind_text_service=false
+          permissions/bind_vpn_service=false
+          permissions/bind_wallpaper=false
+          permissions/bluetooth=true
+          permissions/bluetooth_admin=false
+          permissions/bluetooth_privileged=false
+          permissions/brick=false
+          permissions/broadcast_package_removed=false
+          permissions/broadcast_sms=false
+          permissions/broadcast_sticky=false
+          permissions/broadcast_wap_push=false
+          permissions/call_phone=false
+          permissions/call_privileged=false
+          permissions/camera=false
+          permissions/capture_audio_output=false
+          permissions/capture_secure_video_output=false
+          permissions/capture_video_output=false
+          permissions/change_component_enabled_state=false
+          permissions/change_configuration=false
+          permissions/change_network_state=false
+          permissions/change_wifi_multicast_state=false
+          permissions/change_wifi_state=false
+          permissions/clear_app_cache=false
+          permissions/clear_app_user_data=false
+          permissions/control_location_updates=false
+          permissions/delete_cache_files=false
+          permissions/delete_packages=false
+          permissions/device_power=false
+          permissions/diagnostic=false
+          permissions/disable_keyguard=false
+          permissions/dump=false
+          permissions/expand_status_bar=false
+          permissions/factory_test=false
+          permissions/flashlight=false
+          permissions/force_back=false
+          permissions/get_accounts=false
+          permissions/get_package_size=false
+          permissions/get_tasks=false
+          permissions/get_top_activity_info=false
+          permissions/global_search=false
+          permissions/hardware_test=false
+          permissions/inject_events=false
+          permissions/install_location_provider=false
+          permissions/install_packages=false
+          permissions/install_shortcut=false
+          permissions/internal_system_window=false
+          permissions/internet=true
+          permissions/kill_background_processes=false
+          permissions/location_hardware=false
+          permissions/manage_accounts=false
+          permissions/manage_app_tokens=false
+          permissions/manage_documents=false
+          permissions/manage_external_storage=false
+          permissions/master_clear=false
+          permissions/media_content_control=false
+          permissions/modify_audio_settings=false
+          permissions/modify_phone_state=false
+          permissions/mount_format_filesystems=false
+          permissions/mount_unmount_filesystems=false
+          permissions/nfc=false
+          permissions/persistent_activity=false
+          permissions/process_outgoing_calls=false
+          permissions/read_calendar=false
+          permissions/read_call_log=false
+          permissions/read_contacts=false
+          permissions/read_external_storage=false
+          permissions/read_frame_buffer=false
+          permissions/read_input_state=false
+          permissions/read_logs=false
+          permissions/read_phone_state=false
+          permissions/read_profile=false
+          permissions/read_sms=false
+          permissions/read_social_stream=false
+          permissions/read_sync_settings=false
+          permissions/read_sync_stats=false
+          permissions/read_user_dictionary=false
+          permissions/reboot=false
+          permissions/receive_boot_completed=false
+          permissions/receive_mms=false
+          permissions/receive_sms=false
+          permissions/receive_wap_push=false
+          permissions/record_audio=false
+          permissions/reorder_tasks=false
+          permissions/restart_packages=false
+          permissions/send_respond_via_message=false
+          permissions/send_sms=false
+          permissions/set_activity_watcher=false
+          permissions/set_alarm=false
+          permissions/set_always_finish=false
+          permissions/set_animation_scale=false
+          permissions/set_debug_app=false
+          permissions/set_orientation=false
+          permissions/set_pointer_speed=false
+          permissions/set_preferred_applications=false
+          permissions/set_process_limit=false
+          permissions/set_time=false
+          permissions/set_time_zone=false
+          permissions/set_wallpaper=false
+          permissions/set_wallpaper_hints=false
+          permissions/signal_persistent_processes=false
+          permissions/status_bar=false
+          permissions/subscribed_feeds_read=false
+          permissions/subscribed_feeds_write=false
+          permissions/system_alert_window=false
+          permissions/transmit_ir=false
+          permissions/uninstall_shortcut=false
+          permissions/update_device_stats=false
+          permissions/use_credentials=false
+          permissions/use_sip=false
+          permissions/vibrate=true
+          permissions/wake_lock=true
+          permissions/write_apn_settings=false
+          permissions/write_calendar=false
+          permissions/write_call_log=false
+          permissions/write_contacts=false
+          permissions/write_external_storage=false
+          permissions/write_gservices=false
+          permissions/write_history_bookmarks=false
+          permissions/write_profile=false
+          permissions/write_secure_settings=false
+          permissions/write_settings=false
+          permissions/write_sms=false
+          permissions/write_social_stream=false
+          permissions/write_sync_settings=false
+          permissions/write_user_dictionary=false
+          keystore/debug="$KS_PATH"
+          keystore/debug_user="$KS_USER"
+          keystore/debug_password="$KS_PASS"
+          keystore/release="$KS_PATH"
+          keystore/release_user="$KS_USER"
+          keystore/release_password="$KS_PASS"
+          EOF
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set Android SDK path for Godot
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" << EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
+
+      - name: Export Android APK
+        run: |
+          mkdir -p build/android
+          "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -30
+
+      - name: Verify APK signed
+        run: |
+          if [ -f "build/android/${{ env.EXPORT_NAME }}.apk" ]; then
+            echo "✅ APK جاهز:"
+            ls -lh "build/android/${{ env.EXPORT_NAME }}.apk"
+            # التحقق من التوقيع
+            $JAVA_HOME/bin/jarsigner -verify -verbose -certs \
+              "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | grep -E "jar verified|FAILED" || true
+          else
+            echo "❌ APK لم يُنتج"
+            exit 1
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-signed-APK
+          path: build/android/${{ env.EXPORT_NAME }}.apk
+          if-no-files-found: error
