@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  GODOT_VERSION: "4.2.2"
+  GODOT_VERSION: "4.4.1"
 
 jobs:
   ui-test:
