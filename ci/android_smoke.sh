@@ -22,6 +22,21 @@ for APK in apk/*.apk; do
     adb exec-out screencap -p > "out/${NAME}_${T}s.png" || true
   done
 
+  # press "Offline" on the main menu (like the user did) and see whether the app survives the scene change
+  DIM="$(python3 -c "import struct,sys;d=open('out/${NAME}_70s.png','rb').read(24);print(*struct.unpack('>II',d[16:24]))" 2>/dev/null)"
+  W="${DIM% *}"; H="${DIM#* }"
+  if [ -n "$W" ] && [ -n "$H" ]; then
+    TX=$(( W * 11 / 100 )); TY=$(( H * 34 / 100 ))
+    echo "$NAME tapping Offline at ${TX},${TY} (screen ${W}x${H})" | tee -a out/status.txt
+    adb shell input tap "$TX" "$TY"
+    for T in 3 10 25; do
+      sleep $T
+      PID="$(adb shell pidof "$PKG" | tr -d '\r')"
+      echo "$NAME after-tap +${T}s pid=[${PID}]" | tee -a out/status.txt
+      adb exec-out screencap -p > "out/${NAME}_tap_${T}s.png" || true
+    done
+  fi
+
   adb logcat -d > "out/${NAME}_logcat_full.txt"
   adb logcat -b crash -d > "out/${NAME}_crash.txt"
   grep -iE "godot|AndroidRuntime|FATAL|signal [0-9]|backtrace|tombstone|lowmemory|lmkd|Out of memory|SCRIPT ERROR|ERROR:|am_crash|am_proc_died|am_kill|$PKG" \
