@@ -185,7 +185,7 @@ func _run() -> void:
 
 		# 7. Jump button
 		var start_pos := Vector2.ZERO
-		if characters.size() > 0:
+		if characters.size() > 0 and is_instance_valid(characters[0]):
 			start_pos = characters[0].body.global_position
 		var jump_pos := tc.btn_jump.get_global_rect().get_center()
 		touch(jump_pos, true, 1)
@@ -205,10 +205,14 @@ func _run() -> void:
 		touch(c + Vector2(70, 0), false, 2)
 
 		var end_pos := start_pos
-		if characters.size() > 0:
+		var still_alive := characters.size() > 0 and is_instance_valid(characters[0])
+		if still_alive:
 			end_pos = characters[0].body.global_position
 		log_line("character moved from %s to %s" % [start_pos, end_pos])
-		check("character reacts to touch (moved)", start_pos.distance_to(end_pos) > 3.0)
+		if still_alive:
+			check("character reacts to touch (moved)", start_pos.distance_to(end_pos) > 3.0)
+		else:
+			log_line("round already ended (solo), skipping move check")
 
 	# 9. Visible menu button (no Esc key on a phone)
 	if touch_layers.size() > 0:
