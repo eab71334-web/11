@@ -7,7 +7,8 @@ const DEMO_APP_ID = 2982280
 func _ready():
 	# OnlineLocalSandbox sets up the GodotProvider, so we don't want to set up the Steamworks provider here.
 	# This is a bit of a hack, but it works for now.
-	if get_tree().current_scene.name != "OnlineLocalSandbox":
+	var scene := get_tree().current_scene
+	if scene == null or scene.name != &"OnlineLocalSandbox":
 		RPC.initialize_provider(RPC.STEAMWORKS_RPC)
 
 	initialize()
