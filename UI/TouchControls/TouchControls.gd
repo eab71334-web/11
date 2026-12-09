@@ -7,7 +7,7 @@ class_name TouchControls
 
 # ثوابت الحجم والموضع
 const JOYSTICK_RADIUS   := 260.0
-const BUTTON_SIZE       := 230.0
+const BUTTON_SIZE       := 260.0
 const JOYSTICK_DEAD     := 0.15
 
 # مراجع العقد (تُنشأ في الكود)
@@ -61,7 +61,6 @@ func _build_ui():
 	var vs := get_viewport().get_visible_rect().size
 	var edge := 110.0
 	var stick_y := vs.y - JOYSTICK_RADIUS - 190.0
-	var btn_x := edge + JOYSTICK_RADIUS * 2.0 + 70.0 + BUTTON_SIZE / 2.0
 
 	# ---- جويستيك يسار (اليد اليسرى) وجويستيك يمين (اليد اليمنى) ----
 	left_joystick_base = _make_joystick_base(Vector2(edge + JOYSTICK_RADIUS, stick_y))
@@ -69,14 +68,18 @@ func _build_ui():
 	right_joystick_base = _make_joystick_base(Vector2(vs.x - edge - JOYSTICK_RADIUS, stick_y))
 	right_joystick_knob = _make_joystick_knob(right_joystick_base)
 
-	# ---- يسار: L فوق/بجانب الجويستيك، والقفز فوقه ----
+	# الأزرار فوق العصا مباشرة وخارج دائرتها بمسافة واضحة
 	var half := BUTTON_SIZE / 2.0
-	btn_lh_grab = _make_button("L", Color(1.0, 0.6, 0.2), Vector2(btn_x - half, stick_y + 50.0 - half))
-	btn_jump = _make_button("⬆", Color(0.3, 0.6, 1.0), Vector2(btn_x - half, stick_y - 210.0 - half))
-	# ---- يمين: R بجانب الجويستيك، والإجراء فوقه ----
-	var rbtn_x := vs.x - btn_x
-	btn_rh_grab = _make_button("R", Color(0.9, 0.3, 0.3), Vector2(rbtn_x - half, stick_y + 50.0 - half))
-	btn_action = _make_button("●", Color(0.4, 0.9, 0.4), Vector2(rbtn_x - half, stick_y - 210.0 - half))
+	var gap := 50.0
+	var stick_top := stick_y - JOYSTICK_RADIUS * 1.3
+	var grab_y := stick_top - gap - half
+	var top_y := grab_y - BUTTON_SIZE - gap
+	var lx := edge + JOYSTICK_RADIUS
+	var rx := vs.x - edge - JOYSTICK_RADIUS
+	btn_lh_grab = _make_button("L", Color(1.0, 0.6, 0.2), Vector2(lx - half, grab_y - half))
+	btn_jump = _make_button("⬆", Color(0.3, 0.6, 1.0), Vector2(lx - half, top_y - half))
+	btn_rh_grab = _make_button("R", Color(0.9, 0.3, 0.3), Vector2(rx - half, grab_y - half))
+	btn_action = _make_button("●", Color(0.4, 0.9, 0.4), Vector2(rx - half, top_y - half))
 
 	# ربط إشارات الأزرار
 	btn_jump.button_pressed_signal.connect(func(): jump_pressed.emit())
@@ -158,6 +161,13 @@ func _is_in_control(ctrl: Control, pos: Vector2) -> bool:
 
 func _handle_touch(event: InputEventScreenTouch):
 	if event.pressed:
+		# أزرار أولاً حتى لا تبتلعها دائرة العصا
+		btn_jump._check_touch(event)
+		btn_lh_grab._check_touch(event)
+		btn_rh_grab._check_touch(event)
+		btn_action._check_touch(event)
+		if btn_menu:
+			btn_menu._check_touch(event)
 		# جويستيك يسار
 		if left_touch_index == -1 and _is_in_control(left_joystick_base, event.position):
 			left_touch_index = event.index
@@ -172,13 +182,6 @@ func _handle_touch(event: InputEventScreenTouch):
 			var v := _update_joystick(right_joystick_base, right_joystick_knob, event.position)
 			rh_vector_changed.emit(v)
 			return
-		# أزرار
-		btn_jump._check_touch(event)
-		btn_lh_grab._check_touch(event)
-		btn_rh_grab._check_touch(event)
-		btn_action._check_touch(event)
-		if btn_menu:
-			btn_menu._check_touch(event)
 	else:
 		# رفع الإصبع
 		if event.index == left_touch_index:
