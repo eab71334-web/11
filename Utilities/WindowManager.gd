@@ -48,6 +48,13 @@ func _on_resize():
 
 
 func update_aspect_ratio_lock():
+	if OS.has_feature("mobile"):
+		# phones are wider than 16:9: fill the whole screen instead of black bars
+		var mobile_window = get_window()
+		if mobile_window.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
+			mobile_window.call_deferred("set_content_scale_aspect", Window.CONTENT_SCALE_ASPECT_EXPAND)
+		return
+
 	var aspect_ratio = get_aspect_ratio()
 	var supported_aspect_ratio = (
 		aspect_ratio >= SUPPORTED_ASPECT_RATIO_RANGE[0]
