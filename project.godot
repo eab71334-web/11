@@ -26,6 +26,7 @@ config/game_version="0.0.5"
 [autoload]
 
 IosParticleGuard="*res://Utilities/IosParticleGuard.gd"
+DirectNet="*res://Utilities/DirectNet.gd"
 
 Steam="*res://Utilities/SteamMock.gd"
 Build="*res://Utilities/Build.gd"

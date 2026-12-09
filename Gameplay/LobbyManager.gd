@@ -30,6 +30,11 @@ func _ready():
 	SteamLobby.lobby_owner_changed.connect(_on_lobby_owner_changed)
 	SteamLobby.disconnected.connect(_on_disconnected)
 
+	# Direct IP games (no Steam)
+	DirectNet.peer_joined.connect(_on_player_joined_lobby)
+	DirectNet.peer_left.connect(_on_player_left_lobby)
+	DirectNet.host_lost.connect(_on_disconnected)
+
 
 func _on_lobby_join_requested(lobby_id: int):
 	Router.start_transition()
@@ -70,7 +75,10 @@ func _on_lobby_join_requested(lobby_id: int):
 func _on_player_joined_lobby(player_id: int):
 	if ArenaContext.hosting:
 		Console.log("Player joined, awaiting connection")
-		await SteamNetwork.all_peers_connected
+		if DirectNet.active:
+			await Timeout.seconds(0.5)
+		else:
+			await SteamNetwork.all_peers_connected
 		Console.log("Sending setup_client_lobby")
 		RPC.call_rpc_id(
 			self,
@@ -168,6 +176,68 @@ func start_offline_lobby():
 	ArenaContext.online = false
 	RPC.set_host_id(Steam.getSteamID())
 	created_lobby.emit()
+
+
+## Host a game other devices can join by IP (same Wi-Fi, or a forwarded port).
+func start_direct_host() -> bool:
+	var err := DirectNet.host()
+	if err != OK:
+		Modal.show_message(
+			{text = "Could not start the game (error %d).\nIs the port already in use?" % err, title = "Host Game"}
+		)
+		return false
+
+	RPC.set_host_id(Steam.getSteamID())
+	ArenaContext.hosting = true
+	ArenaContext.online = true
+	created_lobby.emit()
+	return true
+
+
+## Join a game hosted by another device, given its IP address.
+func join_direct(ip: String):
+	Router.start_transition()
+	await Router.transition_screen_covered
+	Modal.show_message(
+		{
+			text = "Joining game...",
+			spinner = true,
+			dismissable = false,
+			allow_during_navigation = true
+		}
+	)
+
+	if ArenaContext.arena:
+		ArenaContext.arena.destroy()
+
+	leave_lobby()
+	var err := DirectNet.join(ip)
+	if err != OK:
+		cancel_join_with_message("Could not connect to %s" % ip)
+		return
+
+	ArenaContext.hosting = false
+	ArenaContext.online = true
+	joining_lobby = true
+	lobby_join_nonce += 1
+	start_lobby_join_timeout(lobby_join_nonce)
+	DirectNet.connection_failed.connect(
+		func():
+			if joining_lobby:
+				leave_lobby()
+				cancel_join_with_message(
+					"Could not reach the host.\nCheck the IP and that you are on the same Wi-Fi."
+				),
+		CONNECT_ONE_SHOT
+	)
+
+
+func kick_peer(peer_id: int, delay := 0.5):
+	if DirectNet.active:
+		await Timeout.seconds(delay)
+		DirectNet.kick(peer_id)
+	else:
+		SteamLobby.kick_lobby_member(peer_id, delay)
 
 
 func join_lobby(lobby_id: int):
@@ -293,7 +363,7 @@ func start_game(serialized_match_data, rng_seed := -1):
 				)
 			else:
 				RPC.call_rpc_id(self, peer_id, "kick_from_lobby", ["unslotted"])
-				SteamLobby.kick_lobby_member(peer_id)
+				kick_peer(peer_id)
 
 	Modal.close()
 	Router.start_arena_game(player_slots)
@@ -303,6 +373,7 @@ func start_game(serialized_match_data, rng_seed := -1):
 
 
 func leave_lobby():
+	DirectNet.stop()
 	SteamLobby.leave_lobby()
 	RPC.set_host_id(-1)
 	ArenaContext.online = false

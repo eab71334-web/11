@@ -111,6 +111,8 @@ func _ready():
 	%OnlineLink.pressed.connect(_on_online_pressed)
 	%OnlineBack.pressed.connect(_on_online_back_pressed)
 	%HostGame.pressed.connect(_on_host_game_pressed)
+	%HostIp.pressed.connect(_on_host_ip_pressed)
+	%JoinGame.pressed.connect(_on_join_game_pressed)
 	%Exit.pressed.connect(_on_quit_pressed)
 	%Wishlist.pressed.connect(_on_wishlist_pressed)
 	%Feedback.pressed.connect(_on_feedback_pressed)
@@ -204,6 +206,118 @@ func _on_host_game_pressed():
 	Router.navigate_to_lobby()
 
 
+func _on_host_ip_pressed():
+	# Host a game that other phones join by typing this device's IP
+	if LobbyManager.start_direct_host():
+		Router.navigate_to_lobby()
+
+
+const IP_SAVE_PATH := "user://last_ip.txt"
+
+
+func _on_join_game_pressed():
+	_open_ip_dialog()
+
+
+func _ip_button(text: String, color: Color) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(380, 130)
+	button.add_theme_font_size_override("font_size", 64)
+	button.add_theme_color_override("font_color", Color(0.15, 0.13, 0.1))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = color.darkened(0.15) if state == "pressed" else color
+		box.set_corner_radius_all(24)
+		box.border_width_bottom = 10
+		box.border_color = color.darkened(0.35)
+		button.add_theme_stylebox_override(state, box)
+	return button
+
+
+func _open_ip_dialog():
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(center)
+
+	var panel := PanelContainer.new()
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.839216, 0.831373, 0.760784, 1)
+	panel_style.set_corner_radius_all(40)
+	panel_style.set_content_margin_all(50)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 30)
+	panel.add_child(box)
+
+	var title := Label.new()
+	title.text = "Join Game"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 96)
+	title.add_theme_color_override("font_color", Color(0.15, 0.13, 0.1))
+	box.add_child(title)
+
+	var hint := Label.new()
+	hint.text = "Type the host's IP address\n(shown in the host's lobby)"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 48)
+	hint.add_theme_color_override("font_color", Color(0.3, 0.27, 0.22))
+	box.add_child(hint)
+
+	var edit := LineEdit.new()
+	edit.placeholder_text = "192.168.1.5"
+	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	edit.custom_minimum_size = Vector2(900, 150)
+	edit.add_theme_font_size_override("font_size", 90)
+	edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_URL
+	var edit_style := StyleBoxFlat.new()
+	edit_style.bg_color = Color(1, 1, 1, 0.85)
+	edit_style.set_corner_radius_all(24)
+	edit.add_theme_stylebox_override("normal", edit_style)
+	edit.add_theme_stylebox_override("focus", edit_style)
+	edit.add_theme_color_override("font_color", Color(0.15, 0.13, 0.1))
+	box.add_child(edit)
+	if FileAccess.file_exists(IP_SAVE_PATH):
+		edit.text = FileAccess.get_file_as_string(IP_SAVE_PATH).strip_edges()
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 40)
+	box.add_child(row)
+
+	var cancel := _ip_button("Cancel", Color(0.92, 0.55, 0.45))
+	var join := _ip_button("Join", Color(0.55, 0.85, 0.5))
+	row.add_child(cancel)
+	row.add_child(join)
+
+	var close := func(): layer.queue_free()
+	var do_join := func():
+		var ip := edit.text.strip_edges()
+		if ip.is_empty():
+			return
+		var file := FileAccess.open(IP_SAVE_PATH, FileAccess.WRITE)
+		if file:
+			file.store_string(ip)
+			file.close()
+		layer.queue_free()
+		LobbyManager.join_direct(ip)
+	cancel.pressed.connect(close)
+	join.pressed.connect(do_join)
+	edit.text_submitted.connect(func(_t): do_join.call())
+	edit.call_deferred("grab_focus")
+
+
 func _on_wishlist_pressed():
 	(
 		OS
@@ -253,7 +367,6 @@ func _on_online_pressed():
 	%OnlineContainer.modulate.a = 1
 	%HostGame.suppress_next_focus_sound = true
 	%HostGame.call_deferred("grab_focus")
-	%JoinGame.focus_mode = FocusMode.FOCUS_NONE
 
 
 func _on_online_back_pressed():

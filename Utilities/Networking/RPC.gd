@@ -51,6 +51,10 @@ func _call_rpc(node: Node, method: StringName, args: Array[Variant] = [], id: Va
 	if not provider:
 		return
 
+	# Godot networking is only used for direct IP games; offline there is nobody to call
+	if provider is GodotProvider and not DirectNet.active:
+		return
+
 	if DEBUG_ARTIFICIAL_PING > 0:
 		await Timeout.seconds(DEBUG_ARTIFICIAL_PING / 1000.0 / 2.0)
 

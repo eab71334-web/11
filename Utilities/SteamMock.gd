@@ -21,10 +21,13 @@ func _ready():
 
 
 func getSteamID():
-	return -1
+	# During a direct IP game the ENet peer id is this device's player id
+	return DirectNet.my_id()
 
 
 func getPersonaName():
+	if DirectNet.active:
+		return "%s %d" % [OS.get_model_name(), DirectNet.my_id()]
 	return "Mocked Steam User"
 
 

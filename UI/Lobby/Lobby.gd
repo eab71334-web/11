@@ -95,8 +95,11 @@ func _ready():
 	LobbyManager.player_left_slot.connect(remove_player)
 	LobbyManager.initialize_players()
 
-	if Build.is_mobile and ArenaContext.hosting:
+	if Build.is_mobile and (ArenaContext.hosting or ArenaContext.online):
 		_auto_join_touch_player()
+
+	if DirectNet.active and DirectNet.hosting:
+		_show_host_ip()
 
 
 # On phones the touchscreen player joins by itself (a tap-to-join gesture can't reach this
@@ -112,6 +115,23 @@ func _auto_join_touch_player():
 	)
 	if not already_joined:
 		LobbyManager.request_slot(-1, steam_id, Steam.getPersonaName())
+
+
+# Shows the address other phones must type in "Join Game"
+func _show_host_ip():
+	var ips := DirectNet.local_ips()
+	var label := Label.new()
+	label.text = "Friends: Join Game > IP\n%s" % (ips[0] if not ips.is_empty() else "no Wi-Fi found")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 56)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1))
+	label.add_theme_constant_override("outline_size", 14)
+	label.position = Vector2(560, 20)
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	layer.add_child(label)
+	add_child(layer)
 
 
 func animate_player_cards():

@@ -285,7 +285,7 @@ func kick_unacked_clients(kick_round):
 	for client in unacked_clients:
 		Console.log("Kicking client", client, "for not acking round", kick_round)
 		RPC.call_rpc_id(LobbyManager, client, "kick_from_lobby", ["timeout"])
-		SteamLobby.kick_lobby_member(client, 0.25)
+		LobbyManager.kick_peer(client, 0.25)
 
 	unacked_clients = []
 	await Timeout.seconds(0.5)

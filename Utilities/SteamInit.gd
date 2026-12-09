@@ -9,7 +9,8 @@ func _ready():
 	# This is a bit of a hack, but it works for now.
 	var scene := get_tree().current_scene
 	if scene == null or scene.name != &"OnlineLocalSandbox":
-		RPC.initialize_provider(RPC.STEAMWORKS_RPC)
+		# Phones have no Steam: they use Godot's own networking (direct IP games)
+		RPC.initialize_provider(RPC.GODOT_RPC if Build.is_mobile else RPC.STEAMWORKS_RPC)
 
 	initialize()
 
