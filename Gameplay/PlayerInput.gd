@@ -16,8 +16,10 @@ var input_mode := InputManager.InputMode.LOCAL
 var _touch_lh_vector  := Vector2.ZERO
 var _touch_rh_vector  := Vector2.ZERO
 var _touch_pressed    := {}   # action -> bool (pressed)
-var _touch_just_pressed  := {}
-var _touch_just_released := {}
+# physics frame in which the press/release arrived (events land between
+# physics frames, so "just" means: the first physics frame after that)
+var _touch_press_frame := {}
+var _touch_release_frame := {}
 
 
 func set_touch_lh_vector(v: Vector2):
@@ -29,18 +31,20 @@ func set_touch_rh_vector(v: Vector2):
 func touch_press(action: String):
 	if _touch_pressed.get(action, false):
 		return
-	_touch_pressed[action]      = true
-	_touch_just_pressed[action] = true
+	_touch_pressed[action] = true
+	_touch_press_frame[action] = Engine.get_physics_frames()
 
 func touch_release(action: String):
 	if not _touch_pressed.get(action, false):
 		return
-	_touch_pressed[action]       = false
-	_touch_just_released[action] = true
+	_touch_pressed[action] = false
+	_touch_release_frame[action] = Engine.get_physics_frames()
 
-func _clear_touch_just_states():
-	_touch_just_pressed.clear()
-	_touch_just_released.clear()
+func _touch_just_pressed(action: String) -> bool:
+	return _touch_press_frame.get(action, -10) + 1 == Engine.get_physics_frames()
+
+func _touch_just_released(action: String) -> bool:
+	return _touch_release_frame.get(action, -10) + 1 == Engine.get_physics_frames()
 
 var relative_mouse_position := Vector2.ZERO
 
@@ -88,10 +92,6 @@ func _ready():
 
 
 func _physics_process(_delta):
-	# مسح حالات "just" للمس بعد كل إطار فيزيائي
-	if is_touch():
-		_clear_touch_just_states()
-
 	if self.input_mode == InputManager.InputMode.SYNCED_OUT:
 		if is_keyboard_mouse():
 			RPC.call_rpc_host(self, "sync_mouse_vector", [get_mouse_vector()])
@@ -170,7 +170,7 @@ func is_action_just_pressed(action: String):
 		return synced_actions_just_pressed[action]
 
 	if is_touch():
-		return _touch_just_pressed.get(action, false)
+		return _touch_just_pressed(action)
 
 	if not input_active():
 		return false
@@ -197,7 +197,7 @@ func is_action_just_released(action: String):
 		return synced_actions_just_released[action]
 
 	if is_touch():
-		return _touch_just_released.get(action, false)
+		return _touch_just_released(action)
 
 	if not input_active():
 		return false
