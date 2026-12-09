@@ -50,6 +50,10 @@ func shot(shot_name: String) -> void:
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(out_dir.path_join(shot_name + ".png"))
 	print("AUTOTEST shot ", shot_name, " ", img.get_size())
+	var tex_mb := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576
+	var static_mb := OS.get_static_memory_usage() / 1048576
+	var peak_mb := OS.get_static_memory_peak_usage() / 1048576
+	print("AUTOTEST mem static=%dMB peak=%dMB textures=%dMB" % [static_mb, peak_mb, tex_mb])
 
 
 func scene() -> Node:

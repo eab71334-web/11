@@ -424,6 +424,13 @@ jobs:
           "$GODOT" --headless --import 2>&1 | tail -15 || true
           "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -40
 
+      - name: Export debug x86_64 APK (for the emulator smoke test)
+        run: |
+          sed -i 's|^gradle_build/use_gradle_build=false|&\narchitectures/arm64-v8a=false\narchitectures/x86_64=true|' export_presets.cfg
+          grep -n "architectures" export_presets.cfg
+          "$GODOT" --headless --export-debug "Android" "build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk" 2>&1 | tail -20
+          ls -lh build/android
+
       - name: Verify APK signed
         run: |
           if [ -f "build/android/${{ env.EXPORT_NAME }}.apk" ]; then
@@ -443,3 +450,62 @@ jobs:
           name: Android-signed-APK
           path: build/android/${{ env.EXPORT_NAME }}.apk
           if-no-files-found: error
+
+      - name: Upload debug x86_64 APK (emulator test)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-debug-x86_64
+          path: build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk
+          if-no-files-found: warn
+
+  # ═══════════════════════════════════════════════
+  #  Android emulator — يشغّل التطبيق فعلياً ويسجّل لوق الانهيار
+  # ═══════════════════════════════════════════════
+  android-emulator:
+    name: Android emulator smoke test
+    needs: build-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Android-debug-x86_64
+          path: apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the game in an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/android_smoke.sh
+
+      - name: Publish results to the ci-android branch
+        if: always()
+        run: |
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
+          cp out/* /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub
+          git init -q -b ci-android
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Android emulator results for ${GITHUB_SHA}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-android

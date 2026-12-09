@@ -51,6 +51,8 @@ jobs:
       - name: Play through the game
         run: |
           set +e
+          ( while sleep 4; do P=$(pgrep -f -- "--autotest" | tail -1); [ -n "$P" ] && grep -E "VmHWM" /proc/$P/status 2>/dev/null | tail -1 > /tmp/peak_rss.txt; done ) &
+          SAMPLER=$!
           xvfb-run -a -s "-screen 0 2400x1080x24" \
             env LIBGL_ALWAYS_SOFTWARE=1 \
             timeout 300 "$GODOT" --path . \
@@ -59,6 +61,8 @@ jobs:
               --audio-driver Dummy \
               -- --autotest --force-mobile 2>&1 | tee test.log
           echo "exit code: ${PIPESTATUS[0]}"
+          kill $SAMPLER 2>/dev/null
+          echo "peak process memory: $(cat /tmp/peak_rss.txt 2>/dev/null)" | tee -a test.log
           echo "---- AUTOTEST summary ----"
           grep -E "AUTOTEST" test.log || true
           echo "---- script errors ----"
