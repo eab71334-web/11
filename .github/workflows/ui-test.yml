@@ -42,6 +42,8 @@ jobs:
       - name: Register the test autoload (CI only, not shipped)
         run: |
           sed -i '/^MusicManager=/a AutoTest="*res://tests/AutoTest.gd"' project.godot
+          sed -i '/^\[debug\]/a gdscript/settings/max_call_stack=120' project.godot
+          grep -n "^\[debug\]" -A3 project.godot
           grep -n "AutoTest" project.godot
 
       - name: Import project
