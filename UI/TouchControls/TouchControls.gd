@@ -17,8 +17,8 @@ var right_joystick_base : Control
 var right_joystick_knob : Control
 
 var btn_jump            : TouchButton
-var btn_lh_grab         : TouchButton
-var btn_rh_grab         : TouchButton
+var btn_lh_grab         : ShoulderButton
+var btn_rh_grab         : ShoulderButton
 var btn_action          : TouchButton
 var btn_menu            : TouchButton = null
 
@@ -76,10 +76,18 @@ func _build_ui():
 	var top_y := grab_y - BUTTON_SIZE - gap
 	var lx := edge + JOYSTICK_RADIUS
 	var rx := vs.x - edge - JOYSTICK_RADIUS
-	btn_lh_grab = _make_button("L", Color(1.0, 0.6, 0.2), Vector2(lx - half, grab_y - half))
-	btn_jump = _make_button("⬆", Color(0.3, 0.6, 1.0), Vector2(lx - half, top_y - half))
-	btn_rh_grab = _make_button("R", Color(0.9, 0.3, 0.3), Vector2(rx - half, grab_y - half))
-	btn_action = _make_button("●", Color(0.4, 0.9, 0.4), Vector2(rx - half, top_y - half))
+	# الأزرار الكتفية (مثل L1/L2 و R1/R2 في أجهزة الألعاب) في أعلى الشاشة
+	var sw := BUTTON_SIZE * 2.1
+	var sh := BUTTON_SIZE * 0.72
+	var top_margin := 70.0
+	btn_lh_grab = ShoulderButton.new(true, Color(1.0, 0.6, 0.2), Vector2(edge, top_margin), Vector2(sw, sh))
+	btn_rh_grab = ShoulderButton.new(false, Color(0.9, 0.3, 0.3), Vector2(vs.x - 330.0 - sw, top_margin), Vector2(sw, sh))
+	add_child(btn_lh_grab)
+	add_child(btn_rh_grab)
+
+	# القفز والفعل فوق العصي مباشرة
+	btn_jump = _make_button("⬆", Color(0.3, 0.6, 1.0), Vector2(lx - half, grab_y - half))
+	btn_action = _make_button("●", Color(0.4, 0.9, 0.4), Vector2(rx - half, grab_y - half))
 
 	# ربط إشارات الأزرار
 	btn_jump.button_pressed_signal.connect(func(): jump_pressed.emit())
@@ -201,6 +209,8 @@ func _handle_touch(event: InputEventScreenTouch):
 
 
 func _handle_drag(event: InputEventScreenDrag):
+	btn_lh_grab.update_drag(event)
+	btn_rh_grab.update_drag(event)
 	if event.index == left_touch_index:
 		var v := _update_joystick(left_joystick_base, left_joystick_knob, event.position)
 		lh_vector_changed.emit(v)
@@ -285,6 +295,89 @@ class TouchButton extends Control:
 		if event.index == touch_index:
 			touch_index = -1
 			button_released_signal.emit()
+
+
+## زر كتفي مستطيل بطرف حاد مقسوم إلى نصفين (1 و 2)، ويُظهر مؤشراً مكان اللمس
+class ShoulderButton extends Control:
+	signal button_pressed_signal
+	signal button_released_signal
+
+	var touch_index := -1
+	var touch_local := Vector2.ZERO
+	var is_left := true
+	var tint := Color.WHITE
+
+	func _init(left: bool, clr: Color, pos: Vector2, sz: Vector2):
+		is_left = left
+		tint = clr
+		position = pos
+		size = sz
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _body() -> PackedVector2Array:
+		var tip := size.y * 0.9
+		if is_left:
+			return PackedVector2Array([Vector2(tip, 0), Vector2(size.x, 0), size, Vector2(0, size.y)])
+		return PackedVector2Array([Vector2.ZERO, Vector2(size.x - tip, 0), Vector2(size.x, size.y), Vector2(0, size.y)])
+
+	func _segment_rect(first: bool) -> Rect2:
+		var half := size.x / 2.0
+		return Rect2(Vector2(0 if first else half, 0), Vector2(half, size.y))
+
+	func _draw():
+		var body := _body()
+		draw_colored_polygon(body, Color(tint.r, tint.g, tint.b, 0.5))
+
+		if touch_index != -1:
+			# تظليل النصف المضغوط
+			var pressed_first := touch_local.x < size.x / 2.0
+			var r := _segment_rect(pressed_first)
+			var clipped := Geometry2D.intersect_polygons(body, PackedVector2Array([
+				r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)
+			]))
+			for poly in clipped:
+				draw_colored_polygon(poly, Color(1, 1, 1, 0.35))
+			# مؤشر اللمس
+			draw_circle(touch_local, size.y * 0.28, Color(1, 1, 1, 0.55))
+			draw_arc(touch_local, size.y * 0.28, 0, TAU, 40, Color(1, 1, 1, 0.95), 6.0, true)
+
+		var outline := PackedVector2Array(body)
+		outline.append(body[0])
+		draw_polyline(outline, Color(1, 1, 1, 0.9), 6.0, true)
+		draw_line(Vector2(size.x / 2.0, 0), Vector2(size.x / 2.0, size.y), Color(1, 1, 1, 0.9), 5.0)
+
+		var font := ThemeDB.fallback_font
+		var fs := int(size.y * 0.42)
+		var base := "L" if is_left else "R"
+		var first_label := base + ("2" if is_left else "1")
+		var second_label := base + ("1" if is_left else "2")
+		for i in 2:
+			var txt := first_label if i == 0 else second_label
+			var seg := _segment_rect(i == 0)
+			var ts := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+			var at := Vector2(seg.position.x + (seg.size.x - ts.x) / 2.0, seg.size.y / 2.0 + fs * 0.35)
+			draw_string_outline(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 10, Color(0, 0, 0, 0.8))
+			draw_string(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+
+	func _check_touch(event: InputEventScreenTouch):
+		if not event.pressed or touch_index != -1:
+			return
+		if get_global_rect().has_point(event.position):
+			touch_index = event.index
+			touch_local = event.position - global_position
+			queue_redraw()
+			button_pressed_signal.emit()
+
+	func _check_release(event: InputEventScreenTouch):
+		if event.index == touch_index:
+			touch_index = -1
+			queue_redraw()
+			button_released_signal.emit()
+
+	func update_drag(event: InputEventScreenDrag):
+		if event.index == touch_index:
+			touch_local = (event.position - global_position).clamp(Vector2.ZERO, size)
+			queue_redraw()
 
 
 func _make_button(lbl: String, clr: Color, pos: Vector2, sz := BUTTON_SIZE) -> TouchButton:
