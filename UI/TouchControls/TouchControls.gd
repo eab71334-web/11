@@ -391,7 +391,7 @@ func _edit_input(event: InputEvent):
 			for id in movables:
 				var node: Control = movables[id]
 				if node.get_global_rect().grow(24.0).has_point(event.position):
-					var d := event.position.distance_to(node.global_position + node.size / 2.0)
+					var d: float = event.position.distance_to(node.global_position + node.size / 2.0)
 					if d < best_dist:
 						best_dist = d
 						best = id
@@ -402,7 +402,7 @@ func _edit_input(event: InputEvent):
 				drag_offset = n.global_position + n.size / 2.0 - event.position
 		else:
 			if btn_edit:
-				var was_down := btn_edit.touch_index == event.index
+				var was_down: bool = btn_edit.touch_index == event.index
 				btn_edit._check_release(event)
 				if was_down:
 					_set_edit(false)
@@ -574,7 +574,7 @@ func _handle_touch(event: InputEventScreenTouch):
 		if btn_menu:
 			btn_menu._check_release(event)
 		if btn_edit:
-			var was_down := btn_edit.touch_index == event.index
+			var was_down: bool = btn_edit.touch_index == event.index
 			btn_edit._check_release(event)
 			if was_down:
 				_set_edit(true)
