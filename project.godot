@@ -70,9 +70,6 @@ window/vsync/vsync_mode=0
 
 export/convert_text_resources_to_binary=false
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/op_export/plugin.cfg")
 
 [file_customization]
 

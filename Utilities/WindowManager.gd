@@ -35,6 +35,8 @@ func _on_resize():
 	if prev_nonce != resize_nonce:
 		return
 
+	if Build.is_mobile:
+		return
 	var window_mode = DisplayServer.window_get_mode()
 	var is_fullscreen = (
 		window_mode == DisplayServer.WINDOW_MODE_FULLSCREEN

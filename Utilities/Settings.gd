@@ -32,12 +32,16 @@ func apply_audio_levels():
 
 
 func apply_vsync():
+	if Build.is_mobile:
+		return
 	DisplayServer.window_set_vsync_mode(
 		DisplayServer.VSYNC_ADAPTIVE if user_prefs.vsync else DisplayServer.VSYNC_DISABLED
 	)
 
 
 func apply_window_mode():
+	if Build.is_mobile:
+		return
 	match user_prefs.window_mode:
 		UserPreferences.WindowMode.FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -46,6 +50,8 @@ func apply_window_mode():
 
 
 func apply_window_size():
+	if Build.is_mobile:
+		return
 	DisplayServer.window_set_size(user_prefs.window_size)
 
 
