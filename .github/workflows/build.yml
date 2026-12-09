@@ -429,6 +429,7 @@ jobs:
           sed -i 's|^gradle_build/use_gradle_build=false|&\narchitectures/arm64-v8a=false\narchitectures/x86_64=true|' export_presets.cfg
           grep -n "architectures" export_presets.cfg
           "$GODOT" --headless --export-debug "Android" "build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk" 2>&1 | tail -20
+          "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}-release-x86_64.apk" 2>&1 | tail -20
           ls -lh build/android
 
       - name: Verify APK signed
@@ -451,11 +452,13 @@ jobs:
           path: build/android/${{ env.EXPORT_NAME }}.apk
           if-no-files-found: error
 
-      - name: Upload debug x86_64 APK (emulator test)
+      - name: Upload x86_64 APKs (emulator test)
         uses: actions/upload-artifact@v4
         with:
           name: Android-debug-x86_64
-          path: build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk
+          path: |
+            build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk
+            build/android/${{ env.EXPORT_NAME }}-release-x86_64.apk
           if-no-files-found: warn
 
   # ═══════════════════════════════════════════════
@@ -465,7 +468,7 @@ jobs:
     name: Android emulator smoke test
     needs: build-android
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: write
 
