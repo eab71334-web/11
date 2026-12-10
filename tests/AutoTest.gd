@@ -224,4 +224,62 @@ func _run() -> void:
 			await shot("09_ingame_menu")
 			check("tapping the menu button opens the in-game menu", Modal.is_open())
 
+	# 10. Edit the touch layout from Settings
+	if touch_layers.size() > 0:
+		var tc3: TouchControls = touch_layers[0]
+		if Modal.is_open():
+			Modal.close()
+			await wait_s(0.6)
+		Modal.open_settings()
+		await wait_s(1.2)
+		await shot("10_settings")
+		var edit_btns := []
+		find_all(get_tree().root, edit_btns, func(n): return n is Button and n.name == &"EditTouchLayout")
+		check("settings has an Edit Touch Buttons button", edit_btns.size() > 0)
+		if edit_btns.size() > 0:
+			await tap_control(edit_btns[0])
+			await wait_s(1.2)
+			check("layout editor opens", tc3.edit_mode and tc3.edit_panel.visible)
+			await shot("11_layout_editor")
+			var from := tc3.btn_jump.get_global_rect().get_center()
+			var to := from + Vector2(200, -150)
+			touch(from, true, 3)
+			await wait_s(0.15)
+			for i in range(1, 9):
+				drag(from.lerp(to, i / 8.0), (to - from) / 8.0, 3)
+				await wait_s(0.05)
+			touch(to, false, 3)
+			await wait_s(0.3)
+			var moved := tc3.btn_jump.get_global_rect().get_center()
+			log_line("jump button moved from %s to %s" % [from, moved])
+			check("dragging moves the button", moved.distance_to(to) < 12.0)
+			check("layout is saved", FileAccess.file_exists("user://touch_layout.json"))
+			await shot("12_layout_moved")
+			var done_btns := []
+			find_all(tc3, done_btns, func(n): return n is Button and n.name == &"DoneButton")
+			if done_btns.size() > 0:
+				await tap_control(done_btns[0])
+				await wait_s(0.5)
+			check("Done closes the editor", not tc3.edit_mode)
+
+	# 11. Two fingers at once (both thumbs), then both lifted in the same instant
+	if touch_layers.size() > 0:
+		var tc4: TouchControls = touch_layers[0]
+		var lc := tc4.left_joystick_base.get_global_rect().get_center()
+		var rc := tc4.right_joystick_base.get_global_rect().get_center()
+		touch(lc, true, 5)
+		touch(rc, true, 6)
+		await wait_s(0.1)
+		drag(lc + Vector2(60, 0), Vector2(60, 0), 5)
+		drag(rc + Vector2(-60, 0), Vector2(-60, 0), 6)
+		await wait_s(0.2)
+		check("both sticks active with two fingers", tc4.left_touch_index == 5 and tc4.right_touch_index == 6)
+		await shot("13_two_fingers")
+		touch(lc + Vector2(60, 0), false, 5)
+		touch(rc + Vector2(-60, 0), false, 6)
+		await wait_s(0.2)
+		check("both fingers lifted: sticks released", tc4.left_touch_index == -1 and tc4.right_touch_index == -1)
+		var pin: PlayerInput = InputManager.get_player_input(0)
+		check("no movement left stuck after lifting", pin.get_vector("LH_MOVE") == Vector2.ZERO and pin.get_vector("RH_MOVE") == Vector2.ZERO)
+
 	_finish()

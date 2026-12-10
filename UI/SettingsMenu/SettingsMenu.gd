@@ -39,6 +39,9 @@ func _ready():
 
 	%ScrollContainer.clip_contents = true
 
+	if Build.is_mobile:
+		_add_touch_layout_button()
+
 	_on_window_mode_selected(Settings.user_prefs.window_mode)
 
 	if ArenaContext.arena:
@@ -150,3 +153,21 @@ func _on_window_size_selected(index: int):
 
 func _exit_tree():
 	Settings.save()
+
+
+# Phones only: move / resize / fade the on-screen touch buttons
+func _add_touch_layout_button():
+	var button := Button.new()
+	button.name = "EditTouchLayout"
+	button.text = "Edit Touch Buttons"
+	button.custom_minimum_size = Vector2(0, 110)
+	button.add_theme_font_size_override("font_size", 56)
+	button.pressed.connect(
+		func():
+			Modal.close()
+			await get_tree().create_timer(0.4).timeout
+			TouchControls.open_editor(get_tree())
+	)
+	var list: VBoxContainer = %Content.get_child(0)
+	list.add_child(button)
+	list.move_child(button, 0)

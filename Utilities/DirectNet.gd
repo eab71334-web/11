@@ -37,6 +37,7 @@ func host() -> int:
 	var err := peer.create_server(PORT, MAX_CLIENTS)
 	if err != OK:
 		return err
+	_tune(peer)
 	multiplayer.multiplayer_peer = peer
 	active = true
 	hosting = true
@@ -49,10 +50,18 @@ func join(ip: String) -> int:
 	var err := peer.create_client(ip, PORT)
 	if err != OK:
 		return err
+	_tune(peer)
 	multiplayer.multiplayer_peer = peer
 	active = true
 	hosting = false
 	return OK
+
+
+# Smaller packets = less lag on Wi-Fi / hotspots. Both sides must use the same compression.
+func _tune(peer: ENetMultiplayerPeer):
+	if peer.host:
+		peer.host.compress(ENetConnection.COMPRESS_FASTLZ)
+		peer.host.refuse_new_connections = false
 
 
 func stop():

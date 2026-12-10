@@ -48,6 +48,7 @@ var size_slider: HSlider
 var opacity_slider: HSlider
 
 var player_input: PlayerInput = null
+var standalone := false  # created only to edit the layout (from the main menu)
 
 signal lh_vector_changed(v: Vector2)
 signal rh_vector_changed(v: Vector2)
@@ -68,6 +69,7 @@ func _ready():
 			return
 
 	layer = 1  # below Modal (2) so menus cover the controls
+	add_to_group("touch_controls")
 	_load_layout()
 	overlay = Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -77,6 +79,27 @@ func _ready():
 	_build_edit_panel()
 	_rebuild()
 	set_process_input(true)
+
+
+# Opens the layout editor: on the live controls during a match, or on a standalone copy
+# when there are none (main menu). Called from Settings.
+static func open_editor(tree: SceneTree):
+	var existing := tree.get_nodes_in_group("touch_controls")
+	if not existing.is_empty():
+		existing[0]._set_edit(true)
+		return
+	var tc := TouchControls.new()
+	tc.standalone = true
+	tree.root.add_child(tc)
+	tc._set_edit(true)
+
+
+# Phone calls, notifications or iOS gestures can swallow finger-up events: never keep a
+# button or stick "stuck" when that happens.
+func _notification(what: int):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		if overlay != null and hud != null:
+			_release_all()
 
 
 # ==================  layout  ==================
@@ -92,8 +115,8 @@ func _default_center(id: String) -> Vector2:
 	var sy := vs.y - r - 60.0
 	var lx := 70.0 + r
 	var rx := vs.x - 70.0 - r
-	var sw := 500.0 * ui_scale
-	var sh := 180.0 * ui_scale
+	var sw := 560.0 * ui_scale
+	var sh := 250.0 * ui_scale
 	match id:
 		"lstick": return Vector2(lx, sy)
 		"rstick": return Vector2(rx, sy)
@@ -134,7 +157,7 @@ func _rebuild():
 	right_joystick_base = _make_joystick_base(_center("rstick"))
 	right_joystick_knob = _make_joystick_knob(right_joystick_base, Color(0.9, 0.3, 0.3), "R")
 
-	var sh_size := Vector2(500.0, 180.0) * ui_scale
+	var sh_size := Vector2(560.0, 250.0) * ui_scale
 	btn_lh_grab = ShoulderButton.new(true, Color(1.0, 0.6, 0.2), _center("lgrab"), sh_size)
 	btn_rh_grab = ShoulderButton.new(false, Color(0.9, 0.3, 0.3), _center("rgrab"), sh_size)
 	hud.add_child(btn_lh_grab)
@@ -158,11 +181,9 @@ func _rebuild():
 	btn_edit = null
 	if menu_callback.is_valid():
 		var vs := _vs()
-		var sz := 130.0
-		btn_menu = TouchButton.new("", Color(0.35, 0.3, 0.25), "pause", Vector2(vs.x / 2.0 - sz * 0.65, 14.0 + sz / 2.0), sz)
-		btn_edit = TouchButton.new("UI", Color(0.55, 0.45, 0.8), "", Vector2(vs.x / 2.0 + sz * 0.65, 14.0 + sz / 2.0), sz)
+		var sz := 190.0 * ui_scale
+		btn_menu = TouchButton.new("", Color(0.35, 0.3, 0.25), "pause", Vector2(vs.x / 2.0, 14.0 + sz / 2.0), sz)
 		hud.add_child(btn_menu)
-		hud.add_child(btn_edit)
 		btn_menu.button_pressed_signal.connect(menu_callback)
 
 	btn_jump.button_pressed_signal.connect(func(): jump_pressed.emit())
@@ -265,6 +286,7 @@ func _build_edit_panel():
 	box.add_child(row)
 	var reset := _panel_button("Reset", Color(0.92, 0.55, 0.45))
 	var done := _panel_button("Done", Color(0.55, 0.85, 0.5))
+	done.name = "DoneButton"
 	row.add_child(reset)
 	row.add_child(done)
 	reset.pressed.connect(func():
@@ -351,6 +373,10 @@ func _set_edit(on: bool):
 	edit_mode = on
 	if on:
 		_release_all()
+	layer = 10 if on else 1
+	if not on and standalone:
+		queue_free()
+		return
 	edit_panel.visible = on
 	drag_id = ""
 	drag_index = -1
@@ -429,9 +455,10 @@ func _draw_overlay():
 	for index in tracked:
 		var pos: Vector2 = tracked[index][0]
 		var col: Color = tracked[index][1]
-		overlay.draw_circle(pos, 54.0, Color(col.r, col.g, col.b, 0.35))
-		overlay.draw_arc(pos, 54.0, 0, TAU, 40, Color(1, 1, 1, 0.95), 7.0, true)
-		overlay.draw_arc(pos, 54.0 + 7.0, 0, TAU, 40, INK, 4.0, true)
+		overlay.draw_circle(pos, 120.0, Color(col.r, col.g, col.b, 0.35))
+		overlay.draw_arc(pos, 120.0, 0, TAU, 48, Color(1, 1, 1, 0.95), 12.0, true)
+		overlay.draw_arc(pos, 120.0 + 10.0, 0, TAU, 48, INK, 6.0, true)
+		overlay.draw_circle(pos, 22.0, Color(1, 1, 1, 0.95))
 	if edit_mode:
 		for id in movables:
 			var node: Control = movables[id]
@@ -559,6 +586,9 @@ func _handle_touch(event: InputEventScreenTouch):
 			return
 	else:
 		_untrack(event.index)
+		if event.canceled and not _owns_index(event.index):
+			_release_all()
+			return
 		if event.index == left_touch_index:
 			left_touch_index = -1
 			_reset_joystick(left_joystick_knob)
@@ -578,6 +608,15 @@ func _handle_touch(event: InputEventScreenTouch):
 			btn_edit._check_release(event)
 			if was_down:
 				_set_edit(true)
+
+
+func _owns_index(index: int) -> bool:
+	if index == left_touch_index or index == right_touch_index:
+		return true
+	for ctrl in [btn_jump, btn_action, btn_lh_grab, btn_rh_grab, btn_menu]:
+		if ctrl and ctrl.touch_index == index:
+			return true
+	return false
 
 
 func _handle_drag(event: InputEventScreenDrag):
@@ -714,35 +753,22 @@ class ShoulderButton extends Control:
 		draw_colored_polygon(body, Color(tint.r, tint.g, tint.b, 0.8))
 
 		if touch_index != -1:
-			# تظليل النصف المضغوط
-			var pressed_first := touch_local.x < size.x / 2.0
-			var r := _segment_rect(pressed_first)
-			var clipped := Geometry2D.intersect_polygons(body, PackedVector2Array([
-				r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)
-			]))
-			for poly in clipped:
-				draw_colored_polygon(poly, Color(1, 1, 1, 0.35))
-			# مؤشر اللمس
-			draw_circle(touch_local, size.y * 0.28, Color(1, 1, 1, 0.55))
-			draw_arc(touch_local, size.y * 0.28, 0, TAU, 40, Color(1, 1, 1, 0.95), 6.0, true)
+			draw_colored_polygon(body, Color(1, 1, 1, 0.3))
+			draw_circle(touch_local, size.y * 0.5, Color(1, 1, 1, 0.45))
+			draw_arc(touch_local, size.y * 0.5, 0, TAU, 48, Color(1, 1, 1, 0.95), 10.0, true)
+			draw_circle(touch_local, 18.0, Color(1, 1, 1, 0.95))
 
 		var outline := PackedVector2Array(body)
 		outline.append(body[0])
 		draw_polyline(outline, Color(1, 1, 1, 0.9), 6.0, true)
-		draw_line(Vector2(size.x / 2.0, 0), Vector2(size.x / 2.0, size.y), Color(1, 1, 1, 0.9), 5.0)
 
 		var font: Font = TouchControls.FONT
-		var fs := int(size.y * 0.42)
-		var base := "L" if is_left else "R"
-		var first_label := base + ("2" if is_left else "1")
-		var second_label := base + ("1" if is_left else "2")
-		for i in 2:
-			var txt := first_label if i == 0 else second_label
-			var seg := _segment_rect(i == 0)
-			var ts := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
-			var at := Vector2(seg.position.x + (seg.size.x - ts.x) / 2.0, seg.size.y / 2.0 + fs * 0.35)
-			draw_string_outline(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 10, Color(0, 0, 0, 0.8))
-			draw_string(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+		var fs := int(size.y * 0.5)
+		var txt := ("L" if is_left else "R") + "2"
+		var ts := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+		var at := Vector2((size.x - ts.x) / 2.0 + (size.y * 0.25 if is_left else -size.y * 0.25), size.y / 2.0 + fs * 0.35)
+		draw_string_outline(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 12, Color(0, 0, 0, 0.8))
+		draw_string(font, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
 
 	func _check_touch(event: InputEventScreenTouch) -> bool:
 		if not event.pressed or touch_index != -1:
