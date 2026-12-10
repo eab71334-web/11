@@ -145,6 +145,8 @@ func _run_host() -> void:
 	_check_arena("host +4s")
 	await wait_s(12.0)
 	_check_arena("host +16s")
+	await wait_s(15.0)
+	_check_arena("host +31s")
 
 
 func _run_client() -> void:
@@ -185,3 +187,5 @@ func _run_client() -> void:
 	_check_arena("client +4s")
 	await wait_s(12.0)
 	_check_arena("client +16s")
+	await wait_s(15.0)
+	_check_arena("client +31s")

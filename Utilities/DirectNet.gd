@@ -18,8 +18,18 @@ var hosting := false
 
 
 func _ready():
-	multiplayer.peer_connected.connect(func(id): if active: peer_joined.emit(id))
-	multiplayer.peer_disconnected.connect(func(id): if active: peer_left.emit(id))
+	multiplayer.peer_connected.connect(
+		func(id):
+			if active:
+				_patient(id)
+				peer_joined.emit(id)
+	)
+	multiplayer.peer_disconnected.connect(
+		func(id):
+			print("DirectNet: peer %d disconnected" % id)
+			if active:
+				peer_left.emit(id)
+	)
 	multiplayer.connected_to_server.connect(func(): if active: connected.emit())
 	multiplayer.connection_failed.connect(func(): if active: connection_failed.emit())
 	multiplayer.server_disconnected.connect(func(): if active: host_lost.emit())
@@ -55,6 +65,16 @@ func join(ip: String) -> int:
 	active = true
 	hosting = false
 	return OK
+
+
+# Loading a level can freeze a weak phone for several seconds. ENet must not treat that as a
+# lost connection (default is about 5 s), so wait much longer before giving up on a peer.
+func _patient(id: int):
+	var peer := multiplayer.multiplayer_peer
+	if peer is ENetMultiplayerPeer:
+		var packet_peer := peer.get_peer(id)
+		if packet_peer:
+			packet_peer.set_timeout(64, 20000, 60000)
 
 
 # Smaller packets = less lag on Wi-Fi / hotspots. Both sides must use the same compression.
