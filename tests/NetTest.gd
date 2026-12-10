@@ -147,6 +147,7 @@ func _run_host() -> void:
 	_check_arena("host +16s")
 	await wait_s(15.0)
 	_check_arena("host +31s")
+	await wait_s(20.0)  # keep the host up until the client finished its own checks
 
 
 func _run_client() -> void:
