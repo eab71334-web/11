@@ -1,0 +1,81 @@
+name: Network test (2 phones)
+
+# Starts two copies of the game on one machine: one hosts through "Host Game", the other joins
+# through "Join Game" with 127.0.0.1, then both must be inside the same arena.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.2.2"
+
+jobs:
+  net-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install Xvfb and software OpenGL
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y xvfb libgl1 libglx-mesa0 libgl1-mesa-dri \
+            libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 libfontconfig1
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        run: |
+          curl -L "https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip" -o godot.zip
+          unzip -q godot.zip
+          chmod +x "Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64"
+          echo "GODOT=$(pwd)/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64" >> $GITHUB_ENV
+
+      - name: Register the test autoload (CI only)
+        run: |
+          sed -i '/^MusicManager=/a NetTest="*res://tests/NetTest.gd"' project.godot
+          "$GODOT" --headless --path . --import 2>&1 | tail -5 || true
+
+      - name: Run host and client
+        run: |
+          set +e
+          mkdir -p /tmp/h1 /tmp/h2
+          run_game() {
+            ROLE=$1
+            HOME=/tmp/h_$ROLE xvfb-run -a -s "-screen 0 2400x1080x24" \
+              env LIBGL_ALWAYS_SOFTWARE=1 HOME=/tmp/h_$ROLE \
+              timeout 280 "$GODOT" --path . --rendering-driver opengl3 \
+                --resolution 2400x1080 --position 0,0 --audio-driver Dummy \
+                -- --nettest=$ROLE --force-mobile > $ROLE.log 2>&1
+          }
+          run_game host &
+          HP=$!
+          run_game client &
+          CP=$!
+          wait $HP; echo "host exit: $?"
+          wait $CP; echo "client exit: $?"
+          echo "---- HOST ----";   grep -E "NETTEST|SCRIPT ERROR|Parse Error" host.log || true
+          echo "---- CLIENT ----"; grep -E "NETTEST|SCRIPT ERROR|Parse Error" client.log || true
+          grep -q "NETTEST host DONE failures=0" host.log && grep -q "NETTEST client DONE failures=0" client.log
+
+      - name: Publish logs and screenshots (ci-net branch)
+        if: always()
+        run: |
+          rm -rf /tmp/pub && mkdir -p /tmp/pub
+          cp ci_net_host/*.png ci_net_client/*.png /tmp/pub/ 2>/dev/null || true
+          grep -E "NETTEST|SCRIPT ERROR|Parse Error|ERROR" host.log > /tmp/pub/host.txt 2>/dev/null || true
+          grep -E "NETTEST|SCRIPT ERROR|Parse Error|ERROR" client.log > /tmp/pub/client.txt 2>/dev/null || true
+          tail -n 120 host.log > /tmp/pub/host_tail.txt 2>/dev/null || true
+          tail -n 120 client.log > /tmp/pub/client_tail.txt 2>/dev/null || true
+          cd /tmp/pub
+          git init -q -b ci-net
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Network test for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-net
