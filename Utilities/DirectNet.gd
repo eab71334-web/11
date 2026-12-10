@@ -61,7 +61,6 @@ func join(ip: String) -> int:
 func _tune(peer: ENetMultiplayerPeer):
 	if peer.host:
 		peer.host.compress(ENetConnection.COMPRESS_FASTLZ)
-		peer.host.refuse_new_connections = false
 
 
 func stop():

@@ -265,8 +265,8 @@ func _run() -> void:
 	# 11. Two fingers at once (both thumbs), then both lifted in the same instant
 	if touch_layers.size() > 0:
 		var tc4: TouchControls = touch_layers[0]
-		var lc := tc4.left_joystick_base.get_global_rect().get_center()
-		var rc := tc4.right_joystick_base.get_global_rect().get_center()
+		var lc: Vector2 = tc4.left_joystick_base.get_global_rect().get_center()
+		var rc: Vector2 = tc4.right_joystick_base.get_global_rect().get_center()
 		touch(lc, true, 5)
 		touch(rc, true, 6)
 		await wait_s(0.1)
