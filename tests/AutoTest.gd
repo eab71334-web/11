@@ -250,7 +250,7 @@ func _run() -> void:
 				await wait_s(0.05)
 			touch(to, false, 3)
 			await wait_s(0.3)
-			var moved := tc3.btn_jump.get_global_rect().get_center()
+			var moved: Vector2 = tc3.btn_jump.get_global_rect().get_center()
 			log_line("jump button moved from %s to %s" % [from, moved])
 			check("dragging moves the button", moved.distance_to(to) < 12.0)
 			check("layout is saved", FileAccess.file_exists("user://touch_layout.json"))

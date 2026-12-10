@@ -164,9 +164,11 @@ func _add_touch_layout_button():
 	button.add_theme_font_size_override("font_size", 56)
 	button.pressed.connect(
 		func():
+			# This menu is freed by Modal.close(), so keep the tree before closing it
+			var tree := get_tree()
 			Modal.close()
-			await get_tree().create_timer(0.4).timeout
-			TouchControls.open_editor(get_tree())
+			await tree.create_timer(0.4).timeout
+			TouchControls.open_editor(tree)
 	)
 	var list: VBoxContainer = %Content.get_child(0)
 	list.add_child(button)
