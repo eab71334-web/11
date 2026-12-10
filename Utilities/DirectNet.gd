@@ -72,7 +72,7 @@ func join(ip: String) -> int:
 func _patient(id: int):
 	var peer := multiplayer.multiplayer_peer
 	if peer is ENetMultiplayerPeer:
-		var packet_peer := peer.get_peer(id)
+		var packet_peer: ENetPacketPeer = peer.get_peer(id)
 		if packet_peer:
 			packet_peer.set_timeout(64, 20000, 60000)
 
