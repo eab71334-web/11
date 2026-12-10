@@ -7,6 +7,10 @@ var CharacterScene = preload("res://Entities/Character/Character.tscn")
 var SpawnParticleScene = preload("res://Effects/Particles/SpawnParticles.tscn")
 
 
+func _ready():
+	RPC.register_method(self, "create_spawn_particles", RPC.RELIABLE)
+
+
 func setup():
 	ArenaContext.arena.background.hide()
 
@@ -41,7 +45,7 @@ func despawn_player(player_index: int):
 
 
 func create_spawn_particles(position: Vector2, color: Color):
-	RPC.call_rpc_clients(self, "create_spawn_particles", [position])
+	RPC.call_rpc_clients(self, "create_spawn_particles", [position, color])
 
 	var particles = SpawnParticleScene.instantiate()
 	particles.position = position

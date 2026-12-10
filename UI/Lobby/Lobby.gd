@@ -114,7 +114,11 @@ func _auto_join_touch_player():
 		func(slot): return slot.device == -1 and slot.player_steam_id == steam_id
 	)
 	if not already_joined:
-		LobbyManager.request_slot(-1, steam_id, Steam.getPersonaName())
+		if ArenaContext.hosting:
+			LobbyManager.request_slot(-1, steam_id, Steam.getPersonaName())
+		else:
+			# A joining phone must ask the host for its slot (host decides the player number)
+			LobbyManager.request_online_slot(-1, steam_id, Steam.getPersonaName())
 
 
 # Shows the address other phones must type in "Join Game"
