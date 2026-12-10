@@ -83,6 +83,11 @@ func _ready():
 
 # Opens the layout editor: on the live controls during a match, or on a standalone copy
 # when there are none (main menu). Called from Settings.
+static func open_editor_soon(tree: SceneTree):
+	await tree.create_timer(0.4).timeout
+	open_editor(tree)
+
+
 static func open_editor(tree: SceneTree):
 	var existing := tree.get_nodes_in_group("touch_controls")
 	if not existing.is_empty():
