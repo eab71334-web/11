@@ -1,0 +1,97 @@
+Godot Engine v4.2.2.stable.official.15073afe3 - https://godotengine.org
+WARNING: Could not set V-Sync mode. V-Sync is not supported.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:374)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+ 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+ERROR: Cannot open file 'user://user_prefs.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1643)
+ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:274)
+Steam mocked
+[10:13:36.195] Failed to initialize Steam: { "status": 1 } 
+[10:13:36.195] { "is_owned": true, "steam_id": -1, "steam_username": "Mocked Steam User" } 
+AUTOTEST start mobile=true viewport=(3840, 2160) window=(2400, 1080)
+AUTOTEST shot 01_main_menu (1920, 1080)
+AUTOTEST mem static=94MB peak=129MB textures=125MB
+AUTOTEST PASS main menu shows the Offline button
+AUTOTEST shot 02_offline_menu (1920, 1080)
+AUTOTEST mem static=95MB peak=129MB textures=126MB
+AUTOTEST PASS tapping Offline opens the offline menu
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:13:50.259] request slot [] 0 
+[10:13:50.259] add player { "device": -1, "player_steam_id": -1, "player_index": 0, "player_steam_username": "Mocked Steam User" } true true 
+[10:13:50.259] player input 1 0 2 
+WARNING: The GL Compatibility rendering backend does not support particle trails.
+     at: particles_set_trails (drivers/gles3/storage/particles_storage.cpp:283)
+AUTOTEST shot 03_lobby (1920, 1080)
+AUTOTEST mem static=109MB peak=129MB textures=264MB
+AUTOTEST PASS lobby opened
+AUTOTEST PASS game is offline (not online, hosting)
+AUTOTEST shot 04_lobby_joined (1920, 1080)
+AUTOTEST mem static=109MB peak=129MB textures=264MB
+AUTOTEST PASS player 1 joins automatically
+AUTOTEST PASS player 1 uses touch input
+AUTOTEST PASS Start button exists
+AUTOTEST shot 05_solo_prompt (1920, 1080)
+AUTOTEST mem static=109MB peak=129MB textures=264MB
+AUTOTEST PASS solo confirmation prompt shown
+[10:14:01.364] Loading level 1 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:14:01.435] Starting round 1 
+AUTOTEST shot 06_arena (1920, 1080)
+AUTOTEST mem static=113MB peak=129MB textures=189MB
+AUTOTEST PASS on-screen touch controls are in the game
+AUTOTEST PASS arena has a character
+AUTOTEST shot 07_jump_pressed (1920, 1080)
+AUTOTEST mem static=113MB peak=129MB textures=189MB
+AUTOTEST shot 08_left_stick (1920, 1080)
+AUTOTEST mem static=113MB peak=129MB textures=189MB
+AUTOTEST character moved from (435.6921, -531.9742) to (475.3306, -528.5798)
+AUTOTEST PASS character reacts to touch (moved)
+AUTOTEST PASS touch UI has a visible menu button
+AUTOTEST shot 09_ingame_menu (1920, 1080)
+AUTOTEST mem static=113MB peak=129MB textures=189MB
+AUTOTEST PASS tapping the menu button opens the in-game menu
+AUTOTEST shot 10_settings (1920, 1080)
+AUTOTEST mem static=115MB peak=131MB textures=191MB
+AUTOTEST PASS settings has an Edit Touch Buttons button
+AUTOTEST PASS layout editor opens
+AUTOTEST shot 11_layout_editor (1920, 1080)
+AUTOTEST mem static=114MB peak=131MB textures=191MB
+AUTOTEST jump button moved from (742.5, 1804) to (942.5, 1654)
+AUTOTEST PASS dragging moves the button
+AUTOTEST PASS layout is saved
+AUTOTEST shot 12_layout_moved (1920, 1080)
+AUTOTEST mem static=114MB peak=131MB textures=191MB
+AUTOTEST PASS Done closes the editor
+AUTOTEST PASS both sticks active with two fingers
+AUTOTEST shot 13_two_fingers (1920, 1080)
+AUTOTEST mem static=114MB peak=131MB textures=191MB
+AUTOTEST PASS both fingers lifted: sticks released
+AUTOTEST PASS no movement left stuck after lifting
+AUTOTEST PASS lock mode: one tap keeps the grab held
+AUTOTEST shot 14_grab_locked (1920, 1080)
+AUTOTEST mem static=114MB peak=131MB textures=191MB
+AUTOTEST PASS lock mode: second tap lets go
+AUTOTEST PASS normal mode: tap releases again right away
+AUTOTEST DONE failures=0
+ERROR: 11 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2209)
+ERROR: Resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:492)
+peak process memory: VmHWM:	  715028 kB
