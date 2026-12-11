@@ -219,4 +219,4 @@ func _run_client() -> void:
 	_check_arena("client +16s")
 	await wait_s(15.0)
 	_check_arena("client +31s")
-	await wait_s(8.0)  # the host checks last, keep this side connected until then
+	await wait_s(25.0)  # the host may enter the match later: stay connected until it is done
