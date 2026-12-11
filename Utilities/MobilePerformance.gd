@@ -18,9 +18,9 @@ func _ready():
 	var low_end := is_low_end()
 	# Screens are 60 Hz on weak phones: a steady 60 beats an uncapped, hot, stuttering rate.
 	Engine.max_fps = 60 if low_end else 120
-	if low_end:
-		# If a frame is late, do not run many physics steps to catch up (that makes it worse)
-		Engine.max_physics_steps_per_frame = 2
+	# Do NOT limit physics steps: when a frame is late the game must still advance in real
+	# time (a limit makes everything move in slow motion).
+	Engine.max_physics_steps_per_frame = 8
 	apply_first_launch.call_deferred(low_end)
 	if FileAccess.file_exists(FPS_FILE):
 		set_fps_visible(true)
@@ -94,7 +94,10 @@ func set_fps_visible(on: bool):
 func _process(_delta: float):
 	if fps_label:
 		var fps := Engine.get_frames_per_second()
-		fps_label.text = "%d FPS" % fps
+		# physics / script time per frame in ms, to see what is slow on this phone
+		var phys := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+		var proc := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		fps_label.text = "%d FPS  phys %.0f ms  proc %.0f ms" % [fps, phys, proc]
 		fps_label.add_theme_color_override(
 			"font_color", Color(0.4, 1, 0.4) if fps >= 55 else Color(1, 0.8, 0.2) if fps >= 40 else Color(1, 0.3, 0.3)
 		)
