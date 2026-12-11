@@ -1,0 +1,120 @@
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 34 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 35 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 35 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 35 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 48 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 35 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 48 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/Graphics2/ImpactSquash" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Parameter "node" is null.
+   at: process_simplify_path (modules/multiplayer/scene_cache_interface.cpp:110)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Parameter "node" is null.
+   at: process_simplify_path (modules/multiplayer/scene_cache_interface.cpp:110)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 35 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+   at: get_node (scene/main/node.cpp:1651)
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+   at: _process_get_node (modules/multiplayer/scene_rpc_interface.cpp:149)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+NETTEST client PASS client +31s: arena is running (characters present)
+NETTEST client PASS client +31s: connection still alive
+NETTEST client client +31s: characters=2 peers=[1] ping=433
+NETTEST client DONE failures=0
+ERROR: 16 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+WARNING: 14 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2209)
+ERROR: Resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:492)

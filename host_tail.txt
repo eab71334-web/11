@@ -1,0 +1,120 @@
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+ 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+ERROR: Cannot open file 'user://user_prefs.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1643)
+ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:274)
+Steam mocked
+[10:13:33.628] Failed to initialize Steam: { "status": 1 } 
+[10:13:33.628] { "is_owned": true, "steam_id": -1, "steam_username": "Mocked Steam User" } 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:13:50.852] request slot [] 0 
+[10:13:50.852] add player { "device": -1, "player_steam_id": 1, "player_index": 0, "player_steam_username": "GenericDevice 1" } true true 
+[10:13:50.852] player input 1 0 2 
+WARNING: The GL Compatibility rendering backend does not support particle trails.
+     at: particles_set_trails (drivers/gles3/storage/particles_storage.cpp:283)
+[10:13:58.004] Player joined, awaiting connection 
+[10:13:58.796] Sending setup_client_lobby 
+NETTEST host PASS host lobby opened
+NETTEST host PASS host is hosting an online direct game
+[10:14:04.578] request slot [{ "device": -1, "player_steam_id": 1, "player_index": 0, "player_steam_username": "GenericDevice 1" }] 1 
+[10:14:04.578] add player { "device": -1, "player_steam_id": 1451849417, "player_index": 1, "player_steam_username": "GenericDevice 1451849417" } true true 
+[10:14:04.578] player input 3 1 0 
+NETTEST host PASS a second phone joined the lobby
+NETTEST host PASS host has a Start button
+[10:14:14.968] Loading level 1 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:14:14.069] Starting round 1 
+NETTEST host PASS host reached the arena with 2 characters
+NETTEST host PASS host +4s: arena is running (characters present)
+NETTEST host PASS host +4s: connection still alive
+NETTEST host host +4s: characters=2 peers=[1451849417] ping=0
+NETTEST host PASS host receives the joined phone's stick movement
+[10:14:35.23] Ending round 1 
+[10:14:36.268] Client 1451849417 acked round 1 
+changing phase!
+[10:14:52.988] Transitioning to next level 
+[10:14:58.24] Loading level 2 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:14:58.308] Starting round 2 
+[10:15:10.84] Ending round 2 
+[10:15:11.673] Client 1451849417 acked round 2 
+WARNING: The GL Compatibility rendering backend does not support particle trails.
+     at: particles_set_trail_bind_poses (drivers/gles3/storage/particles_storage.cpp:289)
+[10:15:28.907] Transitioning to next level 
+NETTEST host PASS host +16s: arena is running (characters present)
+NETTEST host PASS host +16s: connection still alive
+NETTEST host host +16s: characters=2 peers=[1451849417] ping=0
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+   at: body_set_shape_disabled (servers/physics_2d/godot_physics_server_2d.cpp:654)
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+   at: body_set_shape_as_one_way_collision (servers/physics_2d/godot_physics_server_2d.cpp:663)
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+   at: body_set_shape_as_one_way_collision (servers/physics_2d/godot_physics_server_2d.cpp:663)
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+   at: area_set_shape_disabled (servers/physics_2d/godot_physics_server_2d.cpp:355)
+[10:15:36.351] Loading level 3 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[10:15:36.449] Starting round 3 
+NETTEST host PASS host +31s: arena is running (characters present)
+NETTEST host PASS host +31s: connection still alive
+NETTEST host host +31s: characters=2 peers=[1451849417] ping=0
+DirectNet: peer 1451849417 disconnected
+NETTEST host DONE failures=0
+ERROR: Condition "!pinfo" is true. Continuing.
+   at: _remove_node_cache (modules/multiplayer/scene_cache_interface.cpp:57)
+ERROR: Condition "!pinfo" is true. Continuing.
+   at: _remove_node_cache (modules/multiplayer/scene_cache_interface.cpp:57)
+ERROR: Condition "!pinfo" is true. Continuing.
+   at: _remove_node_cache (modules/multiplayer/scene_cache_interface.cpp:57)
+ERROR: Condition "!pinfo" is true. Continuing.
+   at: _remove_node_cache (modules/multiplayer/scene_cache_interface.cpp:57)
+ERROR: 30 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+WARNING: 17 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+ERROR: 2 shaders of type ParticlesShaderGLES3 were never freed
+   at: ~ShaderGLES3 (drivers/gles3/shader_gles3.cpp:831)
+ERROR: 1 shaders of type CanvasShaderGLES3 were never freed
+   at: ~ShaderGLES3 (drivers/gles3/shader_gles3.cpp:831)
+ERROR: 4 RID allocations of type 'N5GLES38MaterialE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N5GLES36ShaderE' were leaked at exit.
+ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 2 RID allocations of type 'N5GLES313CanvasTextureE' were leaked at exit.
+ERROR: Texture with GL ID of 19: leaked 16700 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 47: leaked 6132 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 77: leaked 6132 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 195: leaked 8892 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 196: leaked 109696 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 203: leaked 64872 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 232: leaked 46040 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 233: leaked 34530 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2209)
+ERROR: Resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:492)

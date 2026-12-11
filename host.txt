@@ -1,0 +1,44 @@
+ERROR: Cannot open file 'user://user_prefs.tres'.
+ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+NETTEST host PASS host lobby opened
+NETTEST host PASS host is hosting an online direct game
+NETTEST host PASS a second phone joined the lobby
+NETTEST host PASS host has a Start button
+NETTEST host PASS host reached the arena with 2 characters
+NETTEST host PASS host +4s: arena is running (characters present)
+NETTEST host PASS host +4s: connection still alive
+NETTEST host host +4s: characters=2 peers=[1451849417] ping=0
+NETTEST host PASS host receives the joined phone's stick movement
+NETTEST host PASS host +16s: arena is running (characters present)
+NETTEST host PASS host +16s: connection still alive
+NETTEST host host +16s: characters=2 peers=[1451849417] ping=0
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+ERROR: Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+NETTEST host PASS host +31s: arena is running (characters present)
+NETTEST host PASS host +31s: connection still alive
+NETTEST host host +31s: characters=2 peers=[1451849417] ping=0
+NETTEST host DONE failures=0
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: 30 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: 2 shaders of type ParticlesShaderGLES3 were never freed
+ERROR: 1 shaders of type CanvasShaderGLES3 were never freed
+ERROR: 4 RID allocations of type 'N5GLES38MaterialE' were leaked at exit.
+ERROR: 3 RID allocations of type 'N5GLES36ShaderE' were leaked at exit.
+ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 2 RID allocations of type 'N5GLES313CanvasTextureE' were leaked at exit.
+ERROR: Texture with GL ID of 19: leaked 16700 bytes.
+ERROR: Texture with GL ID of 47: leaked 6132 bytes.
+ERROR: Texture with GL ID of 77: leaked 6132 bytes.
+ERROR: Texture with GL ID of 195: leaked 8892 bytes.
+ERROR: Texture with GL ID of 196: leaked 109696 bytes.
+ERROR: Texture with GL ID of 203: leaked 64872 bytes.
+ERROR: Texture with GL ID of 232: leaked 46040 bytes.
+ERROR: Texture with GL ID of 233: leaked 34530 bytes.
+ERROR: Resources still in use at exit (run with --verbose for details).

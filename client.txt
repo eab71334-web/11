@@ -1,0 +1,347 @@
+ERROR: Cannot open file 'user://user_prefs.tres'.
+ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+NETTEST client PASS IP entry box shown
+NETTEST client PASS Join button shown
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "Lobby/Node2D/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: Lobby/Node2D/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+NETTEST client PASS client reached the host's lobby
+NETTEST client PASS client is a joined (not hosting) online player
+NETTEST client PASS client sees both players in the lobby
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/LeftFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/RightFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character3/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/LeftFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/RightFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/FallingPlatforms/ArenaLevel/Character4/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+NETTEST client PASS client entered the game with 2 characters
+NETTEST client PASS client +4s: arena is running (characters present)
+NETTEST client PASS client +4s: connection still alive
+NETTEST client client +4s: characters=2 peers=[1] ping=235
+NETTEST client PASS client has on-screen controls in the arena
+NETTEST client PASS client's own stick drives its own player (index 1)
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/LeftFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character2/RightFoot/Node.
+ERROR: Invalid packet received. Requested node was not found.
+NETTEST client PASS client +16s: arena is running (characters present)
+NETTEST client PASS client +16s: connection still alive
+NETTEST client client +16s: characters=2 peers=[1] ping=288
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 53 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 49 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Body" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Body" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Body.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Neck" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Neck" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Balloon/Neck.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 49 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/RocketLauncherBullet_1" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/RocketLauncherBullet_1" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/RocketLauncherBullet_1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 53 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 34 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 35 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 35 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 35 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 48 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 35 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 48 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/Graphics2/ImpactSquash" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/Character/RightHand.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: ID 35 not found in cache of peer 1.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+ERROR: Node not found: "ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager" (relative to "/root").
+ERROR: Failed to get path from RPC: ArenaLevelPlayer/SpinningSpikeBall/ArenaLevel/StateSyncManager.
+ERROR: Invalid packet received. Requested node was not found.
+NETTEST client PASS client +31s: arena is running (characters present)
+NETTEST client PASS client +31s: connection still alive
+NETTEST client client +31s: characters=2 peers=[1] ping=433
+NETTEST client DONE failures=0
+ERROR: 16 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: Resources still in use at exit (run with --verbose for details).
