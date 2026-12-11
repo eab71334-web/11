@@ -282,4 +282,23 @@ func _run() -> void:
 		var pin: PlayerInput = InputManager.get_player_input(0)
 		check("no movement left stuck after lifting", pin.get_vector("LH_MOVE") == Vector2.ZERO and pin.get_vector("RH_MOVE") == Vector2.ZERO)
 
+	# 12. Tap-to-lock grab (setting): tap = hold the grab, tap again = let go
+	if touch_layers.size() > 0:
+		var tc5: TouchControls = touch_layers[0]
+		TouchControls.write_grab_lock(get_tree(), true)
+		await wait_s(0.4)
+		var pin2: PlayerInput = InputManager.get_player_input(0)
+		await tap_control(tc5.btn_lh_grab)
+		await wait_s(0.3)
+		check("lock mode: one tap keeps the grab held", pin2.is_action_pressed("LH_GRAB"))
+		await shot("14_grab_locked")
+		await tap_control(tc5.btn_lh_grab)
+		await wait_s(0.3)
+		check("lock mode: second tap lets go", not pin2.is_action_pressed("LH_GRAB"))
+		TouchControls.write_grab_lock(get_tree(), false)
+		await wait_s(0.3)
+		await tap_control(tc5.btn_lh_grab)
+		await wait_s(0.3)
+		check("normal mode: tap releases again right away", not pin2.is_action_pressed("LH_GRAB"))
+
 	_finish()

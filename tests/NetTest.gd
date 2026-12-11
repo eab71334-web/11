@@ -77,6 +77,14 @@ func find_all(root: Node, out: Array, pred: Callable) -> void:
 		find_all(child, out, pred)
 
 
+func drag(pos: Vector2, rel: Vector2, index := 0) -> void:
+	var ev := InputEventScreenDrag.new()
+	ev.index = index
+	ev.position = to_screen(pos)
+	ev.relative = rel
+	Input.parse_input_event(ev)
+
+
 func characters() -> Array:
 	var out := []
 	find_all(scene(), out, func(n): return n is Character)
@@ -143,6 +151,11 @@ func _run_host() -> void:
 	await wait_s(4.0)
 	await shot("host_arena")
 	_check_arena("host +4s")
+	# the joined phone pushes its left stick: the host must receive that as player 1's input
+	var moved := await _wait_for(
+		func(): return InputManager.get_player_input(1).synced_input_vectors["LH_MOVE"].length() > 0.3, 14.0
+	)
+	check("host receives the joined phone's stick movement", moved)
 	await wait_s(12.0)
 	_check_arena("host +16s")
 	await wait_s(15.0)
@@ -186,6 +199,21 @@ func _run_client() -> void:
 	await wait_s(4.0)
 	await shot("client_arena")
 	_check_arena("client +4s")
+	var tcs := get_tree().get_nodes_in_group("touch_controls")
+	check("client has on-screen controls in the arena", tcs.size() > 0)
+	if tcs.size() > 0:
+		var tc: TouchControls = tcs[0]
+		var c: Vector2 = tc.left_joystick_base.get_global_rect().get_center()
+		touch(c, true, 7)
+		await wait_s(0.1)
+		drag(c + Vector2(tc.stick_r * 0.7, 0), Vector2(tc.stick_r * 0.7, 0), 7)
+		await wait_s(0.5)
+		var my_index := 1
+		for slot in ArenaContext.match_data.player_slots:
+			if slot.player_steam_id == Steam.getSteamID():
+				my_index = slot.player_index
+		var mine: Vector2 = InputManager.get_player_input(my_index).get_vector("LH_MOVE")
+		check("client's own stick drives its own player (index %d)" % my_index, my_index != 0 and mine.length() > 0.3)
 	await wait_s(12.0)
 	_check_arena("client +16s")
 	await wait_s(15.0)

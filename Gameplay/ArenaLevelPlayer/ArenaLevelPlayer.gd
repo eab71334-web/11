@@ -341,8 +341,13 @@ func seeded_shuffle(array: Array, rng: RandomNumberGenerator):
 
 
 func _setup_touch_controls():
-	# اللاعب الأول فقط يستخدم اللمس
-	var pinput: PlayerInput = InputManager.get_player_input(0)
+	# The touchscreen belongs to this phone's own player (a joined phone is not player 0)
+	var local_index := 0
+	for slot in ArenaContext.match_data.player_slots:
+		if slot.player_steam_id == Steam.getSteamID() and slot.device == -1:
+			local_index = slot.player_index
+			break
+	var pinput: PlayerInput = InputManager.get_player_input(local_index)
 	pinput.set_input_type(InputManager.InputType.TOUCH)
 
 	var touch_layer = TouchControlsScript.new()

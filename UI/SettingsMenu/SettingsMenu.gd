@@ -169,6 +169,22 @@ func _add_touch_layout_button():
 			Modal.close()
 			TouchControls.open_editor_soon(tree)
 	)
+	var lock_button := Button.new()
+	lock_button.name = "GrabLockToggle"
+	lock_button.custom_minimum_size = Vector2(0, 110)
+	lock_button.add_theme_font_size_override("font_size", 56)
+	var refresh := func():
+		lock_button.text = (
+			"L2 / R2: Tap to lock grab" if TouchControls.read_grab_lock() else "L2 / R2: Hold to grab"
+		)
+	refresh.call()
+	lock_button.pressed.connect(
+		func():
+			TouchControls.write_grab_lock(lock_button.get_tree(), not TouchControls.read_grab_lock())
+			refresh.call()
+	)
 	var list: VBoxContainer = %Content.get_child(0)
 	list.add_child(button)
 	list.move_child(button, 0)
+	list.add_child(lock_button)
+	list.move_child(lock_button, 1)

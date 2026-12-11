@@ -48,6 +48,7 @@ var size_slider: HSlider
 var opacity_slider: HSlider
 
 var player_input: PlayerInput = null
+var grab_lock := false  # setting: L2 / R2 tap-to-hold instead of hold-to-grab
 var standalone := false  # created only to edit the layout (from the main menu)
 
 signal lh_vector_changed(v: Vector2)
@@ -107,6 +108,30 @@ func _notification(what: int):
 			_release_all()
 
 
+# Settings (works from the main menu too, where no TouchControls node exists)
+static func read_grab_lock() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return false
+	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	return typeof(data) == TYPE_DICTIONARY and bool(data.get("grab_lock", false))
+
+
+static func write_grab_lock(tree: SceneTree, value: bool):
+	var data := {}
+	if FileAccess.file_exists(SAVE_PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+		if typeof(parsed) == TYPE_DICTIONARY:
+			data = parsed
+	data["grab_lock"] = value
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(data))
+		f.close()
+	for tc in tree.get_nodes_in_group("touch_controls"):
+		tc.grab_lock = value
+		tc._rebuild()
+
+
 # ==================  layout  ==================
 
 func _vs() -> Vector2:
@@ -139,6 +164,8 @@ func _center(id: String) -> Vector2:
 
 
 func _rebuild():
+	if hud and btn_lh_grab:
+		_release_all()
 	if hud:
 		remove_child(hud)
 		hud.queue_free()
@@ -165,6 +192,8 @@ func _rebuild():
 	var sh_size := Vector2(560.0, 250.0) * ui_scale
 	btn_lh_grab = ShoulderButton.new(true, Color(1.0, 0.6, 0.2), _center("lgrab"), sh_size)
 	btn_rh_grab = ShoulderButton.new(false, Color(0.9, 0.3, 0.3), _center("rgrab"), sh_size)
+	btn_lh_grab.lock_mode = grab_lock
+	btn_rh_grab.lock_mode = grab_lock
 	hud.add_child(btn_lh_grab)
 	hud.add_child(btn_rh_grab)
 
@@ -213,7 +242,7 @@ func _save_layout():
 		pos[id] = [saved_pos[id].x, saved_pos[id].y]
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({scale = ui_scale, opacity = ui_opacity, pos = pos}))
+		f.store_string(JSON.stringify({scale = ui_scale, opacity = ui_opacity, pos = pos, grab_lock = grab_lock}))
 		f.close()
 
 
@@ -225,6 +254,7 @@ func _load_layout():
 		return
 	ui_scale = clampf(float(data.get("scale", 1.0)), 0.6, 1.5)
 	ui_opacity = clampf(float(data.get("opacity", 0.85)), 0.3, 1.0)
+	grab_lock = bool(data.get("grab_lock", false))
 	var pos = data.get("pos", {})
 	if typeof(pos) == TYPE_DICTIONARY:
 		for id in pos:
@@ -407,6 +437,9 @@ func _release_all():
 		_reset_joystick(right_joystick_knob)
 		rh_vector_changed.emit(Vector2.ZERO)
 	tracked.clear()
+	for sb in [btn_lh_grab, btn_rh_grab]:
+		if sb:
+			sb.release_lock()
 	overlay.queue_redraw()
 
 
@@ -638,23 +671,39 @@ func _handle_drag(event: InputEventScreenDrag):
 
 # ==================  player binding  ==================
 
+# The phone's player is not always player 0: a joining phone is player 1, 2, ...
+# Look the player up when a finger acts, because the slot may appear after the lobby opens.
+func _local_input() -> PlayerInput:
+	var steam_id = Steam.getSteamID()
+	for slot in ArenaContext.match_data.player_slots:
+		if slot.player_steam_id == steam_id and slot.device == -1:
+			return InputManager.get_player_input(slot.player_index)
+	return player_input
+
+
 func bind_player_input(pinput: PlayerInput):
 	player_input = pinput
 
-	lh_vector_changed.connect(func(v): pinput.set_touch_lh_vector(v))
-	rh_vector_changed.connect(func(v): pinput.set_touch_rh_vector(v))
+	lh_vector_changed.connect(func(v): _local_input().set_touch_lh_vector(v))
+	rh_vector_changed.connect(func(v): _local_input().set_touch_rh_vector(v))
 
-	jump_pressed.connect(func(): pinput.touch_press("JUMP"))
-	jump_released.connect(func(): pinput.touch_release("JUMP"))
+	jump_pressed.connect(func(): _local_input().touch_press("JUMP"))
+	jump_released.connect(func(): _local_input().touch_release("JUMP"))
 
-	lh_grab_pressed.connect(func(): pinput.touch_press("LH_GRAB"))
-	lh_grab_released.connect(func(): pinput.touch_release("LH_GRAB"))
+	lh_grab_pressed.connect(func(): _local_input().touch_press("LH_GRAB"))
+	lh_grab_released.connect(func(): _local_input().touch_release("LH_GRAB"))
 
-	rh_grab_pressed.connect(func(): pinput.touch_press("RH_GRAB"))
-	rh_grab_released.connect(func(): pinput.touch_release("RH_GRAB"))
+	rh_grab_pressed.connect(func(): _local_input().touch_press("RH_GRAB"))
+	rh_grab_released.connect(func(): _local_input().touch_release("RH_GRAB"))
 
-	action_pressed_signal.connect(func(): pinput.touch_press("ACTION"))
-	action_released_signal.connect(func(): pinput.touch_release("ACTION"))
+	action_pressed_signal.connect(func(): _local_input().touch_press("ACTION"))
+	action_released_signal.connect(func(): _local_input().touch_release("ACTION"))
+
+
+func _exit_tree():
+	# Leaving the screen must never leave a hand "grabbing" in the next one
+	if player_input and is_instance_valid(btn_lh_grab):
+		_release_all()
 
 
 # ==================  round button  ==================
@@ -735,6 +784,8 @@ class ShoulderButton extends Control:
 	var touch_local := Vector2.ZERO
 	var is_left := true
 	var tint := Color.WHITE
+	var lock_mode := false  # tap = hold the grab, tap again = let go
+	var locked := false
 
 	func _init(left: bool, clr: Color, center: Vector2, sz: Vector2):
 		is_left = left
@@ -757,6 +808,8 @@ class ShoulderButton extends Control:
 		var body := _body()
 		draw_colored_polygon(body, Color(tint.r, tint.g, tint.b, 0.8))
 
+		if locked:
+			draw_colored_polygon(body, Color(1, 1, 1, 0.35))
 		if touch_index != -1:
 			draw_colored_polygon(body, Color(1, 1, 1, 0.3))
 			draw_circle(touch_local, size.y * 0.5, Color(1, 1, 1, 0.45))
@@ -779,6 +832,14 @@ class ShoulderButton extends Control:
 		if not event.pressed or touch_index != -1:
 			return false
 		if get_global_rect().has_point(event.position):
+			if lock_mode:
+				locked = not locked
+				queue_redraw()
+				if locked:
+					button_pressed_signal.emit()
+				else:
+					button_released_signal.emit()
+				return true
 			touch_index = event.index
 			touch_local = event.position - global_position
 			queue_redraw()
@@ -789,6 +850,12 @@ class ShoulderButton extends Control:
 	func _check_release(event: InputEventScreenTouch):
 		if event.index == touch_index:
 			touch_index = -1
+			queue_redraw()
+			button_released_signal.emit()
+
+	func release_lock():
+		if locked:
+			locked = false
 			queue_redraw()
 			button_released_signal.emit()
 
