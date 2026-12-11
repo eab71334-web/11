@@ -1,0 +1,16 @@
+================ OblinParty-debug-x86_64 ================
+OblinParty-debug-x86_64 t=6s pid=[3693]
+OblinParty-debug-x86_64 t=30s pid=[3693]
+OblinParty-debug-x86_64 t=70s pid=[3693]
+OblinParty-debug-x86_64 tapping Offline at 264,367 (screen 2400x1080)
+OblinParty-debug-x86_64 after-tap +3s pid=[3693]
+OblinParty-debug-x86_64 after-tap +10s pid=[3693]
+OblinParty-debug-x86_64 after-tap +25s pid=[3693]
+================ OblinParty-release-x86_64 ================
+OblinParty-release-x86_64 t=6s pid=[6466]
+OblinParty-release-x86_64 t=30s pid=[6466]
+OblinParty-release-x86_64 t=70s pid=[6466]
+OblinParty-release-x86_64 tapping Offline at 264,367 (screen 2400x1080)
+OblinParty-release-x86_64 after-tap +3s pid=[6466]
+OblinParty-release-x86_64 after-tap +10s pid=[6466]
+OblinParty-release-x86_64 after-tap +25s pid=[6466]

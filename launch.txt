@@ -1,0 +1,30 @@
+  bash arg: -p
+  bash arg: com.minmax.OblinParty
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.minmax.OblinParty, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.minmax.OblinParty"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.minmax.OblinParty"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=17ms (0ms mobile, 0ms wifi, 17ms not connected)
+  bash arg: -p
+  bash arg: com.minmax.OblinParty
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.minmax.OblinParty, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.minmax.OblinParty"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.minmax.OblinParty"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=36ms (0ms mobile, 0ms wifi, 36ms not connected)

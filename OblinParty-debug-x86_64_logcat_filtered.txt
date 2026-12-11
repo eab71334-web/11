@@ -1,0 +1,103 @@
+12-11 10:17:50.222  1025  1025 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-11 10:17:50.232   996   996 D MediaPlayerList: Name of package changed: com.minmax.OblinParty
+12-11 10:17:50.235  1025  1025 D CarrierSvcBindHelper: onPackageModified: com.minmax.OblinParty
+12-11 10:17:50.237  1025  1025 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-11 10:17:50.241  1324  2992 I BlockstoreStorage: Clearing Blockstore Data for package com.minmax.OblinParty [CONTEXT service_id=258 ]
+12-11 10:17:50.803     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 1515) process group...
+12-11 10:17:50.817     0     0 I init    : Service 'idmap2d' (pid 1515) received signal 9
+12-11 10:17:50.597  3660  3660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 10:17:50.613  3660  3660 I AndroidRuntime: Using default boot image
+12-11 10:17:50.613  3660  3660 I AndroidRuntime: Leaving lock profiling enabled
+12-11 10:17:50.815  3660  3660 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-11 10:17:50.815  3660  3660 W Monkey  : args: [-p, com.minmax.OblinParty, -c, android.intent.category.LAUNCHER, 1]
+12-11 10:17:50.815  3660  3660 W Monkey  :  arg: "com.minmax.OblinParty"
+12-11 10:17:50.816  3660  3660 W Monkey  : data="com.minmax.OblinParty"
+12-11 10:17:50.852   486  2009 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.minmax.OblinParty/com.godot.game.GodotApp} from uid 2000
+12-11 10:17:50.889   486   562 I ActivityManager: Start proc 3693:com.minmax.OblinParty/u0a174 for next-top-activity {com.minmax.OblinParty/com.godot.game.GodotApp}
+12-11 10:17:50.898   486  1988 D CoreBackPreview: Window{9c6e278 u0 Splash Screen com.minmax.OblinParty}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ca6a145, mPriority=0}
+12-11 10:17:50.904  3660  3660 I AndroidRuntime: VM exiting with result code 0.
+12-11 10:17:51.759  3693  3693 W ziparchive: Unable to open '/data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/base.dm': No such file or directory
+12-11 10:17:51.759  3693  3693 W ziparchive: Unable to open '/data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/base.dm': No such file or directory
+12-11 10:17:51.848  3693  3693 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/lib/x86_64:/data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.minmax.OblinParty
+12-11 10:17:51.862  3693  3693 V GraphicsEnvironment: ANGLE Developer option for 'com.minmax.OblinParty' set to: 'default'
+12-11 10:17:51.863  3693  3693 V GraphicsEnvironment: ANGLE GameManagerService for com.minmax.OblinParty: false
+12-11 10:17:52.103  3693  3693 V GodotActivity: Creating new Godot fragment instance.
+12-11 10:17:52.465     0     0 I init    : Untracked pid 3223 received signal 1
+12-11 10:17:52.556   486  1988 D CoreBackPreview: Window{f72a74 u0 com.minmax.OblinParty/com.godot.game.GodotApp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3e7f1d, mPriority=0}
+12-11 10:17:52.666  3693  3755 I godot   : Godot Engine v4.2.2.stable.official.15073afe3 - https://godotengine.org
+12-11 10:17:53.044  3693  3755 E godot   : USER WARNING: Project setting "rendering/limits/global_shader_variables/buffer_size" exceeds maximum uniform buffer size of: 16384
+12-11 10:17:53.044  3693  3755 E godot   :    at: MaterialStorage (drivers/gles3/storage/material_storage.cpp:1114)
+12-11 10:17:53.054   486  1725 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-11 10:17:53.164  3693  3755 I godot   : 1: 
+12-11 10:17:53.165  3693  3755 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-11 10:17:53.165  3693  3755 E godot   : 
+12-11 10:17:53.199  3693  3755 I godot   : 1: 
+12-11 10:17:53.201  3693  3755 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-11 10:17:53.201  3693  3755 E godot   : 
+12-11 10:17:53.215  3693  3755 I godot   : 1: 
+12-11 10:17:53.216  3693  3755 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-11 10:17:53.216  3693  3755 E godot   : 
+12-11 10:17:53.225  3693  3755 I godot   : 1: 
+12-11 10:17:53.227  3693  3755 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-11 10:17:53.227  3693  3755 E godot   : 
+12-11 10:17:53.228  3693  3755 E godot   : USER WARNING: shader failed to compile, unable to bind shader.
+12-11 10:17:53.228  3693  3755 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:222)
+12-11 10:17:53.231  3693  3755 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-11 10:17:53.239  3693  3755 I godot   :  
+12-11 10:17:53.590  3693  3755 E godot   : USER WARNING: 2D MSAA is not yet supported for GLES3.
+12-11 10:17:53.590  3693  3755 E godot   :    at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+12-11 10:17:53.602   486   550 W ziparchive: Unable to open '/data/app/~~8eQraE2tYIq-j0e46zF5tw==/com.minmax.OblinParty-Y5P0fSllF3Ka-DuvQRpOBQ==/base.dm': No such file or directory
+12-11 10:17:53.603   486   550 I ActivityTaskManager: Displayed com.minmax.OblinParty/com.godot.game.GodotApp: +2s680ms
+12-11 10:17:53.614  1526  1526 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.minmax.OblinParty fieldId=-1 fieldName=null extras=null}, false)
+12-11 10:17:53.655   486   976 D CoreBackPreview: Window{9c6e278 u0 Splash Screen com.minmax.OblinParty EXITING}: Setting back callback null
+12-11 10:17:53.655   486   895 W InputManager-JNI: Input channel object '9c6e278 Splash Screen com.minmax.OblinParty (client)' was disposed without first being removed with the input manager!
+12-11 10:17:53.919  3693  3755 E godot   : USER ERROR: Cannot open file 'user://user_prefs.tres'.
+12-11 10:17:53.919  3693  3755 E godot   :    at: load (scene/resources/resource_format_text.cpp:1643)
+12-11 10:17:53.919  3693  3755 E godot   : USER ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+12-11 10:17:53.920  3693  3755 E godot   :    at: _load (core/io/resource_loader.cpp:275)
+12-11 10:17:56.188  3693  3755 D Godot   : OnGodotSetupCompleted
+12-11 10:17:56.208  3693  3755 I godot   : Steam mocked
+12-11 10:17:56.208  3693  3755 I godot   : [10:17:56.846] Failed to initialize Steam: { "status": 1 } 
+12-11 10:17:56.210  3693  3755 I godot   : [10:17:56.848] { "is_owned": true, "steam_id": -1, "steam_username": "Mocked Steam User" } 
+12-11 10:17:56.224  3693  3755 D Godot   : OnGodotMainLoopStarted
+12-11 10:17:56.289   151   159 E keystore2:     4: Error::Rc(ResponseCode(22))
+12-11 10:17:58.462     0     0 I init    : Untracked pid 3734 received signal 1
+12-11 10:18:03.771  1665  1665 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=224, reason=com.minmax.OblinParty is added]
+12-11 10:18:04.506     0     0 I init    : Untracked pid 3991 received signal 1
+12-11 10:18:10.619     0     0 I init    : Untracked pid 4068 received signal 1
+12-11 10:18:23.438   151   159 E keystore2: keystore2::error: In import_key.
+12-11 10:18:23.438   151   159 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-11 10:18:23.671  4316  4345 W NativeCrashHandlerImpl: java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+12-11 10:18:24.173   151   159 E keystore2: keystore2::error: In import_key.
+12-11 10:18:24.173   151   159 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-11 10:18:40.183     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 4444) process group...
+12-11 10:18:40.214     0     0 I init    : Service 'idmap2d' (pid 4444) received signal 9
+12-11 10:18:48.638   285   285 I Zygote  : Process 3733 exited due to signal 9 (Killed)
+12-11 10:18:58.769     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-11 10:18:58.779     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-11 10:18:58.790     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-11 10:18:58.584   124   124 I lowmemorykiller: lmkd data connection established
+12-11 10:18:58.644   124   124 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-11 10:18:58.644   124   124 I lowmemorykiller: Properties reinitilized
+12-11 10:18:58.880     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 4798) exited with status 0 oneshot service took 0.084000 seconds in background
+12-11 10:18:58.890     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 4798) process group...
+12-11 10:18:58.656  4798  4798 I lowmemorykiller: lmkd updated properties successfully
+12-11 10:18:58.656   124   124 I lowmemorykiller: lmkd data connection dropped
+12-11 10:18:58.656   124   124 I lowmemorykiller: closing lmkd data connection
+12-11 10:19:04.729   285   285 I Zygote  : Process 4603 exited due to signal 9 (Killed)
+12-11 10:19:06.007  4928  4949 W NativeCrashHandlerImpl: java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+12-11 10:19:10.576   285   285 I Zygote  : Process 1081 exited due to signal 9 (Killed)
+12-11 10:19:10.626   285   285 I Zygote  : Process 1324 exited due to signal 9 (Killed)
+12-11 10:19:16.572   486   561 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService
+12-11 10:19:16.572   486   561 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService took to complete: 0ms
+12-11 10:19:20.135   285   285 I Zygote  : Process 5586 exited due to signal 9 (Killed)
+12-11 10:19:20.300   305   305 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(1589):OEMCrypto_InitializeAndCheckKeybox] Keybox error: 25. Falling back to L3.
+12-11 10:19:21.686   486  5723 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.os.NativeTombstoneManagerService
+12-11 10:19:21.686   486  5723 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.os.NativeTombstoneManagerService took to complete: 0ms
+12-11 10:19:24.971   285   285 I Zygote  : Process 2386 exited due to signal 9 (Killed)
+12-11 10:19:28.674   285   285 I Zygote  : Process 815 exited due to signal 9 (Killed)
+12-11 10:19:29.109   285   285 I Zygote  : Process 4882 exited due to signal 9 (Killed)
+12-11 10:19:38.905     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 5401) process group...
+12-11 10:19:38.929     0     0 I init    : Service 'idmap2d' (pid 5401) received signal 9
+12-11 10:19:39.730   151   151 E keystore2: keystore2::error: In import_key.
+12-11 10:19:39.730   151   151 E keystore2:     3: Error::Rc(ResponseCode(4))
