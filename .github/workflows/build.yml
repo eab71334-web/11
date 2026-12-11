@@ -422,11 +422,22 @@ jobs:
         run: |
           mkdir -p build/android
           "$GODOT" --headless --import 2>&1 | tail -15 || true
+          # Main APK: 64-bit and 32-bit code together (installs on every phone)
+          set_arch() {
+            sed -i '/^architectures\//d' export_presets.cfg
+            sed -i "s|^gradle_build/use_gradle_build=false|&\n$1|" export_presets.cfg
+          }
+          set_arch 'architectures/armeabi-v7a=true\narchitectures/arm64-v8a=true\narchitectures/x86=false\narchitectures/x86_64=false'
           "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}.apk" 2>&1 | tail -40
+          # 32-bit only APK (armeabi-v7a) for phones that run a 32-bit system
+          set_arch 'architectures/armeabi-v7a=true\narchitectures/arm64-v8a=false\narchitectures/x86=false\narchitectures/x86_64=false'
+          "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}-32bit.apk" 2>&1 | tail -30
+          ls -lh build/android
 
       - name: Export debug x86_64 APK (for the emulator smoke test)
         run: |
-          sed -i 's|^gradle_build/use_gradle_build=false|&\narchitectures/arm64-v8a=false\narchitectures/x86_64=true|' export_presets.cfg
+          sed -i '/^architectures\//d' export_presets.cfg
+          sed -i 's|^gradle_build/use_gradle_build=false|&\narchitectures/armeabi-v7a=false\narchitectures/arm64-v8a=false\narchitectures/x86=false\narchitectures/x86_64=true|' export_presets.cfg
           grep -n "architectures" export_presets.cfg
           "$GODOT" --headless --export-debug "Android" "build/android/${{ env.EXPORT_NAME }}-debug-x86_64.apk" 2>&1 | tail -20
           "$GODOT" --headless --export-release "Android" "build/android/${{ env.EXPORT_NAME }}-release-x86_64.apk" 2>&1 | tail -20
@@ -449,7 +460,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Android-signed-APK
-          path: build/android/${{ env.EXPORT_NAME }}.apk
+          path: |
+            build/android/${{ env.EXPORT_NAME }}.apk
+            build/android/${{ env.EXPORT_NAME }}-32bit.apk
           if-no-files-found: error
 
       - name: Upload x86_64 APKs (emulator test)
