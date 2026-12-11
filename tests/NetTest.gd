@@ -114,8 +114,9 @@ func _run() -> void:
 	_finish()
 
 
+# The lobby is also a small arena with characters, so make sure the real match has started
 func _in_arena_with(count: int) -> bool:
-	return is_instance_valid(scene()) and characters().size() >= count
+	return is_instance_valid(scene()) and scene().has_method("shuffle_levels") and characters().size() >= count
 
 
 func _check_arena(label: String) -> void:
