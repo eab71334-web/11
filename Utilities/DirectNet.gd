@@ -74,7 +74,7 @@ func _patient(id: int):
 	if peer is ENetMultiplayerPeer:
 		var packet_peer: ENetPacketPeer = peer.get_peer(id)
 		if packet_peer:
-			packet_peer.set_timeout(64, 20000, 60000)
+			packet_peer.set_timeout(64, 30000, 120000)
 
 
 # Smaller packets = less lag on Wi-Fi / hotspots. Both sides must use the same compression.
