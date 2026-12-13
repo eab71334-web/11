@@ -86,6 +86,8 @@ func _tune(peer: ENetMultiplayerPeer):
 func stop():
 	if not active:
 		return
+	print("DirectNet: stop() called")
+	print_stack()
 	active = false
 	hosting = false
 	var peer := multiplayer.multiplayer_peer
@@ -95,6 +97,8 @@ func stop():
 
 
 func kick(peer_id: int):
+	print("DirectNet: kick(%d)" % peer_id)
+	print_stack()
 	var peer := multiplayer.multiplayer_peer
 	if active and hosting and peer is ENetMultiplayerPeer:
 		peer.disconnect_peer(peer_id)
