@@ -1,0 +1,120 @@
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 74 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+[12:25:44.035] Ending round 5 
+[12:25:56.654] Transitioning to next level 
+[12:25:59.099] Loading level 6 
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+[12:26:00.162] Starting round 6 
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+ERROR: ID 87 not found in cache of peer 1.
+   at: get_cached_object (modules/multiplayer/scene_cache_interface.cpp:278)
+ERROR: Invalid packet received. Requested node was not found.
+   at: process_rpc (modules/multiplayer/scene_rpc_interface.cpp:212)
+NETTEST client DONE failures=0
+ERROR: 28 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+   at: ~Shape2D (scene/resources/shape_2d.cpp:127)
+WARNING: 32 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+WARNING: 6 RIDs of type "CanvasLightOccluder" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+WARNING: 6 RIDs of type "CanvasLightOccluderPolygon" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2178)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2209)
+ERROR: Resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:492)

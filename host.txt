@@ -1,0 +1,90 @@
+ERROR: Cannot open file 'user://user_prefs.tres'.
+ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+NETTEST host PASS host lobby opened
+NETTEST host PASS host is hosting an online direct game
+NETTEST host PASS a second phone joined the lobby
+NETTEST host PASS host has a Start button
+NETTEST host PASS host reached the arena with 2 characters
+NETTEST host PASS host +4s: arena is running (characters present)
+NETTEST host PASS host +4s: connection still alive
+NETTEST host host +4s: characters=2 peers=[1677084840] ping=0
+NETTEST host PASS host receives the joined phone's stick movement
+NETTEST host PASS host +16s: arena is running (characters present)
+NETTEST host PASS host +16s: connection still alive
+NETTEST host host +16s: characters=2 peers=[1677084840] ping=0
+ERROR: Node not found: "ArenaLevelPlayer/PhantomBreakout/ArenaLevel/PhantomPlatform13/PlatformBase/CollisionShapeCanvas/ExtendedRigidBody2D" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/PhantomBreakout/ArenaLevel/PhantomPlatform14/PlatformBase/CollisionShapeCanvas/ExtendedRigidBody2D" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/PhantomBreakout/ArenaLevel/PhantomPlatform6/PlatformBase/CollisionShapeCanvas/ExtendedRigidBody2D" (relative to "/root").
+ERROR: Parameter "node" is null.
+ERROR: Node not found: "ArenaLevelPlayer/PhantomBreakout/ArenaLevel/PhantomPlatform7/PlatformBase/CollisionShapeCanvas/ExtendedRigidBody2D" (relative to "/root").
+ERROR: Parameter "node" is null.
+NETTEST host PASS host +31s: arena is running (characters present)
+NETTEST host PASS host +31s: connection still alive
+NETTEST host host +31s: characters=2 peers=[1677084840] ping=0
+NETTEST host DONE failures=0
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: Condition "!pinfo" is true. Continuing.
+ERROR: 49 RID allocations of type 'P12GodotShape2D' were leaked at exit.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: Parameter "PhysicsServer2D::get_singleton()" is null.
+ERROR: 1 shaders of type ParticlesShaderGLES3 were never freed
+ERROR: 1 RID allocations of type 'N5GLES38MaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N5GLES36ShaderE' were leaked at exit.
+ERROR: 50 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 19: leaked 25996 bytes.
+ERROR: Texture with GL ID of 47: leaked 25996 bytes.
+ERROR: Texture with GL ID of 49: leaked 25996 bytes.
+ERROR: Texture with GL ID of 77: leaked 25996 bytes.
+ERROR: Texture with GL ID of 85: leaked 25996 bytes.
+ERROR: Texture with GL ID of 86: leaked 25996 bytes.
+ERROR: Texture with GL ID of 87: leaked 25996 bytes.
+ERROR: Texture with GL ID of 88: leaked 46128 bytes.
+ERROR: Texture with GL ID of 89: leaked 46128 bytes.
+ERROR: Texture with GL ID of 90: leaked 25996 bytes.
+ERROR: Texture with GL ID of 91: leaked 7268 bytes.
+ERROR: Texture with GL ID of 92: leaked 6396 bytes.
+ERROR: Texture with GL ID of 93: leaked 6396 bytes.
+ERROR: Texture with GL ID of 111: leaked 53260 bytes.
+ERROR: Texture with GL ID of 112: leaked 53260 bytes.
+ERROR: Texture with GL ID of 113: leaked 14296 bytes.
+ERROR: Texture with GL ID of 114: leaked 8188 bytes.
+ERROR: Texture with GL ID of 115: leaked 29600 bytes.
+ERROR: Texture with GL ID of 116: leaked 16700 bytes.
+ERROR: Texture with GL ID of 118: leaked 6132 bytes.
+ERROR: Texture with GL ID of 185: leaked 524288 bytes.
+ERROR: Texture with GL ID of 186: leaked 524288 bytes.
+ERROR: Texture with GL ID of 187: leaked 131072 bytes.
+ERROR: Texture with GL ID of 188: leaked 174762 bytes.
+ERROR: Texture with GL ID of 189: leaked 524288 bytes.
+ERROR: Texture with GL ID of 190: leaked 699050 bytes.
+ERROR: Texture with GL ID of 191: leaked 131072 bytes.
+ERROR: Texture with GL ID of 192: leaked 131072 bytes.
+ERROR: Texture with GL ID of 197: leaked 524288 bytes.
+ERROR: Texture with GL ID of 198: leaked 699050 bytes.
+ERROR: Texture with GL ID of 199: leaked 524288 bytes.
+ERROR: Texture with GL ID of 200: leaked 699050 bytes.
+ERROR: Texture with GL ID of 201: leaked 131072 bytes.
+ERROR: Texture with GL ID of 202: leaked 174762 bytes.
+ERROR: Texture with GL ID of 205: leaked 524288 bytes.
+ERROR: Texture with GL ID of 206: leaked 524288 bytes.
+ERROR: Texture with GL ID of 207: leaked 524288 bytes.
+ERROR: Texture with GL ID of 208: leaked 524288 bytes.
+ERROR: Texture with GL ID of 209: leaked 131072 bytes.
+ERROR: Texture with GL ID of 210: leaked 174762 bytes.
+ERROR: Texture with GL ID of 211: leaked 131072 bytes.
+ERROR: Texture with GL ID of 212: leaked 131072 bytes.
+ERROR: Texture with GL ID of 213: leaked 131072 bytes.
+ERROR: Texture with GL ID of 214: leaked 174762 bytes.
+ERROR: Texture with GL ID of 215: leaked 131072 bytes.
+ERROR: Texture with GL ID of 216: leaked 174762 bytes.
+ERROR: Texture with GL ID of 222: leaked 131072 bytes.
+ERROR: Texture with GL ID of 223: leaked 174762 bytes.
+ERROR: Texture with GL ID of 265: leaked 524288 bytes.
+ERROR: Texture with GL ID of 266: leaked 524288 bytes.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: Resources still in use at exit (run with --verbose for details).
