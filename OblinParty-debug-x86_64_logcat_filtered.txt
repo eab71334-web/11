@@ -1,0 +1,128 @@
+12-13 12:26:32.714   479   730 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='com.minmax.OblinParty'}
+12-13 12:26:32.715   946   946 D MediaPlayerList: Name of package changed: com.minmax.OblinParty
+12-13 12:26:32.716   479   479 V GameManagerService_GamePackageConfiguration: No android.game_mode_config meta-data found for package com.minmax.OblinParty
+12-13 12:26:32.716   479   479 I GameManagerService: Disabling downscale for com.minmax.OblinParty
+12-13 12:26:32.746   479   479 V GameManagerService: Package configuration not found for com.minmax.OblinParty
+12-13 12:26:32.750   973   973 D CarrierSvcBindHelper: onPackageAdded: com.minmax.OblinParty
+12-13 12:26:32.780   973   973 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-13 12:26:32.890  1277  2906 I BlockstoreStorage: Clearing Blockstore Data for package com.minmax.OblinParty [CONTEXT service_id=258 ]
+12-13 12:26:33.025  3661  3661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 12:26:33.035  3661  3661 I AndroidRuntime: Using default boot image
+12-13 12:26:33.035  3661  3661 I AndroidRuntime: Leaving lock profiling enabled
+12-13 12:26:33.215  3661  3661 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-13 12:26:33.217  3661  3661 W Monkey  : args: [-p, com.minmax.OblinParty, -c, android.intent.category.LAUNCHER, 1]
+12-13 12:26:33.218  3661  3661 W Monkey  :  arg: "com.minmax.OblinParty"
+12-13 12:26:33.218  3661  3661 W Monkey  : data="com.minmax.OblinParty"
+12-13 12:26:33.248   479  2114 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.minmax.OblinParty/com.godot.game.GodotApp} from uid 2000
+12-13 12:26:33.260   479   510 I ActivityManager: Start proc 3682:com.minmax.OblinParty/u0a174 for next-top-activity {com.minmax.OblinParty/com.godot.game.GodotApp}
+12-13 12:26:33.271   479  2114 D CoreBackPreview: Window{d7ed84 u0 Splash Screen com.minmax.OblinParty}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d5e9a2, mPriority=0}
+12-13 12:26:33.322  3661  3661 I AndroidRuntime: VM exiting with result code 0.
+12-13 12:26:33.625   946   946 D MediaPlayerList: Name of package changed: com.minmax.OblinParty
+12-13 12:26:33.649   973   973 D CarrierSvcBindHelper: onPackageModified: com.minmax.OblinParty
+12-13 12:26:33.655   973   973 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-13 12:26:34.363     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 1461) process group...
+12-13 12:26:34.413     0     0 I init    : Service 'idmap2d' (pid 1461) received signal 9
+12-13 12:26:34.286  3682  3682 W ziparchive: Unable to open '/data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/base.dm': No such file or directory
+12-13 12:26:34.286  3682  3682 W ziparchive: Unable to open '/data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/base.dm': No such file or directory
+12-13 12:26:34.474   479  1574 W BackupTransportManager: Package com.minmax.OblinParty enabled setting: 0
+12-13 12:26:34.635  3682  3682 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/lib/x86_64:/data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.minmax.OblinParty
+12-13 12:26:34.649  3682  3682 V GraphicsEnvironment: ANGLE Developer option for 'com.minmax.OblinParty' set to: 'default'
+12-13 12:26:34.650  3682  3682 V GraphicsEnvironment: ANGLE GameManagerService for com.minmax.OblinParty: false
+12-13 12:26:34.828  3682  3682 V GodotActivity: Creating new Godot fragment instance.
+12-13 12:26:35.439   479  2110 D CoreBackPreview: Window{afd39b0 u0 com.minmax.OblinParty/com.godot.game.GodotApp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bcc9fae, mPriority=0}
+12-13 12:26:35.704  3682  3775 I godot   : Godot Engine v4.2.2.stable.official.15073afe3 - https://godotengine.org
+12-13 12:26:35.867  3682  3775 E godot   : USER WARNING: Project setting "rendering/limits/global_shader_variables/buffer_size" exceeds maximum uniform buffer size of: 16384
+12-13 12:26:35.867   479  1594 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-13 12:26:35.870  3682  3775 E godot   :    at: MaterialStorage (drivers/gles3/storage/material_storage.cpp:1114)
+12-13 12:26:35.972  3682  3775 I godot   : 1: 
+12-13 12:26:35.972  3682  3775 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:26:35.972  3682  3775 E godot   : 
+12-13 12:26:35.995  3682  3775 I godot   : 1: 
+12-13 12:26:35.995  3682  3775 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:26:35.995  3682  3775 E godot   : 
+12-13 12:26:36.004  3682  3775 I godot   : 1: 
+12-13 12:26:36.004  3682  3775 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:26:36.004  3682  3775 E godot   : 
+12-13 12:26:36.008  3682  3775 I godot   : 1: 
+12-13 12:26:36.008  3682  3775 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:26:36.008  3682  3775 E godot   : 
+12-13 12:26:36.012  3682  3775 E godot   : USER WARNING: shader failed to compile, unable to bind shader.
+12-13 12:26:36.012  3682  3775 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:222)
+12-13 12:26:36.016  3682  3775 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-13 12:26:36.023  3682  3775 I godot   :  
+12-13 12:26:36.275   479   498 W ziparchive: Unable to open '/data/app/~~gyeGU7d9JiMJcPhNcloc1A==/com.minmax.OblinParty-5O5dgnVN36Y1_1LreaA2Og==/base.dm': No such file or directory
+12-13 12:26:36.293   479   498 I ActivityTaskManager: Displayed com.minmax.OblinParty/com.godot.game.GodotApp: +3s24ms
+12-13 12:26:36.365  3682  3775 E godot   : USER WARNING: 2D MSAA is not yet supported for GLES3.
+12-13 12:26:36.365  3682  3775 E godot   :    at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+12-13 12:26:36.377   479  1629 W InputManager-JNI: Input channel object 'd7ed84 Splash Screen com.minmax.OblinParty (client)' was disposed without first being removed with the input manager!
+12-13 12:26:36.393  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.minmax.OblinParty fieldId=-1 fieldName=null extras=null}, false)
+12-13 12:26:37.461   479   509 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService
+12-13 12:26:37.461   479   509 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.os.NativeTombstoneManagerService took to complete: 0ms
+12-13 12:26:38.901  3904  3962 W NativeCrashHandlerImpl: java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+12-13 12:26:39.934  3682  3775 E godot   : USER ERROR: Cannot open file 'user://user_prefs.tres'.
+12-13 12:26:39.934  3682  3775 E godot   :    at: load (scene/resources/resource_format_text.cpp:1643)
+12-13 12:26:39.972  3682  3775 E godot   : USER ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+12-13 12:26:39.972  3682  3775 E godot   :    at: _load (core/io/resource_loader.cpp:275)
+12-13 12:26:40.507  3682  3775 D Godot   : OnGodotSetupCompleted
+12-13 12:26:40.515  3682  3775 I godot   : Steam mocked
+12-13 12:26:40.516  3682  3775 I godot   : [12:26:40.498] Failed to initialize Steam: { "status": 1 } 
+12-13 12:26:40.516  3682  3775 I godot   : [12:26:40.498] { "is_owned": true, "steam_id": -1, "steam_username": "Mocked Steam User" } 
+12-13 12:26:40.524  3682  3775 D Godot   : OnGodotMainLoopStarted
+12-13 12:26:42.651   479  4195 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.os.NativeTombstoneManagerService
+12-13 12:26:42.651   479  4195 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.os.NativeTombstoneManagerService took to complete: 0ms
+12-13 12:26:43.036   283   283 I Zygote  : Process 4213 exited due to signal 9 (Killed)
+12-13 12:26:43.415   300   300 W WVCdm   : [oemcrypto_adapter_dynamic.cpp(1589):OEMCrypto_InitializeAndCheckKeybox] Keybox error: 25. Falling back to L3.
+12-13 12:26:45.411  1561  1561 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=37, reason=com.minmax.OblinParty is added]
+12-13 12:26:53.224     0     0 I init    : Sending signal 9 to service 'idmap2d' (pid 4096) process group...
+12-13 12:26:53.246     0     0 I init    : Service 'idmap2d' (pid 4096) received signal 9
+12-13 12:26:53.645  3085  3232 W BugleNetwork: RegistrationProvider: Got error in StatusRuntimeException. Notifying tachyon registration error listeners, error: 1, status: INVALID_ARGUMENT
+12-13 12:26:54.505   283   283 I Zygote  : Process 2316 exited due to signal 9 (Killed)
+12-13 12:26:57.322   283   283 I Zygote  : Process 3722 exited due to signal 9 (Killed)
+12-13 12:27:06.378   149   149 E keystore2: keystore2::error: In import_key.
+12-13 12:27:06.378   149   149 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-13 12:27:32.303  5335  5355 W NativeCrashHandlerImpl: java.lang.UnsatisfiedLinkError: dlopen failed: library "libnative_crash_handler_jni.so" not found
+12-13 12:27:37.465   149   149 E keystore2: keystore2::error: In import_key.
+12-13 12:27:37.465   149   149 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-13 12:27:38.817   149   149 E keystore2: keystore2::error: In import_key.
+12-13 12:27:38.817   149   149 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-13 12:27:39.513  4324  4324 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:39.742  5517  5517 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:40.050  5534  5534 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:40.259  5551  5551 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:40.555  5572  5572 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:40.998  5591  5591 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:41.790  5608  5608 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:41.985  5625  5625 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:42.502  5643  5643 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:43.260  5660  5660 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:43.505  5680  5680 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:43.666  5697  5697 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:43.971  5714  5714 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:44.250  5750  5750 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:44.416  5769  5769 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:44.667  5786  5786 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:44.901  5804  5804 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:45.209  5827  5827 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:50.222   283   283 I Zygote  : Process 4749 exited due to signal 9 (Killed)
+12-13 12:27:51.880     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-13 12:27:51.885     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-13 12:27:51.893     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-13 12:27:51.710   124   124 I lowmemorykiller: lmkd data connection established
+12-13 12:27:51.738   124   124 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-13 12:27:51.738   124   124 I lowmemorykiller: Properties reinitilized
+12-13 12:27:51.739  6014  6014 I lowmemorykiller: lmkd updated properties successfully
+12-13 12:27:51.739   124   124 I lowmemorykiller: lmkd data connection dropped
+12-13 12:27:51.739   124   124 I lowmemorykiller: closing lmkd data connection
+12-13 12:27:51.938     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6014) exited with status 0 oneshot service took 0.042000 seconds in background
+12-13 12:27:51.943     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 6014) process group...
+12-13 12:27:58.906  6101  6101 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:59.162  6118  6118 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:59.337  6135  6135 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:27:59.613  6152  6152 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:09.309  6282  6282 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:09.555  6307  6307 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:10.583   283   283 I Zygote  : Process 4873 exited due to signal 9 (Killed)
+12-13 12:28:10.664   283   283 I Zygote  : Process 1041 exited due to signal 9 (Killed)
+12-13 12:28:10.746   283   283 I Zygote  : Process 1277 exited due to signal 9 (Killed)
+12-13 12:28:25.003   149   149 E keystore2: keystore2::error: In import_key.
+12-13 12:28:25.003   149   149 E keystore2:     3: Error::Rc(ResponseCode(4))

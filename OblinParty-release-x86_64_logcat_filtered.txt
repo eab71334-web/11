@@ -1,0 +1,74 @@
+12-13 12:28:30.315   479   730 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10175, mPackageName='com.minmax.OblinParty'}
+12-13 12:28:30.320   479   479 V GameManagerService_GamePackageConfiguration: No android.game_mode_config meta-data found for package com.minmax.OblinParty
+12-13 12:28:30.320   479   479 I GameManagerService: Disabling downscale for com.minmax.OblinParty
+12-13 12:28:30.321   946   946 D MediaPlayerList: Name of package changed: com.minmax.OblinParty
+12-13 12:28:30.322   479   479 V GameManagerService: Package configuration not found for com.minmax.OblinParty
+12-13 12:28:30.361   973   973 D CarrierSvcBindHelper: onPackageAdded: com.minmax.OblinParty
+12-13 12:28:30.366   973   973 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-13 12:28:30.397   946   946 D MediaPlayerList: Name of package changed: com.minmax.OblinParty
+12-13 12:28:30.403   973   973 D CarrierSvcBindHelper: onPackageModified: com.minmax.OblinParty
+12-13 12:28:30.404   973   973 D ImsResolver: maybeAddedImsService, packageName: com.minmax.OblinParty
+12-13 12:28:30.416   479  1574 W BackupTransportManager: Package com.minmax.OblinParty enabled setting: 0
+12-13 12:28:30.428  6849  6849 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 12:28:30.431  6849  6849 I AndroidRuntime: Using default boot image
+12-13 12:28:30.431  6849  6849 I AndroidRuntime: Leaving lock profiling enabled
+12-13 12:28:30.449  6477  6748 I BlockstoreStorage: Clearing Blockstore Data for package com.minmax.OblinParty [CONTEXT service_id=258 ]
+12-13 12:28:30.466  6343  6688 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.minmax.OblinParty
+12-13 12:28:30.552  6849  6849 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-13 12:28:30.554  6849  6849 W Monkey  : args: [-p, com.minmax.OblinParty, -c, android.intent.category.LAUNCHER, 1]
+12-13 12:28:30.554  6849  6849 W Monkey  :  arg: "com.minmax.OblinParty"
+12-13 12:28:30.555  6849  6849 W Monkey  : data="com.minmax.OblinParty"
+12-13 12:28:30.566   479  1672 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.minmax.OblinParty/com.godot.game.GodotApp} from uid 2000
+12-13 12:28:30.604   479   510 I ActivityManager: Start proc 6876:com.minmax.OblinParty/u0a175 for next-top-activity {com.minmax.OblinParty/com.godot.game.GodotApp}
+12-13 12:28:30.606  6849  6849 I AndroidRuntime: VM exiting with result code 0.
+12-13 12:28:30.662   479  1672 D CoreBackPreview: Window{ca7ebcf u0 Splash Screen com.minmax.OblinParty}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@46175eb, mPriority=0}
+12-13 12:28:30.881  6876  6876 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~oP7hztqZu_rfnwvLuAeDow==/com.minmax.OblinParty-xApsf5B7QFaOSXQ_jN7LYw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~oP7hztqZu_rfnwvLuAeDow==/com.minmax.OblinParty-xApsf5B7QFaOSXQ_jN7LYw==/lib/x86_64:/data/app/~~oP7hztqZu_rfnwvLuAeDow==/com.minmax.OblinParty-xApsf5B7QFaOSXQ_jN7LYw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.minmax.OblinParty
+12-13 12:28:30.910  6876  6876 V GraphicsEnvironment: ANGLE Developer option for 'com.minmax.OblinParty' set to: 'default'
+12-13 12:28:31.021  6876  6876 V GraphicsEnvironment: ANGLE GameManagerService for com.minmax.OblinParty: false
+12-13 12:28:31.378  1561  1561 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=266, reason=com.minmax.OblinParty is added]
+12-13 12:28:31.452  6876  6876 V GodotActivity: Creating new Godot fragment instance.
+12-13 12:28:31.813   479   808 D CoreBackPreview: Window{ada632c u0 com.minmax.OblinParty/com.godot.game.GodotApp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ef3b8a, mPriority=0}
+12-13 12:28:32.167  6876  6917 I godot   : Godot Engine v4.2.2.stable.official.15073afe3 - https://godotengine.org
+12-13 12:28:32.242  6876  6917 E godot   : USER WARNING: Project setting "rendering/limits/global_shader_variables/buffer_size" exceeds maximum uniform buffer size of: 16384
+12-13 12:28:32.242  6876  6917 E godot   :    at: MaterialStorage (drivers/gles3/storage/material_storage.cpp:1114)
+12-13 12:28:32.323  6876  6917 I godot   : 1: 
+12-13 12:28:32.323  6876  6917 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:28:32.323  6876  6917 E godot   : 
+12-13 12:28:32.337  6876  6917 I godot   : 1: 
+12-13 12:28:32.337  6876  6917 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:28:32.337  6876  6917 E godot   : 
+12-13 12:28:32.343  6876  6917 I godot   : 1: 
+12-13 12:28:32.343  6876  6917 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:28:32.343  6876  6917 E godot   : 
+12-13 12:28:32.348  6876  6917 I godot   : 1: 
+12-13 12:28:32.348  6876  6917 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-13 12:28:32.348  6876  6917 E godot   : 
+12-13 12:28:32.349  6876  6917 E godot   : USER WARNING: shader failed to compile, unable to bind shader.
+12-13 12:28:32.349  6876  6917 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:222)
+12-13 12:28:32.351  6876  6917 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-13 12:28:32.352  6876  6917 I godot   :  
+12-13 12:28:32.484   479   498 I ActivityTaskManager: Displayed com.minmax.OblinParty/com.godot.game.GodotApp: +1s911ms
+12-13 12:28:32.544  6876  6917 E godot   : USER WARNING: 2D MSAA is not yet supported for GLES3.
+12-13 12:28:32.548  6876  6917 E godot   :    at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2236)
+12-13 12:28:32.582   479  2605 W InputManager-JNI: Input channel object 'ca7ebcf Splash Screen com.minmax.OblinParty (client)' was disposed without first being removed with the input manager!
+12-13 12:28:32.593  1475  1475 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.minmax.OblinParty fieldId=-1 fieldName=null extras=null}, false)
+12-13 12:28:33.352  6876  6917 E godot   : USER ERROR: Cannot open file 'user://user_prefs.tres'.
+12-13 12:28:33.352  6876  6917 E godot   :    at: load (scene/resources/resource_format_text.cpp:1643)
+12-13 12:28:33.353  6876  6917 E godot   : USER ERROR: Failed loading resource: user://user_prefs.tres. Make sure resources have been imported by opening the project in the editor at least once.
+12-13 12:28:33.353  6876  6917 E godot   :    at: _load (core/io/resource_loader.cpp:275)
+12-13 12:28:33.455  6876  6917 D Godot   : OnGodotSetupCompleted
+12-13 12:28:33.460  6876  6917 I godot   : Steam mocked
+12-13 12:28:33.461  6876  6917 I godot   : [12:28:33.981] Failed to initialize Steam: { "status": 1 } 
+12-13 12:28:33.461  6876  6917 I godot   : [12:28:33.981] { "is_owned": true, "steam_id": -1, "steam_username": "Mocked Steam User" } 
+12-13 12:28:33.466  6876  6917 D Godot   : OnGodotMainLoopStarted
+12-13 12:28:39.924  1789  1789 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for com.minmax.OblinParty for u0
+12-13 12:28:39.982  1579  2249 D MediaProvider: Deleted 0 Android/media items belonging to com.minmax.OblinParty on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-13 12:28:40.003  1579  2249 D MediaGrants: Removed 0 media_grants for com.minmax.OblinParty. Reason: Package orphaned
+12-13 12:28:40.807  7025  7025 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:41.175  7051  7051 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:56.069  7178  7178 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:28:59.913  7260  7260 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:29:02.643  7284  7284 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:29:04.846  7327  7327 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:29:05.602  7349  7349 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 12:29:05.779  7366  7366 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
