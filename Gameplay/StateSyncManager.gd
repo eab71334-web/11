@@ -6,6 +6,8 @@ const MAX_STATES_PER_PACKET := 100
 
 const MIN_BUFFER_TIME_MS := 50.0
 const MAX_BUFFER_TIME_MS := 100.0
+# Wi-Fi / phone hotspots have uneven delays: phones may buffer longer so movement stays smooth
+const MAX_BUFFER_TIME_MOBILE_MS := 220.0
 
 const ENCODED_POS_PRECISION := 0.1
 const ENCODED_ROT_PRECISION := 0.2
@@ -69,6 +71,10 @@ func _physics_process(_delta):
 			states = states.slice(MAX_STATES_PER_PACKET)
 
 
+static func max_buffer_time() -> float:
+	return MAX_BUFFER_TIME_MOBILE_MS if Build.is_mobile else MAX_BUFFER_TIME_MS
+
+
 func adjust_buffer(delta):
 	if not start_time_set:
 		return
@@ -77,7 +83,7 @@ func adjust_buffer(delta):
 	if delay < 0:
 		# We're missing updates from the server, grow buffer
 		buffer_time = min(
-			MAX_BUFFER_TIME_MS, buffer_time + (MAX_BUFFER_TIME_MS - MIN_BUFFER_TIME_MS) * 2 * delta
+			max_buffer_time(), buffer_time + (max_buffer_time() - MIN_BUFFER_TIME_MS) * 2 * delta
 		)
 	elif delay > buffer_time:
 		# Catch up to the server if we're too far behind
@@ -85,7 +91,7 @@ func adjust_buffer(delta):
 
 	# Slowly shrink buffer
 	buffer_time = max(
-		MIN_BUFFER_TIME_MS, buffer_time - ((MAX_BUFFER_TIME_MS - MIN_BUFFER_TIME_MS) * 0.1 * delta)
+		MIN_BUFFER_TIME_MS, buffer_time - ((max_buffer_time() - MIN_BUFFER_TIME_MS) * 0.1 * delta)
 	)
 
 

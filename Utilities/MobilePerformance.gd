@@ -1,27 +1,45 @@
 extends Node
 
-## Phones: steady frame rate. Weak phones (for example Samsung Galaxy A03 class: PowerVR GPU)
-## get the expensive effects switched off once, on first launch. The player can change it
-## in Settings (Performance mode) and can show an FPS counter to see the real frame rate.
+## Phones: keep the best picture the phone can run at a smooth frame rate.
+##
+## "Auto" quality (default): everything starts at full quality. While a match is running, the
+## frame rate is measured; if it is too low, the effect that costs the most is switched off, one at
+## a time, until the game is smooth. A strong phone never loses anything; a weak one only loses
+## what it must. Settings has: Auto / Low (all effects off) / High (all effects on) and an FPS counter.
 
 const FPS_FILE := "user://show_fps.txt"
-const PERF_FILE := "user://perf_applied.txt"
+const MODE_FILE := "user://quality_mode.txt"  # "auto" (default), "low", "high"
+const TUNED_FILE := "user://quality_tuned.txt"
+
+const TARGET_FPS := 52.0  # measured average below this = too slow
+const WINDOW_SECONDS := 3.0  # measure this long before deciding
+const WARMUP_SECONDS := 5.0  # ignore level loading at the start of a match
+const OK_WINDOWS_TO_FINISH := 2
+
+# Most costly / least noticeable first
+const STEPS := ["shadows", "lights", "particles_half", "background", "particles_low"]
 
 var fps_layer: CanvasLayer
 var fps_label: Label
 
+var tune_step := 0
+var window_time := 0.0
+var window_frames := 0
+var in_match_time := 0.0
+var ok_windows := 0
+var tuning_done := false
+var fps_override: Callable = Callable()  # tests: pretend the phone is slow
+
 
 func _ready():
 	if not Build.is_mobile:
+		set_process(false)
 		return
 	OS.low_processor_usage_mode = false
-	var low_end := is_low_end()
-	# Screens are 60 Hz on weak phones: a steady 60 beats an uncapped, hot, stuttering rate.
-	Engine.max_fps = 60 if low_end else 120
-	# Do NOT limit physics steps: when a frame is late the game must still advance in real
-	# time (a limit makes everything move in slow motion).
+	Engine.max_fps = 60 if is_low_end() else 120
+	# When a frame is late the game must still advance in real time (no physics step limit)
 	Engine.max_physics_steps_per_frame = 8
-	apply_first_launch.call_deferred(low_end)
+	tuning_done = get_mode() != "auto" or FileAccess.file_exists(TUNED_FILE)
 	if FileAccess.file_exists(FPS_FILE):
 		set_fps_visible(true)
 
@@ -37,30 +55,129 @@ func is_low_end() -> bool:
 	return model.begins_with("SM-A0") or OS.get_processor_count() <= 4
 
 
-func apply_first_launch(low_end: bool):
-	if not low_end or FileAccess.file_exists(PERF_FILE):
+# ---------------------------------------------------------------- quality mode
+
+func get_mode() -> String:
+	if FileAccess.file_exists(MODE_FILE):
+		var mode := FileAccess.get_file_as_string(MODE_FILE).strip_edges()
+		if mode in ["low", "high"]:
+			return mode
+	return "auto"
+
+
+func set_mode(mode: String):
+	var f := FileAccess.open(MODE_FILE, FileAccess.WRITE)
+	if f:
+		f.store_string(mode)
+		f.close()
+	if FileAccess.file_exists(TUNED_FILE):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TUNED_FILE))
+	match mode:
+		"low":
+			_apply_all(false)
+			tuning_done = true
+		"high":
+			_apply_all(true)
+			tuning_done = true
+		_:
+			_apply_all(true)  # auto starts from the best picture again
+			tuning_done = false
+			tune_step = 0
+			ok_windows = 0
+			in_match_time = 0.0
+			window_time = 0.0
+			window_frames = 0
+
+
+func next_mode() -> String:
+	return {"auto": "low", "low": "high", "high": "auto"}[get_mode()]
+
+
+func _apply_all(high: bool):
+	var prefs: UserPreferences = Settings.user_prefs
+	prefs.enable_shadows = high
+	prefs.enable_lights = high
+	prefs.enable_background_effects = high
+	prefs.particle_density = 100 if high else 30
+	Settings.save()
+
+
+func _apply_step(step: String):
+	var prefs: UserPreferences = Settings.user_prefs
+	match step:
+		"shadows":
+			prefs.enable_shadows = false
+		"lights":
+			prefs.enable_lights = false
+		"particles_half":
+			prefs.particle_density = 50
+		"background":
+			prefs.enable_background_effects = false
+		"particles_low":
+			prefs.particle_density = 25
+	Settings.save()
+	print("Auto quality: switched off ", step)
+
+
+# ------------------------------------------------------------------ auto tuning
+
+func _in_match() -> bool:
+	var scene := get_tree().current_scene
+	if is_instance_valid(Router.active_scene):
+		scene = Router.active_scene
+	return scene != null and scene.has_method("shuffle_levels") and not get_tree().paused
+
+
+func _process(delta: float):
+	if fps_label:
+		var fps := Engine.get_frames_per_second()
+		var phys := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+		var proc := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		fps_label.text = "%d FPS  phys %.0f ms  proc %.0f ms" % [fps, phys, proc]
+		fps_label.add_theme_color_override(
+			"font_color", Color(0.4, 1, 0.4) if fps >= 55 else Color(1, 0.8, 0.2) if fps >= 40 else Color(1, 0.3, 0.3)
+		)
+	if tuning_done:
 		return
-	set_performance_mode(true)
-	var f := FileAccess.open(PERF_FILE, FileAccess.WRITE)
+	if not fps_override.is_valid() and not _in_match():
+		in_match_time = 0.0
+		window_time = 0.0
+		window_frames = 0
+		return
+	in_match_time += delta
+	if in_match_time < WARMUP_SECONDS:
+		return
+	window_time += delta
+	window_frames += 1
+	if window_time < WINDOW_SECONDS:
+		return
+	var avg_fps := window_frames / window_time
+	if fps_override.is_valid():
+		avg_fps = fps_override.call()
+	window_time = 0.0
+	window_frames = 0
+	if avg_fps >= TARGET_FPS:
+		ok_windows += 1
+		if ok_windows >= OK_WINDOWS_TO_FINISH:
+			_finish_tuning()
+		return
+	ok_windows = 0
+	if tune_step >= STEPS.size():
+		_finish_tuning()
+		return
+	_apply_step(STEPS[tune_step])
+	tune_step += 1
+
+
+func _finish_tuning():
+	tuning_done = true
+	var f := FileAccess.open(TUNED_FILE, FileAccess.WRITE)
 	if f:
 		f.store_string("1")
 		f.close()
 
 
-## Effects that cost the most on weak GPUs: lights, shadows, background effects, particles.
-func set_performance_mode(on: bool):
-	var prefs: UserPreferences = Settings.user_prefs
-	prefs.enable_lights = not on
-	prefs.enable_shadows = not on
-	prefs.enable_background_effects = not on
-	prefs.particle_density = 30 if on else 100
-	Settings.save()
-
-
-func is_performance_mode() -> bool:
-	var prefs: UserPreferences = Settings.user_prefs
-	return not prefs.enable_shadows and not prefs.enable_lights
-
+# ----------------------------------------------------------------- fps counter
 
 func is_fps_visible() -> bool:
 	return fps_layer != null
@@ -89,15 +206,3 @@ func set_fps_visible(on: bool):
 			f.close()
 	elif FileAccess.file_exists(FPS_FILE):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(FPS_FILE))
-
-
-func _process(_delta: float):
-	if fps_label:
-		var fps := Engine.get_frames_per_second()
-		# physics / script time per frame in ms, to see what is slow on this phone
-		var phys := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
-		var proc := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
-		fps_label.text = "%d FPS  phys %.0f ms  proc %.0f ms" % [fps, phys, proc]
-		fps_label.add_theme_color_override(
-			"font_color", Color(0.4, 1, 0.4) if fps >= 55 else Color(1, 0.8, 0.2) if fps >= 40 else Color(1, 0.3, 0.3)
-		)

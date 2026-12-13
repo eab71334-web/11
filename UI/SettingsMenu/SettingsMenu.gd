@@ -188,19 +188,18 @@ func _add_touch_layout_button():
 	perf_button.custom_minimum_size = Vector2(0, 110)
 	perf_button.add_theme_font_size_override("font_size", 56)
 	var refresh_perf := func():
-		perf_button.text = (
-			"Performance mode: ON" if MobilePerformance.is_performance_mode() else "Performance mode: OFF"
-		)
+		perf_button.text = "Quality: %s" % {"auto": "Auto (best for this phone)", "low": "Low (fastest)", "high": "High (best picture)"}[MobilePerformance.get_mode()]
 	refresh_perf.call()
 	perf_button.pressed.connect(
 		func():
-			var on: bool = not MobilePerformance.is_performance_mode()
-			MobilePerformance.set_performance_mode(on)
-			%LightsCheckbox.set_pressed_no_signal(not on)
-			%ShadowsCheckbox.set_pressed_no_signal(not on)
-			%BackgroundEffectsCheckbox.set_pressed_no_signal(not on)
-			%ParticleDensitySlider.set_value_no_signal(30 if on else 100)
-			%ParticleDensitySliderLabel.text = ("30" if on else "100") + "%"
+			var mode: String = MobilePerformance.next_mode()
+			MobilePerformance.set_mode(mode)
+			var high: bool = mode != "low"
+			%LightsCheckbox.set_pressed_no_signal(high)
+			%ShadowsCheckbox.set_pressed_no_signal(high)
+			%BackgroundEffectsCheckbox.set_pressed_no_signal(high)
+			%ParticleDensitySlider.set_value_no_signal(100 if high else 30)
+			%ParticleDensitySliderLabel.text = ("100" if high else "30") + "%"
 			refresh_perf.call()
 	)
 

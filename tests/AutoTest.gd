@@ -301,4 +301,24 @@ func _run() -> void:
 		await wait_s(0.3)
 		check("normal mode: tap releases again right away", not pin2.is_action_pressed("LH_GRAB"))
 
+	# 13. Auto quality: a slow phone loses the costliest effects first, one at a time
+	MobilePerformance.set_mode("auto")
+	var prefs: UserPreferences = Settings.user_prefs
+	check("auto quality starts at full quality", prefs.enable_shadows and prefs.enable_lights and prefs.particle_density == 100)
+	MobilePerformance.fps_override = func(): return 20.0
+	MobilePerformance.in_match_time = 100.0
+	for i in range(2):
+		MobilePerformance.window_time = MobilePerformance.WINDOW_SECONDS
+		MobilePerformance.window_frames = 100
+		MobilePerformance._process(0.016)
+	check("slow phone: shadows switched off first, then lights", not prefs.enable_shadows and not prefs.enable_lights and prefs.enable_background_effects)
+	MobilePerformance.fps_override = func(): return 60.0
+	for i in range(2):
+		MobilePerformance.window_time = MobilePerformance.WINDOW_SECONDS
+		MobilePerformance.window_frames = 100
+		MobilePerformance._process(0.016)
+	check("smooth again: tuning stops, background kept", MobilePerformance.tuning_done and prefs.enable_background_effects)
+	MobilePerformance.fps_override = Callable()
+	MobilePerformance.set_mode("high")
+
 	_finish()
